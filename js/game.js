@@ -196,7 +196,7 @@ function upgradeSave(o) {
   if (!Number.isInteger(o.season.n) || o.season.n < 1) o.season.n = Math.max(1, int(o.seasons, 999));
   o.hist = Array.isArray(o.hist) ? o.hist.filter(h => h && typeof h === "object" && Number.isInteger(h.n) && Number.isInteger(h.rank)).slice(0, 20) : [];
   const keep = S;
-  try { plusState(o); S = o; try { plusReady(); } catch (e) { o.ev = o.cup = o.nat = o.pass = o.ps = null; o.mk.l = []; plusReady(); } } finally { S = keep; }
+  o.du = duelBookClean(o.du); try { plusState(o); S = o; try { plusReady(); } catch (e) { o.ev = o.cup = o.nat = o.pass = o.ps = null; o.mk.l = []; plusReady(); } } finally { S = keep; }
   return o;
 }
 function newGame(club) {
@@ -510,7 +510,7 @@ function teamCode() {
   for (const id of [...S.line.b.flat(), S.line.g]) { const p = player(id); o.push(id >> 8, id & 255, Math.min(99, p.ovr + (p.vb || 0)), p.sharp); }
   let c = 7; for (const x of o) c = (c * 31 + x) & 255; o.push(c); return "EIS-" + toCode(o);
 }
-function readTeamCode(txt) {
+function readTeamCode(txt, adj = 0, cx = null) {
   const s = txt.trim().replace(/\s+/g, "").replace(/^EIS-/i, ""), o = fromCode(s); if (!o || o.length < 60 || o[0] !== 1) return null;
   const chk = o.pop(); let c = 7; for (const x of o) c = (c * 31 + x) & 255; if (c !== chk) return null;
   const n = o[3], cr = CREST_CHOICES[o[1]], co = COLOR_CHOICES[o[2]]; if (!cr || !co || o.length !== 4 + n + 64) return null;
@@ -520,6 +520,6 @@ function readTeamCode(txt) {
   const get = id => { const p = { ...base(id), ovr: M.get(id)[1], sharp: M.get(id)[2] }; p.eff = p.ovr + p.sharp; return p; };
   const ids = { b: [0, 1, 2].map(k => ps.slice(k * 5, k * 5 + 5).map(p => p[0])), g: ps[15][0] };
   if (get(ids.g).pos !== "T" || !ids.b.every(b => b.every((id, i) => fits(get(id).pos, SLOTS[i])))) return null;
-  const club = { k: "guest", city: city || "Gast", nick: nick || "", ab: (city || "GAS").slice(0, 3).toUpperCase(), a: co[1], b: co[2], crest: cr[0], arena: "Teich" };
-  return teamFrom(ids, { idx: 99, club, ab: club.ab, name: club.nick }, 0, get);
+  const club = { k: "guest", city: city || "Gast", nick: nick || "", ab: (city || "GAS").slice(0, 3).toUpperCase(), a: co[1], b: co[2], crest: cr[0], arena: "Teich", ix: [o[1], o[2]] };
+  return teamFrom(ids, { idx: 99, club, ab: club.ab, name: club.nick, co: cx || undefined }, adj, get);
 }

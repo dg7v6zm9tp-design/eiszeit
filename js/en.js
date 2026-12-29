@@ -2459,6 +2459,125 @@ Es gibt eine Fundgrenze: Die stärksten Spieler findest du erst, wenn du in höh
 Hast du eine Fundgrenze einmal erreicht, bleibt sie auch nach einem Abstieg. Legenden gibt es ab der Polarkreis-Liga.|Once you have reached a scouting limit, it stays even after relegation. Legends appear from the Arctic Circle League.
 {0}, Saison {1} ist vorbei|{0}, season {1} is over
 Finale, beide steigen auf|Final, both go up
+Live-Duell|Live duel
+Zwei Geräte, ein Spiel. Ihr wechselt, setzt Taktiken und schießt Penaltys zur selben Zeit gegeneinander, ohne Konto und ohne Server.|Two devices, one game. You change lines, play tactics and take penalty shots against each other at the same time, with no account and no server.
+Gegner einladen|Invite an opponent
+Einladung annehmen|Accept an invitation
+Ihr braucht beide dasselbe WLAN. Der Hotspot eines Handys geht auch.|You both need the same Wi-Fi. A phone hotspot works too.
+Dieser Browser kann sich nicht direkt mit einem anderen Gerät verbinden. Nimm bitte einen aktuellen Browser.|This browser cannot connect directly to another device. Please use an up-to-date browser.
+Hier auf claude.ai dürfen sich Geräte nicht direkt verbinden. Im Browser oder als App geht es, und deinen Klub nimmst du mit: Kopiere in den Einstellungen deine Sicherung und lade sie dort.|Devices are not allowed to connect directly here on claude.ai. It works in the browser or as an app, and you can take your club with you: copy your backup in the settings and load it there.
+Eiszeit im Browser öffnen|Open Eiszeit in the browser
+Eure Bilanz|Your record
+Letztes Duell {0}|Last duel {0}
+{0} Siege, {1} Niederlagen|{0} wins, {1} losses
+Link senden|Send link
+Link kopieren|Copy link
+Link|Link
+Die Geräte finden sich nicht|The devices cannot find each other
+Seid ihr beide im selben WLAN? Gäste-WLANs und Netze in Schulen oder Firmen trennen Geräte oft voneinander. Mit dem Hotspot eines Handys klappt es fast immer. Ein VPN sollte aus sein.|Are you both on the same Wi-Fi? Guest networks and networks at schools or offices often keep devices apart. A phone hotspot almost always works. A VPN should be switched off.
+Verschiedene Fassungen|Different versions
+Eure Spiele sind nicht auf demselben Stand. Ladet beide die Seite neu und versucht es noch einmal.|Your games are not on the same version. Both of you, reload the page and try again.
+Eure Spiele sind nicht auf demselben Stand. Ladet beide die Seite neu.|Your games are not on the same version. Both of you, reload the page.
+Die Verbindung ist weg|The connection is gone
+Vielleicht ist ein Gerät eingeschlafen oder hat das WLAN gewechselt.|Maybe a device went to sleep or switched to another Wi-Fi.
+Kein Netz gefunden|No network found
+Verbinde dich mit einem WLAN oder schalte einen Hotspot ein und versuche es noch einmal.|Connect to a Wi-Fi network or turn on a hotspot, then try again.
+Dein Gegner ist gegangen|Your opponent has left
+Dein Gegner ist gegangen.|Your opponent has left.
+Ladet euch einfach noch einmal ein.|Just invite each other again.
+Deine Einladung wird vorbereitet …|Preparing your invitation …
+Einladung zeigen|Show the invitation
+Dein Gegner scannt sie mit der Kamera-App oder im Spiel unter Liga, Freunde, „Einladung annehmen“.|Your opponent scans it with the camera app, or in the game under League, Friends, “Accept an invitation”.
+QR-Code mit deiner Einladung|QR code with your invitation
+QR-Code mit deiner Antwort|QR code with your reply
+Antwort holen|Get the reply
+Auf dem anderen Gerät erscheint eine Antwort. Scanne sie oder füge sie hier ein.|A reply appears on the other device. Scan it or paste it here.
+Antwort scannen|Scan reply
+Antwort hier einfügen|Paste the reply here
+Dein Gegner tippt unter Liga, Freunde auf „Gegner einladen“ und zeigt dir einen Code.|Your opponent goes to League, Friends, taps “Invite an opponent” and shows you a code.
+Einladung scannen|Scan invitation
+Oder Einladung hier einfügen|Or paste the invitation here
+Du bist zum Live-Duell eingeladen|You have been invited to a live duel
+Ihr spielt gleichzeitig auf zwei Geräten gegeneinander. Dafür müsst ihr beide im selben WLAN sein.|You play against each other at the same time on two devices. For that you both need to be on the same Wi-Fi.
+Annehmen|Accept
+Nicht jetzt|Not now
+Spielst du sonst mit der App auf dem Home-Bildschirm? Dann öffne sie und scanne die Einladung dort, denn sie hat einen eigenen Spielstand.|Do you usually play with the app on your home screen? Then open it and scan the invitation there, because it keeps its own save.
+Deine Antwort wird vorbereitet …|Preparing your reply …
+Fast geschafft|Almost there
+Zeig diese Antwort deinem Gegner. Er tippt auf „Antwort scannen“, danach geht es von allein weiter.|Show this reply to your opponent. They tap “Scan reply” and the rest happens on its own.
+Warte auf deinen Gegner …|Waiting for your opponent …
+Verbindung wird aufgebaut|Connecting
+Die beiden Geräte suchen sich im WLAN. Das dauert meist nur ein paar Sekunden.|The two devices are looking for each other on the Wi-Fi. This usually takes just a few seconds.
+Das Bild bleibt auf deinem Gerät und wird nicht gespeichert.|The picture stays on your device and is not saved.
+Neu einladen|Invite again
+Antwort angekommen|Reply received
+Hier wartet niemand|Nobody is waiting here
+Wechsle zurück zu dem Tab, in dem du eingeladen hast. Dort geht es gleich los, diesen hier kannst du schließen.|Switch back to the tab where you sent the invitation. The game starts there, and you can close this one.
+Diese Antwort gehört zu einer Einladung, die in diesem Browser nicht offen ist. Kopiere sie und füge sie dort ein, wo du eingeladen hast.|This reply belongs to an invitation that is not open in this browser. Copy it and paste it where you sent the invitation.
+Duellraum|Duel room
+Ihr seid verbunden|You are connected
+Bereit|Ready
+Noch nicht bereit|Not ready yet
+Doch noch nicht|Not ready after all
+Bilanz|Record
+gegen|vs
+Länge|Length
+Normal|Normal
+Kurz|Short
+Eis|Ice
+See|Lake
+Echt|Real
+Gleich|Equal
+Wer einlädt, bestimmt die Regeln.|Whoever sends the invitation sets the rules.
+Freiluft im Schnee, Räumen einmal pro Drittel|Outdoors in the snow, shoveling once per period
+Im Heimstadion|In the home arena
+Das schwächere Team wird auf dieselbe Stärke angehoben|The weaker team is raised to the same strength
+Jedes Team so stark, wie es ist|Each team as strong as it is
+Das ist eine Antwort. Hier wird eine Einladung gebraucht.|That is a reply. An invitation is needed here.
+Das ist eine Einladung. Hier wird die Antwort deines Gegners gebraucht.|That is an invitation. Your opponent's reply is needed here.
+Diese Antwort gehört zu einer älteren Einladung.|This reply belongs to an older invitation.
+{0} wollen eine Revanche!|The {0} want a rematch!
+Gleich geht's los|Here we go
+Euer erstes Duell|Your first duel
+In der Bilanz liegt ihr vorn|You lead the record
+In der Bilanz liegt ihr hinten|You trail in the record
+In der Bilanz steht es unentschieden|The record is level
+Revanche|Rematch
+Die Kamera ist nicht freigegeben. Du kannst den Code auch einfügen.|The camera is not allowed. You can paste the code instead.
+Live-Duell bei Eiszeit, ich warte auf dem Eis:|Live duel in Eiszeit, I'm waiting on the ice:
+Hier ist meine Antwort für unser Live-Duell:|Here is my reply for our live duel:
+{0} holen den Torhüter zurück.|The {0} put their goalie back in.
+{0} sind noch nicht so weit.|The {0} are not ready yet.
+Pause. Ihr könnt beide weiterspielen lassen.|Paused. Either of you can resume.
+{0} machen kurz Pause.|The {0} are taking a short break.
+Weiter geht's!|Play on!
+{0} sind kurz weg. Gleich geht es weiter.|The {0} are away for a moment. Back in a second.
+Die Verbindung stockt …|The connection is stalling …
+{0} sind bereit.|The {0} are ready.
+Warte auf {0} …|Waiting for the {0} …
+Gewählt. Warte auf {0} …|Locked in. Waiting for the {0} …
+{0} haben das Duell verlassen.|The {0} have left the duel.
+Du kannst zu Ende spielen, dann übernimmt der Computer die andere Bank. Für eure Bilanz zählt das nicht.|You can finish the game with the computer running the other bench. It will not count towards your record.
+Gegen den Computer weiter|Continue against the computer
+Beenden|Quit
+Duell verlassen?|Leave the duel?
+{0} warten so lange. Gehst du, zählt dieses Duell nicht.|The {0} will wait. If you leave, this duel does not count.
+Drei Schützen je Team. Bei jedem Schuss wählt ihr beide gleichzeitig: Einer sucht sich die Ecke aus, der andere macht eine zu. Ihr habt jeweils zwölf Sekunden.|Three shooters per team. On every shot you both choose at the same time: one picks a corner, the other covers one. You have twelve seconds each time.
+Wohin soll der Schuss? Der andere sucht sich gerade eine Ecke zum Zumachen aus.|Where should the shot go? Your opponent is choosing a corner to cover right now.
+Welche Ecke macht dein Torhüter zu?|Which corner should your goalie cover?
+Gegen ihr Team spielen|Play against their team
+Füge einen Team-Code ein. Der Computer führt dieses Team, dein Freund muss also nicht dabei sein.|Paste a team code. The computer runs that team, so your friend does not need to be there.
+Du bist zu einem Live-Duell eingeladen. Gründe zuerst deinen Klub, dann geht es gleich los.|You have been invited to a live duel. Found your club first, then you can start right away.
+Zwei Geräte spielen gleichzeitig gegeneinander, zu finden unter Liga, Freunde. Beide müssen im selben WLAN oder am selben Hotspot sein.|Two devices play against each other at the same time. You will find it under League, Friends. Both must be on the same Wi-Fi or hotspot.
+Einer lädt ein und zeigt einen Code. Der andere scannt ihn und zeigt eine Antwort, die der Gastgeber zurückscannt. Dann seid ihr verbunden.|One of you sends an invitation and shows a code. The other scans it and shows a reply, which the host scans back. Then you are connected.
+Beide wechseln, setzen Taktiken und dürfen pausieren. Im Penaltyschießen wählen Schütze und Torhüter ihre Ecke gleichzeitig.|Both of you change lines, play tactics and may pause. In the shootout, shooter and goalie choose their corner at the same time.
+Fällt die Verbindung aus, kannst du gegen den Computer zu Ende spielen. Belohnungen gibt es keine, nur die Bilanz zählt.|If the connection drops, you can finish the game against the computer. There are no rewards, only the record counts.
+Drei Drittel zu zehn Minuten, gespielt in knapp drei Minuten|Three periods of ten minutes, played in just under three minutes
+Volle Spielzeit, gespielt in gut fünf Minuten|Full game time, played in just over five minutes
+Fertig|Done
+Zurück|Back
+Dein Gegner|Your opponent
+Ist Besuch da, spielt ihr unter „Liga“, „Freunde“ live gegeneinander.|When you have a visitor, you can play each other live under “League”, “Friends”.
 `;
 const EN_X = new Map(), EN_P = [];
 for (const l of EN_TEXT.split("\n")) { const i = l.indexOf("|"); if (i < 0) continue; const a = l.slice(0, i), b = l.slice(i + 1); if (a.includes("{")) EN_P.push([a, b]); else EN_X.set(a, b); }

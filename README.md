@@ -12,12 +12,17 @@ Der Spielstand liegt nur im Browser auf deinem Gerät. Unter „Einstellungen“
 
 Die Adresse in Safari öffnen, „Teilen“ und „Zum Home-Bildschirm“ wählen. Danach läuft das Spiel auch ohne Internet. Die App hat einen eigenen Spielstand, getrennt von Safari.
 
+### Live gegen Freunde
+
+Unter „Liga“, „Freunde“ lädt einer ein und zeigt einen Code. Der andere scannt ihn und zeigt eine Antwort, die der Gastgeber zurückscannt. Danach sprechen die beiden Geräte direkt miteinander. Dafür müssen sie im selben WLAN oder am selben Handy-Hotspot sein, denn das Spiel fragt keinen fremden Dienst um Hilfe. Manche Gäste-, Schul- und Firmennetze trennen Geräte voneinander, dort klappt es nicht.
+
 ## Was drinsteckt
 
 - **Karten:** Packs aus Eisblöcken, Truhen am Ofen, fünf Seltenheiten, Potenzial und Level für jeden Spieler
 - **Spiel:** drei Blöcke mit Chemie, live wechseln und Taktiken ausspielen, Penaltyschießen, Wiederholungen
 - **Reise:** Nordpfad mit sechs Gegenden, 48 Stationen mit eigenen Regeln und 144 Sternen, dazu ein Karrierebuch mit zehn Kapiteln. Bis zum letzten Kapitel sind es ungefähr 25 bis 35 Stunden, danach geht es offen weiter
 - **Wettbewerbe:** fünf Ligen mit 40 Klubs, Auf- und Abstieg, Pokal, Wochenevents, Polarstern-Cup der besten Klubs, Weltfrostspiele alle drei Saisons, Freiluftspiel auf dem See, private Liga über Teamcodes
+- **Live-Duell:** zwei Geräte im selben WLAN spielen gleichzeitig gegeneinander, verbunden über einen QR-Code oder Link, ohne Konto und ohne Server
 - **Verein:** Trainer, Stadionausbau, Sponsoren, Rivalen, Erfolge, Trophäenraum, Trikot-Editor, Zeitung
 - **Sammeln:** Eispass mit 30 Stufen und Kartenwerkstatt mit Rahmen, Folien und Unterschriften
 - **Einstieg:** geführter Rundgang mit Zeugwartin Hilde und eine Liste für die ersten Schritte
@@ -48,6 +53,8 @@ Jeder Push auf `main` stellt die Seite über GitHub Actions neu bereit. Einmalig
 | `js/world.js`, `js/worldui.js`, `js/worldart.js` | Zweite Liga, Länderturnier, Freiluftspiel, Eispass, Kartenwerkstatt |
 | `js/path.js`, `js/pathui.js`, `js/pathart.js` | Nordpfad, Karrierebuch, Polarstern-Cup, Uhr für die Spielzeit |
 | `js/match.js`, `js/replay.js`, `js/press.js` | Live-Spiel, Wiederholungen, Zeitung |
+| `js/net.js`, `js/scan.js` | Live-Duell: Verbindung, Einladungscode, QR-Codes zeichnen und lesen |
+| `js/duel.js`, `js/duelui.js` | Live-Duell: Ablauf auf zwei Geräten, Duellraum, Bilanz |
 | `js/tutorial.js` | Rundgang, erste Schritte, Hilfe |
 | `js/art.js`, `js/scenes.js`, `js/audio.js` | Zeichnungen, Kopfbilder, Ton |
 | `js/ui.js`, `js/main.js`, `js/en.js`, `css/` | Oberfläche, Bedienung, Übersetzung, Aussehen |

@@ -212,7 +212,8 @@ function detail(id, stay) {
 
 /* ---------- Liga ---------- */
 SCREEN.liga = () => {
-  const s = S.season, T = [["tab", "Tabelle"], ["py", "Ligaleiter"], ["po", "Playoffs"], ["cup", "Pokal", cupOpen() ? "!" : ""], ["ev", "Wochenevent"], ["nat", "Länder", natLive() && (S.nat.me < 0 && S.nat.on || natOpen()) ? "!" : ""], ["star", "Polarstern", starOpen() ? "!" : ""], ["fr", "Freunde"], ["sc", "Scorer"], ["hall", "Ruhmeshalle"]], rk = ranking(); let h = "";
+  if (V.liga === "fr" && !S.seen.nd) { S.seen.nd = 1; save(); }
+  const s = S.season, T = [["tab", "Tabelle"], ["py", "Ligaleiter"], ["po", "Playoffs"], ["cup", "Pokal", cupOpen() ? "!" : ""], ["ev", "Wochenevent"], ["nat", "Länder", natLive() && (S.nat.me < 0 && S.nat.on || natOpen()) ? "!" : ""], ["star", "Polarstern", starOpen() ? "!" : ""], ["fr", "Freunde", S.seen.nd ? "" : "!"], ["sc", "Scorer"], ["hall", "Ruhmeshalle"]], rk = ranking(); let h = "";
   if (V.liga === "tab") {
     const lg = V.lg == null ? s.my : V.lg, R = lg === s.my ? rk : ranking(lg), next = s.phase === "reg" ? schedOf(lg)[s.day] : null;
     h = `${lgSwitch(lg)}<div class="grid"><section class="pan c8 k"><h2 style="margin-bottom:8px">${LEAGUES[lg]}, Saison ${s.n}</h2>${tableHTML(R, R, 1, lg)}<p class="mut" style="margin-top:12px">Die ersten vier ziehen in die Playoffs ein. ${lg ? `Wer das Finale erreicht, steigt in die ${LEAGUES[lg - 1]} auf. ` : ""}${lg < LGN - 1 ? `Die letzten beiden steigen in die ${LEAGUES[lg + 1]} ab. ${s.safe && lg === s.my ? "In dieser Saison bist du davor noch geschützt. " : ""}` : ""}Drei Punkte für einen Sieg, zwei nach Verlängerung.</p></section><section class="pan c4 k">${next ? `<h3 style="margin-bottom:8px">Nächster Spieltag</h3><ul class="res">${next.map(([a, b]) => `<li><img src="${crestURL(clubAt(a))}" alt=""><span>${esc(clubAt(a).nick)} – ${esc(clubAt(b).nick)}</span><img src="${crestURL(clubAt(b))}" alt=""></li>`).join("")}</ul>` : `<h3>Hauptrunde beendet</h3><p style="margin-top:8px">${lg === s.my ? `Du hast sie auf Platz ${s.rank} abgeschlossen.` : `Platz 1 geht an ${esc(cname(clubAt(R[0].i)))}.`}</p>`}${S.hist.length ? `<h3 style="margin:22px 0 8px">Frühere Saisons</h3><ul class="res">${S.hist.slice(0, 6).map(x => `<li><b>${x.n}</b><span>${x.champ ? "Meister" : "Platz " + x.rank}${x.up ? `, ${x.up > 0 ? "Aufstieg" : "Abstieg"}` : ""}<small class="mut" style="display:block">${LEAGUES[x.l] || LEAGUES[0]}</small></span><span class="num">${x.p} Pkt</span></li>`).join("")}</ul>` : ""}</section></div>`;
@@ -232,8 +233,8 @@ SCREEN.liga = () => {
   else if (V.liga === "star") h = starScreen();
   else if (V.pl >= 0 && S.pl[V.pl]) h = plView();
   else {
-    h = `<div class="grid"><section class="pan c6 k"><h2>Dein Team-Code</h2><p class="mut" style="margin:6px 0 14px">Schick ihn Freunden. Er enthält nur Klubname, Wappen und deine 16 Karten.</p><textarea id="mycode" readonly aria-label="Dein Team-Code">${teamCode()}</textarea><button class="btn" style="margin-top:12px" data-act="copy" data-t="mycode">${I.copy}Code kopieren</button></section>
-    <section class="pan c6 k"><h2>Freunde herausfordern</h2><p class="mut" style="margin:6px 0 14px">Füge einen Code ein und spiele gegen dieses Team, ganz ohne Server oder Konto.</p><textarea id="foe" placeholder="EIS-…" aria-label="Code deines Gegners">${esc(V.foe || "")}</textarea><button class="btn red" style="margin-top:12px" data-act="duel">Duell starten</button></section></div>${plPanel()}`;
+    h = `${duelPanel()}<div class="grid"><section class="pan c6 k"><h2>Dein Team-Code</h2><p class="mut" style="margin:6px 0 14px">Schick ihn Freunden. Er enthält nur Klubname, Wappen und deine 16 Karten.</p><textarea id="mycode" readonly aria-label="Dein Team-Code">${teamCode()}</textarea><button class="btn" style="margin-top:12px" data-act="copy" data-t="mycode">${I.copy}Code kopieren</button></section>
+    <section class="pan c6 k"><h2>Gegen ihr Team spielen</h2><p class="mut" style="margin:6px 0 14px">Füge einen Team-Code ein. Der Computer führt dieses Team, dein Freund muss also nicht dabei sein.</p><textarea id="foe" placeholder="EIS-…" aria-label="Code deines Gegners">${esc(V.foe || "")}</textarea><button class="btn red" style="margin-top:12px" data-act="duel">Duell starten</button></section></div>${plPanel()}`;
   }
   return area("liga", "Liga", segHTML("liga", V.liga, T), h);
 };
@@ -261,7 +262,7 @@ function cleanSave(o) {
   o.club0 = o.club.ar; o.club = { city: String(o.club.city).slice(0, 18), nick: String(o.club.nick).slice(0, 18), ab: String(o.club.ab).slice(0, 3), a: co[1], b: co[2], crest: o.club.crest };
   const num = v => { if (typeof v === "string") return /^[a-z0-9]{1,12}$/i.test(v) ? v : 0; if (Array.isArray(v)) return v.map(num); if (v && typeof v === "object") { const q = {}; for (const k in v) if (/^[a-z0-9]{1,12}$/i.test(k)) q[k] = num(v[k]); return q; } return v; };
   if (typeof o.club0 === "string") o.club.ar = o.club0.slice(0, 22); delete o.club0;
-  const c = o.club, pl = o.pl; delete o.club; delete o.pl; const n = num(o); n.club = c; n.pl = pl; return n; // private Ligen prüft plusState
+  const c = o.club, pl = o.pl, du = o.du; delete o.club; delete o.pl; delete o.du; const n = num(o); n.club = c; n.pl = pl; n.du = duelBookClean(du); return n; // private Ligen prüft plusState
 }
 
 /* ---------- Gründung ---------- */
@@ -269,7 +270,7 @@ const F = { city: "Seefrost", nick: "Füchse", crest: "fuchs", col: 0 };
 function startScreen() {
   const [, a, b] = COLOR_CHOICES[F.col], show = [155, 12 * 0 + bestOf(2), bestOf(5)];
   $("#app").innerHTML = `<div class="start"><div class="sc">${sceneSVG(a)}</div><i class="aul"></i><i class="snf"></i><div><h1>Eiszeit</h1><p style="font-size:20px;max-width:440px;margin-top:18px">Sammle Spielerkarten, forme drei Blöcke und führe deinen Klub vom Dorfteich durch fünf Ligen bis ganz nach oben.</p><div class="fan">${show.map((id, i) => cardHTML({ ...base(id), sharp: 0, eff: base(id).ovr }, { x: "" }).replace('style="', `style="transform:translateX(${i * 62}%) rotate(${[-7, 1, 8][i]}deg);`)).join("")}</div></div>
-  <form class="pan" id="found"><div class="row"><img id="fcrest" src="${crestURL({ crest: F.crest, a, b })}" alt="" width="92"><h2 id="fname">${esc(F.city)}<br>${esc(F.nick)}</h2></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="f">Ort<input type="text" id="city" maxlength="18" value="${esc(F.city)}" autocomplete="off" required></label><label class="f">Name<input type="text" id="nick" maxlength="18" value="${esc(F.nick)}" autocomplete="off" required></label></div>
+  <form class="pan" id="found">${DR.inv ? `<p class="ndinv">Du bist zu einem Live-Duell eingeladen. Gründe zuerst deinen Klub, dann geht es gleich los.</p>` : ""}<div class="row"><img id="fcrest" src="${crestURL({ crest: F.crest, a, b })}" alt="" width="92"><h2 id="fname">${esc(F.city)}<br>${esc(F.nick)}</h2></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="f">Ort<input type="text" id="city" maxlength="18" value="${esc(F.city)}" autocomplete="off" required></label><label class="f">Name<input type="text" id="nick" maxlength="18" value="${esc(F.nick)}" autocomplete="off" required></label></div>
   <div><p style="font-weight:600;margin-bottom:6px">Wappen</p><div class="opts">${CREST_CHOICES.map(([k, n]) => `<button type="button" data-act="fc" data-k="${k}" class="${k === F.crest ? "on" : ""}" aria-label="${n}" aria-pressed="${k === F.crest}"><img src="${crestURL({ crest: k, a, b })}" alt=""></button>`).join("")}</div></div>
   <div><p style="font-weight:600;margin-bottom:6px">Farben</p><div class="opts">${COLOR_CHOICES.map(([n, x, y], i) => `<button type="button" data-act="fk" data-i="${i}" class="${i === F.col ? "on" : ""}" aria-label="${n}" aria-pressed="${i === F.col}"><span class="sw" style="background:linear-gradient(115deg,${x} 58%,${y} 58%)"></span></button>`).join("")}</div></div>
   <button class="btn red big" type="submit">Klub gründen</button><div class="row" style="justify-content:center;gap:6px" translate="no">${langChips()}</div><button class="btn gh" type="button" data-act="imp0">Sicherung laden</button></form></div>`;
@@ -281,5 +282,6 @@ function found() {
   const old = loadSave(); if (old) { S = old; tab = "home"; render(); return toast("Dein Spielstand ist wieder da"); } // niemals einen vorhandenen Klub überschreiben
   const [, a, b] = COLOR_CHOICES[F.col], city = F.city.trim() || "Seefrost", nick = F.nick.trim() || "Füchse"; V.team = "line"; V.shop = "box"; V.liga = "tab"; V.pl = -1;
   newGame({ city, nick, ab: city.slice(0, 3).toUpperCase(), a, b, crest: F.crest }); save(); tab = "home"; render(); Snd.play("rare");
+  if (DR.inv) { S.fs = { c: [] }; S.tut = "hi"; S.tutp = 1; save(); DR.v = "inv"; return duelRoom(); } // der Rundgang kommt nach dem Duell
   tutStart(1);
 }

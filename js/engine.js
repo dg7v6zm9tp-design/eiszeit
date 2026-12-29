@@ -1,7 +1,7 @@
 // Spielsimulation in kleinen Schritten. Läuft mit und ohne Darstellung gleich.
 // Koordinaten: Eisfläche 60 x 28, Mitte = 0/0. Team 0 greift nach rechts an.
 "use strict";
-const PERIOD = 1200, OT = 300;
+const PERIOD = 1200, OT = 300, PEN_WHY = ["Haken", "Beinstellen", "Hoher Stock", "Behinderung", "Stockschlag", "Halten"];
 const FORM_ATT = [
   [[-13, -9], [-17, 1], [-13, 9], [-25, -5], [-24, 6]],
   [[7, -10], [3, 1], [7, 10], [-7, -6], [-8, 6]],
@@ -122,7 +122,7 @@ class Match {
     if (r() < .0095 * body && this.s[O].box.length < 2) {
       const c = r.weighted(this.skaters(O), x => x.p.role === "power" || x.p.role === "crush" ? 2.200 : 1); this.s[O].box.push({ id: c.p.id, p: c.p, t: 120 }); this.pim[O] += 2; this.pass(3);
       this.phase = "face"; this.faceAt = [20 * this.dir(P), r.pick([-7, 7])]; this.zone = 2;
-      return { k: "pen", team: O, by: c.p, why: r.pick(["Haken", "Beinstellen", "Hoher Stock", "Behinderung", "Stockschlag", "Halten"]), dur: 1.300 };
+      return { k: "pen", team: O, by: c.p, why: r.pick(PEN_WHY), dur: 1.300 };
     }
     const sn = this.ice / 100 + (this.rule.fog ? .7 : 0) + (this.rule.slick ? .5 : 0), off = this.off(P), def = this.def(O), carP = this.block(P).p[this.car], up = this.count(P) > this.count(O);
     const lose = (hit, z) => {

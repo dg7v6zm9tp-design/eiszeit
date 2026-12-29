@@ -48,13 +48,13 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "Tab" && $("#ov").innerHTML) { const l = $$('#ov button:not([disabled]):not([tabindex="-1"]),#ov textarea,#ov input,#ov select,#ov summary'); if (!l.length) return; const a = document.activeElement, i = l.indexOf(a); if (i < 0 || (ev.shiftKey ? i === 0 : i === l.length - 1)) { ev.preventDefault(); l[ev.shiftKey ? l.length - 1 : 0].focus(); } }
   if (M && !ev.target.matches("input,textarea,select")) matchKey(ev);
 });
-addEventListener("hashchange", () => { const k = location.hash.slice(1); if (S && !M && TABS.some(t => t[0] === k) && k !== tab) { tab = k; render(); } });
+addEventListener("hashchange", () => { if (duelHash()) return; const k = location.hash.slice(1); if (S && !M && TABS.some(t => t[0] === k) && k !== tab) { tab = k; render(); } });
 let _rz; addEventListener("resize", () => { clearTimeout(_rz); _rz = setTimeout(() => fitNames(), 120); });
 function boot(d) {
-  S = (d && d.save && validSave(d.save) && upgradeSave(d.save)) || loadSave(); const k = location.hash.slice(1); tab = (d && d.tab) || (TABS.some(t => t[0] === k) ? k : "home");
+  S = (d && d.save && validSave(d.save) && upgradeSave(d.save)) || loadSave(); const k = location.hash.slice(1), inv = duelHash(); tab = (d && d.tab) || (TABS.some(t => t[0] === k) ? k : "home");
   if (S && !S.seen.v4) achFresh(); // schon Erreichtes nicht einzeln melden
   if (TUT.on) tutStop(); render(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
-  if (S && !S.seen.v5) newsWorld(); else if (S && !S.seen.v6) newsPath(); else if (S && !S.seen.v7) newsLeagues(); else if (S) tutResume();
+  if (inv && S) { DR.v === "inv" && duelRoom(); } else if (S && !S.seen.v5) newsWorld(); else if (S && !S.seen.v6) newsPath(); else if (S && !S.seen.v7) newsLeagues(); else if (S) tutResume();
   if (S && !save()) toast("Dieser Browser speichert nichts. Sichere deinen Stand in den Einstellungen.");
 }
 { const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ save: S, tab })); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data); }

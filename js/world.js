@@ -170,6 +170,7 @@ function worldState(o) {
     const r = arr(X.r).slice(0, s.day).map(d => arr(d).filter(g => Array.isArray(g) && g.length === 5 && g.every(Number.isInteger) && L.includes(g[0]) && L.includes(g[1]))), P = X.po; if (r.length !== s.day || !r.every(d => d.length === 4)) return null;
     const po = P && Array.isArray(P.semis) && P.semis.length === 2 && Array.isArray(P.series) && P.series.length === 1 && [...P.semis, ...P.series].every(x => x && L.includes(x.a) && L.includes(x.b)) && L.includes(P.champ) ? { round: 1, semis: P.semis, series: P.series, champ: P.champ, log: [] } : null; return { s: X.s, r, po, L };
   };
+  s.res = arr(s.res).slice(0, 14).map(d => arr(d).filter(g => Array.isArray(g) && g.length === 5 && g.every(Number.isInteger) && mine.includes(g[0]) && mine.includes(g[1])));
   s.my = int(s.my, 0, was2 ? 1 : LGN - 1); const X = LEAGUES.map((_, k) => k === s.my ? null : cleanX(was2 ? k < 2 ? { s: s.sch2, r: s.res2, po: s.po2 } : null : arr(s.x)[k])), low = rest.filter(i => i > 15);
   const used = X.flatMap(x => x ? x.L : []), whole = new Set([...mine, ...used]).size === mine.length + used.length && (was2 ? used.every(i => i < 16) : used.length === 32);
   if (whole && !was2) s.lg = LEAGUES.map((_, k) => X[k] ? X[k].L : mine);
