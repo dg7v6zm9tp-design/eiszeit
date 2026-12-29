@@ -1,0 +1,9 @@
+/* Nur für die App-Fassung: sichere Ränder und Hinweis zum Installieren */
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{overscroll-behavior:none}
+.start{padding-top:calc(34px + env(safe-area-inset-top,0px));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+#inst{display:flex;gap:14px;align-items:center;background:var(--ice);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4}
+#inst b{display:block;font:italic 850 19px/1.1 var(--disp);margin-bottom:3px}
+#inst button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600}
+@media(max-width:430px){#inst{flex-direction:column;align-items:stretch}}
+.dim,.mov{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 8px));padding-bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 8px))}
