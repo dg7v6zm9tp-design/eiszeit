@@ -1,6 +1,6 @@
 # Eiszeit
 
-Eishockey-Sammelkartenspiel im Browser mit erfundener Liga: Karten sammeln, drei Blöcke formen und den eigenen Klub aus der Tundra-Liga bis ganz nach oben führen. Auf Deutsch und Englisch.
+Eishockey-Sammelkartenspiel im Browser mit erfundener Liga: Karten sammeln, drei Blöcke formen und den eigenen Klub vom Dorfteich durch fünf Ligen bis ganz nach oben führen. Auf Deutsch und Englisch.
 
 ## Spielen
 
@@ -16,8 +16,8 @@ Die Adresse in Safari öffnen, „Teilen“ und „Zum Home-Bildschirm“ wähle
 
 - **Karten:** Packs aus Eisblöcken, Truhen am Ofen, fünf Seltenheiten, Potenzial und Level für jeden Spieler
 - **Spiel:** drei Blöcke mit Chemie, live wechseln und Taktiken ausspielen, Penaltyschießen, Wiederholungen
-- **Reise:** Nordpfad mit sechs Gegenden, 48 Stationen mit eigenen Regeln und 144 Sternen, dazu ein Karrierebuch mit zehn Kapiteln. Bis zum letzten Kapitel sind es ungefähr 15 bis 20 Stunden, danach geht es offen weiter
-- **Wettbewerbe:** zwei Ligen mit Auf- und Abstieg, Pokal, Wochenevents, Polarstern-Cup der besten Klubs, Weltfrostspiele alle drei Saisons, Freiluftspiel auf dem See, private Liga über Teamcodes
+- **Reise:** Nordpfad mit sechs Gegenden, 48 Stationen mit eigenen Regeln und 144 Sternen, dazu ein Karrierebuch mit zehn Kapiteln. Bis zum letzten Kapitel sind es ungefähr 25 bis 35 Stunden, danach geht es offen weiter
+- **Wettbewerbe:** fünf Ligen mit 40 Klubs, Auf- und Abstieg, Pokal, Wochenevents, Polarstern-Cup der besten Klubs, Weltfrostspiele alle drei Saisons, Freiluftspiel auf dem See, private Liga über Teamcodes
 - **Verein:** Trainer, Stadionausbau, Sponsoren, Rivalen, Erfolge, Trophäenraum, Trikot-Editor, Zeitung
 - **Sammeln:** Eispass mit 30 Stufen und Kartenwerkstatt mit Rahmen, Folien und Unterschriften
 - **Einstieg:** geführter Rundgang mit Zeugwartin Hilde und eine Liste für die ersten Schritte

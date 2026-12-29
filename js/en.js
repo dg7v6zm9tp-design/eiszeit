@@ -2296,6 +2296,169 @@ Chemie gibt es für gleichen Klub, gleiches Land und Rollen, die zusammenpassen.
 Momentum|Momentum
 Das Spiel steigt nach Spieltag {0}.|The game takes place after matchday {0}.
 Neue Sterne {0}|New stars {0}
+Taiga-Liga|Taiga League
+Fjord-Liga|Fjord League
+Teich-Liga|Pond League
+Moschusochsen|Musk Oxen
+Zottelring|Shaggy Ring
+Biber|Beavers
+Dammhalle|Dam Hall
+Spechte|Woodpeckers
+Hohlstamm|Hollow Trunk
+Fliegenpilze|Toadstools
+Hexenring|Fairy Ring
+Elche|Moose
+Schaufelhalle|Antler Hall
+Auerhähne|Grouse
+Fächerdach|Fan Roof
+Keiler|Boars
+Eichelgrund|Acorn Hollow
+Eichhörnchen|Squirrels
+Nussknackerhalle|Nutcracker Hall
+Äxte|Axes
+Sägewerk|Sawmill
+Möwen|Gulls
+Fischbrötchen-Arena|Fish Roll Arena
+Leuchttürme|Lighthouses
+Lampenhaus|Lamp House
+Seepferdchen|Seahorses
+Algengarten|Kelp Garden
+Flaschenpost|Bottle Mail
+Strandgut|Flotsam
+Papageitaucher|Puffins
+Felsnische|Rock Ledge
+Windrosen|Compass Roses
+Halle Acht Winde|Eight Winds Hall
+Robben|Seals
+Sandbank|Sandbank
+Quallen|Jellyfish
+Leuchtbecken|Glow Basin
+Blesshühner|Coots
+Entenweiher|Duck Pond
+Karpfen|Carp
+Schilfgürtel|Reed Belt
+Mühlräder|Mill Wheels
+Mahlgang|Millstone
+Milchkannen|Milk Churns
+Alte Molkerei|Old Dairy
+Rüben|Beets
+Feldscheune|Field Barn
+Zaunkönige|Wrens
+Gartenlaube|Garden Shed
+Teekessel|Teakettles
+Warme Stube|Warm Parlour
+Zottelderby|Shaggy derby
+Dammderby|Dam derby
+Klopfderby|Knock-knock derby
+Pilzderby|Mushroom derby
+Schaufelderby|Antler derby
+Balzderby|Strutting derby
+Eichelderby|Acorn derby
+Nussderby|Nut derby
+Sägederby|Sawmill derby
+Möwenderby|Gull derby
+Lampenderby|Lamp derby
+Algenderby|Kelp derby
+Korkenderby|Cork derby
+Klippenderby|Cliff derby
+Wetterderby|Weather derby
+Sandbankderby|Sandbank derby
+Leuchtderby|Glow derby
+Weiherderby|Duck pond derby
+Schilfderby|Reed derby
+Mühlenderby|Mill derby
+Molkereiderby|Dairy derby
+Ackerderby|Field derby
+Heckenderby|Hedge derby
+Teestubenderby|Tearoom derby
+Steige in eine höhere Liga auf|Win promotion to a higher league
+Steige {0}-mal auf|Win promotion {0} times
+Taiga-Meister|Taiga champions
+Die beste Mannschaft der dritten Liga.|The best team in the third league.
+Fjord-Meister|Fjord champions
+Die beste Mannschaft der vierten Liga.|The best team in the fourth league.
+Teich-Meister|Pond champions
+Die beste Mannschaft der fünften Liga.|The best team in the fifth league.
+Weniger Stahl, mehr von den stärksten Karten, die du gerade finden kannst.|Less Steel, more of the strongest cards you can find right now.
+Kein Stahl, dafür die besten Aussichten auf seltene Karten.|No Steel, but the best chances of rare cards.
+Drei Karten und ein ordentlicher Beutel Taler.|Three cards and a decent bag of thalers.
+Vier Karten, dazu vielleicht ein Trainer.|Four cards, plus maybe a coach.
+Die seltenste Truhe mit den besten Karten, und oft steckt ein Trainer drin.|The rarest chest with the best cards, and there is often a coach inside.
+Eines der besten Talente bis 22, die du finden kannst|One of the best talents up to age 22 you can find
+Leute vom Land|Country folk
+Nur Karten von Klubs, die nie ganz oben angefangen haben.|Only cards from clubs that did not start out at the very top.
+Die lassen nur Leute vom Land aufs Eis.|They only let country folk onto the ice.
+Steige in die {0} auf|Win promotion to the {0}
+Vom Dorfteich ans Meer: In der Fjord-Liga kennt uns noch niemand. Das ist der beste Moment, um anzukommen.|From the village pond to the sea: nobody knows us in the Fjord League yet. That is the best moment to arrive.
+Die Hallen sind größer, die Checks härter und der Kakao ist teurer. Und hinter dem nächsten Wald liegt schon die nächste Liga.|The arenas are bigger, the checks are harder and the cocoa costs more. And beyond the next forest lies the next league.
+Noch eine Stufe, dann spielen wir ganz oben. Der Schrank im Vereinsheim ist abgestaubt, es fehlt nur noch etwas Silbernes.|One more step and we play at the very top. The cabinet in the clubhouse is dusted, all it needs now is something silver.
+je Karte|per card
+ab {0}|from the {0}
+{0}, ab der {1}|{0}, from the {1}
+Ab der|From the
+Legende {0}, ab der {1}|Legend {0}, from the {1}
+Sammle Spielerkarten, forme drei Blöcke und führe deinen Klub vom Dorfteich durch fünf Ligen bis ganz nach oben.|Collect player cards, build three lines and lead your club from the village pond through five leagues to the very top.
+Karten bis {0}, Potenzial bis {1}|Cards up to {0}, potential {1}
+Alle Karten, auch Legenden|Every card, legends too
+Ligaleiter|League ladder
+Ihr seid hier|You are here
+{0}, Tabelle ansehen|{0}, view the table
+Mit dem Aufstieg in die {0}: Stärke {1}, Potenzial {2}.|With promotion to the {0}: strength {1}, potential {2}.
+Die Ligaleiter|The league ladder
+Fünf Ligen, 40 Klubs und ein sehr weiter Weg nach oben.|Five leagues, 40 clubs and a very long way up.
+Auf und ab|Up and down
+Beide Finalisten steigen auf. Es reicht also, das Finale zu erreichen.|Both finalists go up. So reaching the final is enough.
+Die letzten beiden der Tabelle steigen ab. In der {0} steigt niemand ab.|The bottom two of the table go down. Nobody goes down from the {0}.
+Jede Liga hat einen eigenen Pokal für den Sieger, und je höher die Liga, desto höher die Prämien.|Every league has its own trophy for the winner, and the higher the league, the bigger the prize money.
+Deine Fundgrenze|Your scouting limit
+Die besten Spieler des Landes wechseln nur zu Klubs, die weit oben spielen.|The best players in the country only join clubs that play near the top.
+In Packs, Truhen, auf dem Markt und beim Tauschen findest du zurzeit Karten bis Stärke {0} und Potenzial {1}.|In packs, in chests, on the market and in trades you can currently find cards up to strength {0} and potential {1}.
+In Packs, Truhen, auf dem Markt und beim Tauschen findest du zurzeit Karten bis Stärke {0} und Potenzial {1}, also alle.|In packs, in chests, on the market and in trades you can currently find cards up to strength {0} and potential {1}, which means all of them.
+Einmal erreicht, bleibt die Grenze auch nach einem Abstieg. Training und Schliff heben deine Karten jederzeit darüber hinaus.|Once reached, the limit stays even after relegation. Training and sharpening can lift your cards beyond it at any time.
+Ligaleiter ansehen, ihr spielt in der {0}|View the league ladder, you play in the {0}
+Karten bis Stärke {0}|Cards up to strength {0}
+Alle Karten sind im Topf|Every card is in the draw
+Dein Ruf reicht für Potenzial bis {0}.|Your reputation covers potential up to {0}.
+In der {0} findest du Karten bis Stärke {1}.|In the {0} you will find cards up to strength {1}.
+Euer Ruf reicht für jeden Spieler des Landes, sogar für Legenden.|Your reputation attracts any player in the country, even legends.
+Legenden gibt es erst in der {0}.|Legends only appear in the {0}.
+Noch ist diese Karte zu gut für euren Ruf.|This card is still too good for your reputation.
+Du kannst sie ab der {0} finden.|You can find it from the {0} upwards.
+Neue Fundgrenze: Stärke {0}, Potenzial {1}|New scouting limit: strength {0}, potential {1}
+Keine Fundgrenze mehr|No more scouting limit
+Ab sofort stecken stärkere Spieler in Packs, Truhen und auf dem Markt.|From now on, stronger players turn up in packs, in chests and on the market.
+Ab sofort kannst du jeden Spieler des Landes finden, auch Legenden.|From now on you can find any player in the country, legends included.
+In die {0}|To the {0}
+Wechsel in allen Ligen|Moves in all leagues
+Fünf Ligen|Five leagues
+Fundgrenze|Scouting limit
+Taiga-Liga, Fjord-Liga und Teich-Liga sind neu, mit 24 weiteren Klubs und über 500 neuen Karten.|The Taiga League, Fjord League and Pond League are new, with 24 more clubs and over 500 new cards.
+Ihr bleibt in der {0}.|You stay in the {0}.
+Die stärksten Spieler findest du erst weiter oben.|You only find the strongest players further up.
+Für dich gilt gerade Stärke {0} und Potenzial {1}.|Right now your limit is strength {0} and potential {1}.
+Was du schon hast, behältst du.|You keep everything you already have.
+Die stärksten Spieler gibt es nur weit oben. Ihr wart schon ganz oben, für euch gilt keine Grenze.|The strongest players are only found near the top. You have already been at the very top, so there is no limit for you.
+Neue Pokale|New trophies
+Auch die Sieger der drei neuen Ligen bekommen eine Trophäe.|The winners of the three new leagues get a trophy too.
+Einige Ziele sind neu geordnet. Was abgehakt war, bleibt abgehakt.|Some goals have been rearranged. Whatever was ticked off stays ticked off.
+Hej! Dein Klub, deine Karten und deine Saison sind alle noch da.|Hey! Your club, your cards and your season are all still here.
+Unter der {0} hat sich aber einiges getan:|But a lot has happened below the {0}:
+Zur Ligaleiter|To the league ladder
+Dabei ist, wer in der {0} die Hauptrunde unter den ersten zwei beendet oder Meister wird.|You qualify by finishing the {0} regular season in the top two or by becoming champions.
+Auch der Sieg im Nordlicht-Pokal reicht, wenn ihr in einer der beiden obersten Ligen spielt.|Winning the Northern Lights Cup is enough too, as long as you play in one of the top two leagues.
+Ihr spielt gerade in der {0}.|You currently play in the {0}.
+Wer das Finale erreicht, steigt auf.|Reach the final and you go up.
+Und je höher ihr spielt, desto stärkere Spieler stecken in Packs und Truhen.|And the higher you play, the stronger the players in packs and chests.
+Die Besten des Landes kommen nicht auf einen Dorfteich.|The best in the country won't come to a village pond.
+Dann nichts wie hoch|Then up we go
+Schau dir die Ligaleiter an|Take a look at the league ladder
+Es gibt fünf Ligen, von der Teich-Liga bis zur Polarkreis-Liga. Beide Finalisten steigen auf, die letzten beiden der Tabelle steigen ab.|There are five leagues, from the Pond League to the Arctic Circle League. Both finalists go up, the bottom two of the table go down.
+Je höher die Liga, desto höher sind die Prämien und desto stärker die Gegner.|The higher the league, the bigger the prize money and the stronger the opponents.
+Polarstern-Cup: für die ersten zwei der Hauptrunde der Polarkreis-Liga, für den Meister und für den Pokalsieger, wenn er in einer der beiden obersten Ligen spielt. Gespielt wird in der Saison danach.|North Star Cup: for the top two of the Arctic Circle League regular season, for the champions, and for the cup winners if they play in one of the top two leagues. It is played the season after.
+Es gibt eine Fundgrenze: Die stärksten Spieler findest du erst, wenn du in höheren Ligen spielst. Sie gilt für Packs, Truhen, Markt und Tausch und steigt mit jedem Aufstieg.|There is a scouting limit: you only find the strongest players once you play in higher leagues. It applies to packs, chests, the market and trades, and it rises with every promotion.
+Hast du eine Fundgrenze einmal erreicht, bleibt sie auch nach einem Abstieg. Legenden gibt es ab der Polarkreis-Liga.|Once you have reached a scouting limit, it stays even after relegation. Legends appear from the Arctic Circle League.
+{0}, Saison {1} ist vorbei|{0}, season {1} is over
+Finale, beide steigen auf|Final, both go up
 `;
 const EN_X = new Map(), EN_P = [];
 for (const l of EN_TEXT.split("\n")) { const i = l.indexOf("|"); if (i < 0) continue; const a = l.slice(0, i), b = l.slice(i + 1); if (a.includes("{")) EN_P.push([a, b]); else EN_X.set(a, b); }

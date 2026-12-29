@@ -1,14 +1,6 @@
-// Oberflächen: Ligawechsel, Weltfrostspiele, Eispass, Kartenwerkstatt, Kacheln der Zentrale
+// Oberflächen: Weltfrostspiele, Eispass, Kartenwerkstatt, Kacheln der Zentrale
 "use strict";
 Object.assign(V, { lg: null, dk: null, dt: "f" });
-
-/* ---------- Zwei Ligen ---------- */
-const lgSwitch = lg => `<div class="lgs">${LEAGUES.map((n, i) => `<button class="chip ${lg === i ? "on" : ""}" data-act="lgv" data-k="${i}" aria-pressed="${lg === i}">${n}${S.season.my === i ? "<small>deine Liga</small>" : ""}</button>`).join("")}</div>`;
-// Kopf des Saisonberichts bei Auf- und Abstieg
-function mvHTML(r) {
-  const L = i => `<li class="${i === USER ? "u" : ""}"><img src="${crestURL(clubAt(i))}" alt=""><b>${esc(clubAt(i).nick)}</b></li>`; if (!r.auf || !r.auf.length) return "";
-  return `<section class="mvb ${r.mv > 0 ? "up" : r.mv < 0 ? "dn" : ""}">${r.mv ? `<h2>${r.mv > 0 ? "Ihr seid aufgestiegen!" : "Ihr seid abgestiegen"}</h2><p>${r.mv > 0 ? `Willkommen in der ${LEAGUES[0]}. Hier sind die Gegner stärker und die Prämien höher.` : `In der ${LEAGUES[1]} warten andere Gegner. Erreicht ihr das Finale, seid ihr sofort wieder oben.`}</p>` : ""}<div><span><small>Steigen auf</small><ul>${r.auf.map(L).join("")}</ul></span><i>${I.up}</i><span><small>Steigen ab</small><ul>${r.ab.map(L).join("")}</ul></span></div></section>`;
-}
 
 /* ---------- Weltfrostspiele ---------- */
 const flagIMG = i => `<img src="${crestURL(natClub(i))}" alt="">`;

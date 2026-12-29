@@ -2,7 +2,7 @@
 "use strict";
 
 /* ---------- Rivalen: Klubs merken sich, wie die letzten Spiele ausgingen ---------- */
-const DERBY = ["Küstenderby", "Stollenderby", "Fjordderby", "Nebelderby", "Gipfelderby", "Glutderby", "Hammerderby", "", "Turmderby", "Laubderby", "Sumpfderby", "Pelzderby", "Schienenderby", "Muschelderby", "Glockenderby", "Sternenderby"];
+const DERBY = ["Küstenderby", "Stollenderby", "Fjordderby", "Nebelderby", "Gipfelderby", "Glutderby", "Hammerderby", "", "Turmderby", "Laubderby", "Sumpfderby", "Pelzderby", "Schienenderby", "Muschelderby", "Glockenderby", "Sternenderby", "Zottelderby", "Dammderby", "Klopfderby", "Pilzderby", "Schaufelderby", "Balzderby", "Eichelderby", "Nussderby", "Sägederby", "Möwenderby", "Lampenderby", "Algenderby", "Korkenderby", "Klippenderby", "Wetterderby", "Sandbankderby", "Leuchtderby", "Weiherderby", "Schilfderby", "Mühlenderby", "Molkereiderby", "Ackerderby", "Heckenderby", "Teestubenderby"];
 const RIV_FLOOR = 45, RIV_ARCH = 60, DERBY_PAY = 150;
 const newRival = () => ({ h: 0, w: 0, l: 0, gf: 0, ga: 0, st: 0, r: [] }); // h Hitze, st Serie aus deiner Sicht, r letzte Spiele
 const neighbour = () => S.season && S.season.nb != null ? S.season.nb : S.riv.nb;
@@ -154,7 +154,7 @@ const ACH = {
   trainer: { g: "klub",  n: "Volle Bank",     s: [3, 6, 10],       t: n => `Verpflichte ${n} Trainer`, v: () => Object.keys(S.co.own).length },
   bau:     { g: "klub",  n: "Großbaustelle",  s: [5, 15, 25],      t: n => `Erreiche zusammen ${n} Stadionstufen`, v: () => Object.values(S.ar).reduce((a, b) => a + b, 0) },
   sponsor: { g: "klub",  n: "Werbegesicht",   s: [1, 5, 15],       t: n => n === 1 ? "Erfülle ein Sponsorenziel" : `Erfülle ${n} Sponsorenziele`, v: () => S.ct.sp },
-  auf:     { g: "titel", n: "Fahrstuhl nach oben", s: [1, 2, 4],   t: n => n === 1 ? "Steige in die Polarkreis-Liga auf" : `Steige ${n}-mal in die Polarkreis-Liga auf`, v: () => S.ct.up },
+  auf:     { g: "titel", n: "Fahrstuhl nach oben", s: [1, 2, 4],   t: n => n === 1 ? "Steige in eine höhere Liga auf" : `Steige ${n}-mal auf`, v: () => S.ct.up },
   land:    { g: "titel", n: "Fahnenträger",   s: [1, 3, 6],        t: n => n === 1 ? "Gewinne eine Medaille bei den Weltfrostspielen" : `Gewinne ${n} Medaillen bei den Weltfrostspielen`, v: () => S.ct.na },
   frei:    { g: "spiel", n: "Kältefest",      s: [1, 3, 8],        t: n => n === 1 ? "Gewinne ein Freiluftspiel" : `Gewinne ${n} Freiluftspiele`, v: () => S.ct.fr },
   pass:    { g: "klub",  n: "Dauergast",      s: [30, 100, 250],   t: n => `Hol ${n} Belohnungen aus dem Eispass`, v: () => S.ct.pa },
@@ -174,10 +174,11 @@ const REC = {
 };
 // Merkt sich Bestwerte, gibt den Namen des Rekords zurück, wenn ein älterer gebrochen wurde
 function recPut(k, v, o = {}, low) { const x = S.rec[k]; if (x && (low ? v >= x.v : v <= x.v)) return null; S.rec[k] = { v, n: S.season.n, ...o }; return x ? k : null; }
+const LG_CUP = ["titel", "tundra", "taiga", "fjord", "teich"]; // Trophäe für den Sieger jeder Liga
 const TROPHY = {
   titel:  { n: "Meisterschaft", t: "Die Krone der Polarkreis-Liga." }, pokal: { n: "Nordlicht-Pokal", t: "Vier Runden, kein Ausrutscher." }, haupt: { n: "Hauptrundensieg", t: "Nach 14 Spielen ganz oben." },
   schild: { n: "Derbyschild", t: "Für den direkten Vergleich mit dem Nachbarn." }, event: { n: "Wochenmedaille", t: "Fünf Siege unter fremden Regeln." },
-  tundra: { n: "Tundra-Meister", t: "Die beste Mannschaft der zweiten Liga." }, land: { n: "Weltfrost-Krone", t: "Gold bei den Weltfrostspielen." }, see: { n: "Schneekugel", t: "Ein Sieg unter freiem Himmel." },
+  tundra: { n: "Tundra-Meister", t: "Die beste Mannschaft der zweiten Liga." }, taiga: { n: "Taiga-Meister", t: "Die beste Mannschaft der dritten Liga." }, fjord: { n: "Fjord-Meister", t: "Die beste Mannschaft der vierten Liga." }, teich: { n: "Teich-Meister", t: "Die beste Mannschaft der fünften Liga." }, land: { n: "Weltfrost-Krone", t: "Gold bei den Weltfrostspielen." }, see: { n: "Schneekugel", t: "Ein Sieg unter freiem Himmel." },
   stern: { n: "Polarstern", t: "Der Cup der besten Klubs aus acht Ländern." }, krone: { n: "Krone des Nordens", t: "Sechs Splitter, zehn Kapitel, eine lange Reise." },
 };
 function trophy(k, o = {}) { S.tro.push({ k, n: S.season.n, ...o }); if (S.tro.length > 120) S.tro.shift(); }
@@ -213,14 +214,14 @@ function clubSeason(rep) {
   if (rep.prize.champ) trophy("titel"); rivSeason();
 }
 // Zuschauerzahl für Anzeige und Zeitung
-const crowdSize = (home, i, derby) => { const r = RNG(hash(S.seed + S.season.n * 20 + S.season.day, i + 3)), cap = home ? [480, 1900, 3600, 5800, 8200, 11500][S.ar.t] : i > 7 ? 1700 + (i - 8) * 420 : 4200 + i * 730; return Math.round(cap * Math.min(1, (derby ? .95 : .7) + r() * .25)); };
+const crowdSize = (home, i, derby) => { const r = RNG(hash(S.seed + S.season.n * 20 + S.season.day, i + 3)), cap = home ? [480, 1900, 3600, 5800, 8200, 11500][S.ar.t] : (isPro(i) ? [5600, 3600, 2200, 1300, 700][lgOf(i)] : 420) * (1 + hash(i, 5) % 60 / 100); return Math.round(cap * Math.min(1, (derby ? .95 : .7) + r() * .25)); };
 
 /* ---------- Spielstand ---------- */
 function clubState(o) {
   const has = (t, k) => Object.prototype.hasOwnProperty.call(t, k), int = (v, lo, hi) => clamp(Math.round(+v || 0), lo, hi), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
   const old = !o.riv, known = knownId;
-  const R = obj(o.riv), two = !o.season && o.lg && o.lg[1].includes(USER), nb = isPro(R.nb) ? R.nb : RNG(hash(o.seed, 19)).int(0, 6) + (two ? 9 : 0);
-  o.riv = { nb, d: [0, 1, 2, 3].map(i => int(arr(R.d)[i], 0, 99)), c: Array.from({ length: 16 }, (_, i) => { const c = obj(arr(R.c)[i]); return { h: int(c.h, i === nb ? RIV_FLOOR : 0, 100), w: int(c.w, 0, 9999), l: int(c.l, 0, 9999), gf: int(c.gf, 0, 99999), ga: int(c.ga, 0, 99999), st: int(c.st, -999, 999), r: arr(c.r).filter(x => Array.isArray(x) && x.length === 4).slice(0, 5).map(x => x.map(v => int(v, 0, 999))) }; }) };
+  const R = obj(o.riv), home = !o.season && o.lg ? o.lg.find(l => l.includes(USER)).filter(isPro) : [0, 1, 2, 3, 4, 5, 6], nb = isPro(R.nb) ? R.nb : home[RNG(hash(o.seed, 19)).int(0, 6)];
+  o.riv = { nb, d: [0, 1, 2, 3].map(i => int(arr(R.d)[i], 0, 99)), c: Array.from(CLUBS, (_, i) => { const c = obj(arr(R.c)[i]); return { h: int(c.h, i === nb ? RIV_FLOOR : 0, 100), w: int(c.w, 0, 9999), l: int(c.l, 0, 9999), gf: int(c.gf, 0, 99999), ga: int(c.ga, 0, 99999), st: int(c.st, -999, 999), r: arr(c.r).filter(x => Array.isArray(x) && x.length === 4).slice(0, 5).map(x => x.map(v => int(v, 0, 999))) }; }) };
   const K = obj(o.kit), N = newKits(); o.kit = { m: has(K, "m") ? int(K.m, 0, 2) : 1, u: K.u ? 1 : 0 };
   for (const s in KITS) { const k = obj(K[s]); o.kit[s] = { p: has(PATTERNS, String(k.p)) ? k.p : N[s].p, c: [0, 1, 2].map(i => Array.isArray(k.c) ? int(k.c[i], 0, KCOL.length - 1) : N[s].c[i]), y: int(k.y == null ? N[s].y : k.y, 0, 3) }; }
   const s = obj(o.spn); o.spn = has(SPONS, String(s.k)) && has(SP_GOAL, String(s.g)) ? { k: s.k, t: int(s.t, 0, 2), g: s.g, z: int(s.z, 1, 999), c: int(s.c, 0, 999), n: int(s.n, 0, 999), f: int(s.f, 0, 999), b: int(s.b, 0, 9999), s: int(s.s, 0, 999), l: int(s.l, 0, 3), ok: s.ok ? 1 : 0 } : null;
@@ -246,6 +247,6 @@ function matchInfo(kind, opp) {
   if (kind === "star") return { foe: PST + starFoe(), home: S.ps.r % 2 === 0, stage: 0, derby: false, final: S.ps.r === 4, out: 0, open: 0, nat: null, name: "", slot: S.ps.r === 4 ? "x" : S.ps.r % 2 ? "a" : "h", c: 15000 + S.ps.r * 1700 + hash(S.seed, S.ps.r + 40) % 1200 };
   const g = kind === "liga" ? nextGame() : null, foe = g ? g.opp : kind === "nat" ? NAT + natFoe() : kind === "cup" ? cupFoe() : kind === "event" ? evTeamIdx(S.ev.i) : -1, home = g ? g.h === USER : true, stage = g && g.kind === "po" ? S.season.po.round + 1 : 0;
   const derby = kind !== "event" && isDerby(foe), final = stage === 2 || kind === "cup" && S.cup.r === 3 || kind === "nat" && S.nat.r === 4, out = kind === "liga" && isOutdoor() ? 1 : 0;
-  return { foe, home, stage, derby, final, out, open: out, nat: kind === "nat" ? S.nat.me : null, name: out ? "Freiluftspiel" : derby ? derbyName(foe) : "", slot: kitFor(kind, home, derby, final || out), c: out ? 21000 + hash(S.seed, S.season.n) % 6000 : kind === "nat" ? 14000 + S.nat.r * 1500 + hash(S.seed, S.nat.r) % 1200 : crowdSize(home, Math.max(0, foe % AM), derby || final) };
+  return { foe, home, stage, derby, final, out, open: out, nat: kind === "nat" ? S.nat.me : null, name: out ? "Freiluftspiel" : derby ? derbyName(foe) : "", slot: kitFor(kind, home, derby, final || out), c: out ? 21000 + hash(S.seed, S.season.n) % 6000 : kind === "nat" ? 14000 + S.nat.r * 1500 + hash(S.seed, S.nat.r) % 1200 : crowdSize(home, foe, derby || final) };
 }
 const derbyName = i => i === neighbour() ? DERBY[i] : "Duell der Erzrivalen";

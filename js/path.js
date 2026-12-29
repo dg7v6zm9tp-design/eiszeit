@@ -25,7 +25,7 @@ const NRULE = {
   alt:    { n: "Alte Haudegen",    t: "Nur Spieler ab 29 Jahren.", f: p => p.age >= 29 },
   rost:   { n: "Ohne Glanz",       t: "Nur Stahl- und Frost-Karten.", f: p => p.ovr < 80 && !p.legend },
   zwei:   { n: "Zweite Reihe",     t: "Niemand aus deiner Stammaufstellung.", f: p => !S.line.b.flat().includes(p.id) && S.line.g !== p.id },
-  tundra: { n: "Tundra-Trikots",   t: "Nur Karten aus Klubs der Tundra-Seite.", f: p => p.club > 7 },
+  tundra: { n: "Leute vom Land",   t: "Nur Karten von Klubs, die nie ganz oben angefangen haben.", f: p => p.club > 8 },
   nord:   { n: "Nordlandtreue",    t: "Nur Spieler aus Skarland, Routavia und Firnland.", f: p => [0, 1, 3].includes(p.nat) },
   neu:    { n: "Frische Gesichter", t: "Nur Karten mit höchstens zehn Einsätzen.", f: p => !S.own[p.id] || S.own[p.id].gp <= 10 },
 };
@@ -55,16 +55,16 @@ const ngText = ([k, n]) => NGOAL[k].t(n);
 
 /* ---------- Die sechs Gegenden ---------- */
 const REG = [
-  { n: "Birkenbucht",   lo: 64, hi: 70,   d: "Kleine Häfen, dünnes Eis und viel Herz",
+  { n: "Birkenbucht",   lo: 60, hi: 67,   d: "Kleine Häfen, dünnes Eis und viel Herz",
     t: "Hier hat alles angefangen. Früher zog eine Mannschaft von Bucht zu Bucht und spielte um die Krone des Nordens. Als sie zerbrach, nahm jede Gegend einen Splitter mit.",
     c: { fn: "Ragna", ln: "Kielholt" }, q: ["Den Splitter? Den hatten schon meine Großeltern im Netz. Hol ihn dir, wenn du kannst.", "Sauber gespielt. Nimm ihn mit, bei uns hat er lange genug nach Fisch gerochen."] },
-  { n: "Nebelwald",     lo: 72, hi: 78,   d: "Wo man die Scheibe erst hört und dann sieht",
+  { n: "Nebelwald",     lo: 70, hi: 77,   d: "Wo man die Scheibe erst hört und dann sieht",
     t: "Im Nebelwald brennen die Laternen auch am Mittag. Verlass dich auf deine Blöcke, nicht auf deine Augen.",
     c: { fn: "Ansgar", ln: "Moosrain" }, q: ["Wir haben euch schon gehört, da wart ihr noch zwei Täler entfernt.", "Der Wald hat zugesehen und nickt. Der zweite Splitter gehört euch."] },
-  { n: "Kupfertal",     lo: 79, hi: 84.5,   d: "Funken, Dampf und Schultern wie Schränke",
+  { n: "Kupfertal",     lo: 78, hi: 84,   d: "Funken, Dampf und Schultern wie Schränke",
     t: "Unter Tage wird jede Schicht mit einem Spiel beendet. Die Leute hier sind freundlich, ihre Checks sind es nicht.",
     c: { fn: "Griet", ln: "Stollenbeck" }, q: ["Wer hier gewinnt, hat sich den Helm verdient. Setz schon mal einen auf.", "Das war ehrliche Arbeit. Der Splitter liegt in der Werkzeugkiste, ganz unten."] },
-  { n: "Gletscherpass", lo: 85, hi: 90,   d: "Dünne Luft und blankes Blau",
+  { n: "Gletscherpass", lo: 84.5, hi: 89.5,   d: "Dünne Luft und blankes Blau",
     t: "Über den Pass kommt nur, wer sich seine Kraft einteilt. Wechsle früh, atme tief und schau nicht nach unten.",
     c: { fn: "Loris", ln: "Spaltenweit" }, q: ["Man sagt, uns gibt es gar nicht. Frag nach dem Spiel noch einmal.", "Ihr dürft allen erzählen, dass es uns gibt. Und dass ihr gewonnen habt."] },
   { n: "Donnerküste",   lo: 89.5, hi: 94, d: "Jede Welle klatscht Beifall, nur nicht für euch",
@@ -91,7 +91,7 @@ const STN = [
   ST("Sumpfkate",    "Moorgeister",     "irrlicht",  "#2b5b52", "#cdf27a", "still",       ["reg", 1], ["b3", 1], "Wer an der Bande ruft, weckt den Sumpf. Also bleibt es still."),
   ST("Pechhütte",    "Köhler",          "laterne",   "#2d2a2a", "#ff9d4a", "luft",        ["p1", 1], ["goals", 4], "Rauch in der Lunge, Kohle unter den Kufen."),
   ST("Igelloh",      "Borstenvieh",     "igel",      "#6d4b34", "#f3d9a0", "straf",       ["pp", 1], ["pim", 6], "Sie halten, haken und entschuldigen sich danach."),
-  ST("Krähenhorst",  "Rabauken",        "dohle",     "#39424f", "#d8dfe8", "tundra",      ["hits", 10], ["diff", 2], "Die lassen nur Leute von der Tundra-Seite aufs Eis."),
+  ST("Krähenhorst",  "Rabauken",        "dohle",     "#39424f", "#d8dfe8", "tundra",      ["hits", 10], ["diff", 2], "Die lassen nur Leute vom Land aufs Eis."),
   ST("Farnkuhle",    "Unken",           "kroete",    "#5a6b2a", "#ffd9a0", "nebel rueck", ["reg", 1], ["saves", 24], "Eine Unke hat das Ergebnis schon vorhergesagt."),
   ST("Nebelwald",    "Geweihwächter",   "hirsch",    "#24473a", "#e9c987", "nebel",       ["ga", 2], ["scor", 3], "Zwölf Laternen, elf Schatten und ein sehr großer Hirsch."),
 
@@ -199,7 +199,7 @@ function newStar() {
   S.ps = { n: S.season.n, g: [t.slice(0, 4), t.slice(4)], st: t.map(() => Math.round((r() * 4 - 2) * 10) / 10), r: 0, gm: [], ko: [], on: 1, win: -1, med: 0, paid: 0 }; S.psq = 0;
 }
 // Wer darf im nächsten Jahr mitspielen?
-const starQual = () => { const s = S.season; return s.my === 0 && s.phase !== "reg" && (s.rank <= 2 || s.po && s.po.champ === USER) || !!S.cup && S.cup.win === USER; };
+const starQual = () => { const s = S.season; return s.my === 0 && s.phase !== "reg" && (s.rank <= 2 || s.po && s.po.champ === USER) || s.my < 2 && !!S.cup && S.cup.win === USER; };
 const starLevel = () => Math.max(...S.season.lg[0].filter(isPro).map(i => aiTeam(i).rating));
 function starFoeTeam(i) { const c = STARS[i]; return tunedTeam(poolLine(8 + i), { idx: PST + i, club: c, ab: c.ab, name: c.nick }, starLevel() - .8 + S.ps.st[i] * .8 + S.ps.r * .5); }
 const starTeam = i => i === USER ? userTeam() : starFoeTeam(i);
@@ -232,14 +232,14 @@ function finishStar(res) {
 
 /* ---------- Karrierebuch: zehn Kapitel vom Dorfteich bis zur Krone ---------- */
 const upWins = () => S.hist.filter(h => !h.l).reduce((a, h) => a + (h.w || 0), 0) + (S.season.my ? 0 : S.season.tab[USER].w + S.season.tab[USER].ow);
-const inPO = s => s.phase !== "reg" && s.rank <= 4, poAny = () => S.hist.some(h => h.rank <= 4) || inPO(S.season) ? 1 : 0, poUp = () => S.hist.some(h => !h.l && h.rank <= 4) || !S.season.my && inPO(S.season) ? 1 : 0;
+const inPO = s => s.phase !== "reg" && s.rank <= 4, poAny = () => S.hist.some(h => h.rank <= 4) || inPO(S.season) ? 1 : 0;
 const cupBest = () => S.st.cups ? 4 : S.kb.cup, teamR = () => Math.round(ratingOf(S.line, undefined, coachFx().chem)), arSum = () => Object.values(S.ar).reduce((a, b) => a + b, 0), cardN = () => Object.keys(S.own).length;
 const KG = {
   wins: [n => `Gewinne ${n} Spiele`, () => S.st.w], team: [n => `Bring dein Team auf Stärke ${n}`, teamR], cards: [n => `Besitze ${n} verschiedene Karten`, cardN], build: [n => `Erreiche zusammen ${n} Stadionstufen`, arSum],
   coach: [n => n === 1 ? "Verpflichte einen Trainer" : `Verpflichte ${n} Trainer`, () => Object.keys(S.co.own).length], star2: [() => "Bring einen Trainer auf zwei Sterne", () => Object.values(S.co.own).some(s => s > 1) ? 1 : 0],
   path: [n => `Gewinne ${n} Stationen am Nordpfad`, pathWins], stars: [n => `Sammle ${n} Sterne am Nordpfad`, pathStars], boss: [n => `Hol dir den Splitter aus: ${REG[n - 1].n}`, n => pathWon(n * 8 - 1) ? n : 0, 1],
-  cup: [n => ["", "Gewinne ein Spiel im Nordlicht-Pokal", "Erreiche das Halbfinale im Nordlicht-Pokal", "Erreiche das Finale im Nordlicht-Pokal", "Gewinne den Nordlicht-Pokal"][n], cupBest, 1], po: [() => "Erreiche die Playoffs", poAny, 1], poup: [() => "Erreiche die Playoffs der Polarkreis-Liga", poUp, 1],
-  up: [() => "Spiele in der Polarkreis-Liga", () => !S.season.my || S.ct.up > 0 || S.st.titles > 0 ? 1 : 0, 1], upw: [n => `Gewinne ${n} Spiele in der Polarkreis-Liga`, upWins], level: [n => `Steigere deine Spieler um ${n} Level`, () => S.ct.lv], ev: [n => `Schaffe ${n} Siege in einem Wochenevent`, () => S.ct.ev ? 5 : S.kb.ev],
+  cup: [n => ["", "Gewinne ein Spiel im Nordlicht-Pokal", "Erreiche das Halbfinale im Nordlicht-Pokal", "Erreiche das Finale im Nordlicht-Pokal", "Gewinne den Nordlicht-Pokal"][n], cupBest, 1], po: [() => "Erreiche die Playoffs", poAny, 1],
+  lg: [n => `Steige in die ${LEAGUES[LGN - 1 - n]} auf`, () => LGN - 1 - S.tl, 1], upw: [n => `Gewinne ${n} Spiele in der Polarkreis-Liga`, upWins], level: [n => `Steigere deine Spieler um ${n} Level`, () => S.ct.lv], ev: [n => `Schaffe ${n} Siege in einem Wochenevent`, () => S.ct.ev ? 5 : S.kb.ev],
   derby: [n => `Gewinne ${n} Derbys`, () => S.ct.db], hero: [n => `Lass einen Spieler ${n} Tore für dich schießen`, () => Math.max(0, ...Object.values(S.own).map(o => o.g), ...S.hall.map(h => h.g || 0))], leg: [n => n === 1 ? "Besitze eine Legende" : `Besitze ${n} Legenden`, () => Object.keys(S.own).filter(i => base(+i).legend).length],
   tits: [n => `Gewinne zusammen ${n} große Titel in Liga, Pokal und Polarstern-Cup`, () => S.st.titles + (S.st.cups || 0) + S.ct.pc],
   title: [n => n === 1 ? "Werde Meister der Polarkreis-Liga" : `Werde ${n}-mal Meister der Polarkreis-Liga`, () => S.st.titles], psw: [n => n === 1 ? "Gewinne ein Spiel im Polarstern-Cup" : `Gewinne ${n} Spiele im Polarstern-Cup`, () => S.ct.pw], psr: [n => n === 3 ? "Gewinne den Polarstern-Cup" : n === 2 ? "Erreiche das Finale im Polarstern-Cup" : "Erreiche das Halbfinale im Polarstern-Cup", () => S.ct.pc ? 3 : S.kb.ps, 1],
@@ -247,12 +247,12 @@ const KG = {
 };
 const CHAP = [
   { n: "Ein Teich, ein Traum", t: "Jeder große Klub hat einmal auf einem Teich angefangen. Ich schreibe ab jetzt mit, was wir erleben.", g: [["wins", 5], ["path", 3], ["coach", 1], ["build", 2], ["cards", 30]], r: [{ c: 400 }, { p: "kabine" }] },
-  { n: "Die Halle wird voll", t: "Letzte Woche musste ich Stühle aus der Schule holen. So viele wollten euch sehen.", g: [["team", 75], ["boss", 1], ["cup", 1], ["po", 1], ["level", 40]], r: [{ c: 600 }, { p: "eisen" }] },
-  { n: "Nach oben", t: "Oben in der Polarkreis-Liga kennt uns noch niemand. Das ist der beste Moment, um anzukommen.", g: [["up", 1], ["boss", 2], ["stars", 40], ["ev", 3], ["build", 8]], r: [{ t: 400 }, { p: "flut" }] },
-  { n: "Neue Nachbarn", t: "Die Hallen sind größer, die Checks härter und der Kakao ist teurer. Willkommen in der ersten Liga.", g: [["team", 85], ["boss", 3], ["upw", 8], ["derby", 3], ["cards", 100]], r: [{ c: 1000 }, { p: "gletscher" }] },
-  { n: "Ein Name, den man kennt", t: "Heute hat mich am Markt jemand gefragt, ob ich die Zeugwartin von diesem Klub bin. Ich bin sehr gewachsen.", g: [["team", 88], ["stars", 75], ["poup", 1], ["cup", 2], ["hero", 40]], r: [{ s: 60 }, { p: "flut" }, { p: "flut" }] },
-  { n: "Silber im Schrank", t: "Der Schrank im Vereinsheim ist noch ziemlich leer. Ich habe trotzdem schon Staub gewischt.", g: [["boss", 4], ["cup", 3], ["build", 16], ["sig", 10], ["cards", 140]], r: [{ c: 2000 }, { p: "gletscher" }, { p: "nacht" }] },
-  { n: "Meister", t: "Alle reden von der Krone der Liga. Ich rede nur noch davon, wer nach der Feier aufräumt.", g: [["title", 1], ["team", 92], ["stars", 95], ["leg", 1], ["star2", 1]], r: [{ t: 1200 }, { p: "polarlicht" }] },
+  { n: "Die Halle wird voll", t: "Letzte Woche musste ich Stühle aus der Schule holen. So viele wollten euch sehen.", g: [["team", 72], ["boss", 1], ["cup", 1], ["po", 1], ["level", 40]], r: [{ c: 600 }, { p: "eisen" }] },
+  { n: "Nach oben", t: "Vom Dorfteich ans Meer: In der Fjord-Liga kennt uns noch niemand. Das ist der beste Moment, um anzukommen.", g: [["lg", 1], ["boss", 2], ["stars", 40], ["ev", 3], ["build", 8]], r: [{ t: 400 }, { p: "flut" }] },
+  { n: "Neue Nachbarn", t: "Die Hallen sind größer, die Checks härter und der Kakao ist teurer. Und hinter dem nächsten Wald liegt schon die nächste Liga.", g: [["lg", 2], ["team", 82], ["boss", 3], ["derby", 3], ["cards", 200]], r: [{ c: 1000 }, { p: "gletscher" }] },
+  { n: "Ein Name, den man kennt", t: "Heute hat mich am Markt jemand gefragt, ob ich die Zeugwartin von diesem Klub bin. Ich bin sehr gewachsen.", g: [["lg", 3], ["team", 88], ["stars", 70], ["cup", 2], ["hero", 40]], r: [{ s: 60 }, { p: "flut" }, { p: "flut" }] },
+  { n: "Silber im Schrank", t: "Noch eine Stufe, dann spielen wir ganz oben. Der Schrank im Vereinsheim ist abgestaubt, es fehlt nur noch etwas Silbernes.", g: [["lg", 4], ["boss", 4], ["cup", 3], ["build", 16], ["sig", 10]], r: [{ c: 2000 }, { p: "gletscher" }, { p: "nacht" }] },
+  { n: "Meister", t: "Alle reden von der Krone der Liga. Ich rede nur noch davon, wer nach der Feier aufräumt.", g: [["title", 1], ["team", 92], ["stars", 95], ["leg", 1], ["upw", 15]], r: [{ t: 1200 }, { p: "polarlicht" }] },
   { n: "Über alle Grenzen", t: "Ein Brief mit acht Briefmarken aus acht Ländern. Der Polarstern-Cup ruft, und wir packen Mützen ein.", g: [["psw", 3], ["boss", 5], ["derby", 10], ["ach", 3], ["build", 21]], r: [{ c: 3500 }, { p: "nacht" }, { p: "nacht" }] },
   { n: "Unter dem Polarstern", t: "Nachts leuchtet er genau über der Halle. Ich glaube nicht an Zeichen, aber ich habe ein Foto gemacht.", g: [["psr", 1], ["tits", 3], ["team", 96], ["goals", 700], ["leg", 2]], r: [{ s: 150 }, { p: "polarlicht" }, { p: "polarlicht" }] },
   { n: "Die Krone des Nordens", t: "Sechs Splitter, ein Klub und eine Zeugwartin mit nassen Augen. Bringt es zu Ende.", g: [["boss", 6], ["psr", 2], ["stars", 125], ["wins", 150], ["build", 25]], r: [{ c: 10000 }, { p: "polarlicht" }] },

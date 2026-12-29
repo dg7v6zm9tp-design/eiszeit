@@ -1,10 +1,10 @@
-// Regeln: zweite Liga, Weltfrostspiele, Freiluftspiel, Eispass, Kartenwerkstatt
+// Regeln: Ligen, Weltfrostspiele, Freiluftspiel, Eispass, Kartenwerkstatt
 "use strict";
 
-/* ---------- Zwei Ligen mit je acht Klubs ---------- */
+/* ---------- Fünf Ligen mit je acht Klubs ---------- */
 const NAT = 200;
 // Gültige Gegnernummern: Klubs, dein Klub, Amateure, Länder
-const foeOK = i => Number.isInteger(i) && (i >= 0 && i < 16 || i >= AM && i < AM + 8 || i >= NAT && i < NAT + 8 || i >= PTH && i < PTH + STN.length || i >= PST && i < PST + STARS.length);
+const foeOK = i => Number.isInteger(i) && (i >= 0 && i < CLUBS.length || i >= AM && i < AM + 8 || i >= NAT && i < NAT + 8 || i >= PTH && i < PTH + STN.length || i >= PST && i < PST + STARS.length);
 // Derbygegner der Saison: der Nachbar, solange er in derselben Liga spielt, sonst der heißeste Rivale
 function pickNeighbour() {
   const L = S.season.lg[S.season.my].filter(isPro); if (L.includes(S.riv.nb)) return S.riv.nb;
@@ -161,13 +161,25 @@ function worldState(o) {
   o.fs = o.fs && Array.isArray(o.fs.c) ? { c: o.fs.c.filter(k => typeof k === "string"), off: o.fs.off ? 1 : 0 } : null; o.tut = typeof o.tut === "string" ? o.tut : null; o.tutp = int(o.tutp, 0, 2); pathState(o);
   o.natl = int(o.natl, 0, 9999); const s = o.season; if (!s) return;
   // Wer spielt wo? Steht im Spielplan, also gibt es nie zwei Wahrheiten
-  const mine = [...new Set(arr(arr(s.sched)[0]).flat())].filter(i => Number.isInteger(i) && i >= 0 && i < 16); if (mine.length !== 8 || !mine.includes(USER)) throw Error("Spielplan");
+  const mine = [...new Set(arr(arr(s.sched)[0]).flat())].filter(i => i === USER || isPro(i)); if (mine.length !== 8 || !mine.includes(USER)) throw Error("Spielplan");
   const okM = d => Array.isArray(d) && d.length === 4 && d.every(g => Array.isArray(g) && g.length === 2 && g.every(i => mine.includes(i))) && new Set(d.flat()).size === 8; if (s.sched.length !== 14 || !s.sched.every(okM) || !["reg", "po", "end"].includes(s.phase)) throw Error("Spielplan"); s.day = int(s.day, 0, s.phase === "reg" ? 13 : 14);
-  s.my = s.my ? 1 : 0; const rest = Array.from({ length: 16 }, (_, i) => i).filter(i => !mine.includes(i)); s.lg = s.my ? [rest, mine] : [mine, rest]; o.lg = s.lg.map(l => l.slice());
-  s.tab = Array.from({ length: 16 }, (_, i) => { const t = obj(arr(s.tab)[i]), r = newRow(); for (const k in r) r[k] = int(t[k], 0, 9999); return r; });
-  const okD = d => Array.isArray(d) && d.length === 4 && d.every(g => Array.isArray(g) && g.length === 2 && g.every(i => rest.includes(i))); if (!Array.isArray(s.sch2) || s.sch2.length !== 14 || !s.sch2.every(okD)) { s.sch2 = null; s.res2 = []; s.po2 = null; }
-  s.res2 = arr(s.res2).slice(0, 14).map(d => arr(d).filter(g => Array.isArray(g) && g.length === 5 && g.every(Number.isInteger) && rest.includes(g[0]) && rest.includes(g[1])));
-  const P = s.po2; if (P && !(Array.isArray(P.semis) && Array.isArray(P.series) && [...P.semis, ...P.series].every(x => x && rest.includes(x.a) && rest.includes(x.b)) && rest.includes(P.champ))) s.po2 = null;
+  // Stände aus der Zeit mit zwei Ligen kennen S.tl noch nicht. Ihre Liga bleibt, darunter kommen drei neue dazu.
+  const was2 = !Number.isInteger(o.tl) && mine.every(i => i < 16), all = Array.from(CLUBS, (_, i) => i), rest = all.filter(i => !mine.includes(i)), okX = (d, L) => Array.isArray(d) && d.length === 4 && d.every(g => Array.isArray(g) && g.length === 2 && g.every(i => L.includes(i))) && new Set(d.flat()).size === 8;
+  const cleanX = X => {
+    if (!X || !Array.isArray(X.s) || X.s.length !== 14 || !Array.isArray(X.s[0])) return null; const L = [...new Set(X.s[0].flat())]; if (L.length !== 8 || !L.every(isPro) || !X.s.every(d => okX(d, L))) return null;
+    const r = arr(X.r).slice(0, s.day).map(d => arr(d).filter(g => Array.isArray(g) && g.length === 5 && g.every(Number.isInteger) && L.includes(g[0]) && L.includes(g[1]))), P = X.po; if (r.length !== s.day || !r.every(d => d.length === 4)) return null;
+    const po = P && Array.isArray(P.semis) && P.semis.length === 2 && Array.isArray(P.series) && P.series.length === 1 && [...P.semis, ...P.series].every(x => x && L.includes(x.a) && L.includes(x.b)) && L.includes(P.champ) ? { round: 1, semis: P.semis, series: P.series, champ: P.champ, log: [] } : null; return { s: X.s, r, po, L };
+  };
+  s.my = int(s.my, 0, was2 ? 1 : LGN - 1); const X = LEAGUES.map((_, k) => k === s.my ? null : cleanX(was2 ? k < 2 ? { s: s.sch2, r: s.res2, po: s.po2 } : null : arr(s.x)[k])), low = rest.filter(i => i > 15);
+  const used = X.flatMap(x => x ? x.L : []), whole = new Set([...mine, ...used]).size === mine.length + used.length && (was2 ? used.every(i => i < 16) : used.length === 32);
+  if (whole && !was2) s.lg = LEAGUES.map((_, k) => X[k] ? X[k].L : mine);
+  else if (was2) s.lg = LEAGUES.map((_, k) => k === s.my ? mine : k < 2 ? rest.filter(i => i < 16) : low.slice(k * 8 - 16, k * 8 - 8));
+  else { const q = rest.slice(); s.lg = LEAGUES.map((_, k) => k === s.my ? mine : q.splice(0, 8)); }
+  s.x = X.map(x => x && whole ? { s: x.s, r: x.r, po: x.po } : null); delete s.sch2; delete s.res2; delete s.po2; o.lg = s.lg.map(l => l.slice());
+  s.tab = Array.from(CLUBS, (_, i) => { const t = obj(arr(s.tab)[i]), r = newRow(); for (const k in r) r[k] = int(t[k], 0, 9999); return r; }); s.lg.forEach((l, k) => { if (k !== s.my && !s.x[k]) l.forEach(i => s.tab[i] = newRow()); });
+  if (was2 && s.my && (s.day > 0 || s.phase !== "reg")) s.safe = 1; // Wer mitten in der Saison umsteigt, kann in ihr nicht absteigen
+  o.tl = was2 ? s.my && !(o.ct && o.ct.up) && !(o.st && o.st.titles) && !o.hist.some(h => !h.l) ? 1 : 0 : Math.min(s.my, int(o.tl == null ? s.my : o.tl, 0, LGN - 1));
+  if (was2) delete o.lo; else o.lo = o.lo && typeof o.lo === "object" ? { n: int(o.lo.n, 0, 9999), v: clamp(+o.lo.v || 0, -30, 0) } : null;
   s.nb = mine.includes(s.nb) && s.nb !== USER ? s.nb : null; s.out = Number.isInteger(s.out) && s.out >= -1 && s.out < 14 ? s.out : null; s.safe = s.safe ? 1 : 0;
   const N = o.nat, i8 = v => Number.isInteger(v) && v >= 0 && v < 8, pair = p => Array.isArray(p) && p.length === 2 && p.every(i8);
   if (!N || N.n !== s.n || !(Array.isArray(N.g) && N.g.length === 2 && N.g.every(g => Array.isArray(g) && g.length === 4) && new Set(N.g.flat().filter(i8)).size === 8 && Array.isArray(N.st) && N.st.length === 8 && Array.isArray(N.gm) && N.gm.length === N.r && N.r <= 5 && N.gm.every(d => Array.isArray(d) && d.every(g => Array.isArray(g) && g.length === 5 && i8(g[0]) && i8(g[1]) && g.every(Number.isInteger))) && Array.isArray(N.ko) && N.ko.length === Math.max(0, Math.min(2, N.r - 2)) && N.ko.every(k => Array.isArray(k) && k.every(pair)))) { if (N) o.natl = 0; o.nat = null; }
@@ -176,14 +188,13 @@ function worldState(o) {
 }
 // Braucht den laufenden Spielstand S
 function worldReady() {
-  const s = S.season, old = !s.sch2;
-  if (old) {
-    if (!CORE.some(i => i >= 200 && S.world[i])) for (const i of CORE) if (i >= 200) { const b = base(i); S.world[i] = [b.age, b.ovr, 0]; }
-    // In der Saison des Umstiegs kann niemand absteigen, der die Regel noch nicht kannte
-    if (!s.my && (s.day > 0 || s.phase !== "reg")) s.safe = 1;
-    s.sch2 = schedule(RNG(hash(S.seed, s.n * 7 + 3)), s.lg[1 - s.my]); const day = s.day, ph = s.phase; s.phase = "reg"; for (let d = 0; d < day; d++) { s.day = d; otherDay(d); } s.day = day; s.phase = ph;
-  }
-  if (s.phase !== "reg" && !s.po2) otherPlayoffs();
+  const s = S.season, first = S.lo === undefined, old = first && !S.pass;
+  // Neue Klubs bringen ihre Spieler mit
+  const cc = clubCounts(); for (const i of CORE) { const b = base(i); if (!S.world[i] && (b.legend || cc[b.club].all < 16)) S.world[i] = [b.age, b.ovr, 0]; }
+  if (first) S.lo = { n: S.seasons, v: clamp(Math.round((ratingOf(S.line) + 1 - LV[s.my] - (s.my ? 0 : topYears() * LV_TOP)) * 10) / 10, -30, 0) };
+  // Fehlende Ligen auslosen und die gespielten Tage nachholen
+  if (s.x.some((X, k) => !X && k !== s.my)) { const n = s.day; s.x = s.x.map((X, k) => X || k === s.my ? X : otherLeague(k)); for (let d = 0; d < n; d++) otherDay(d); }
+  if (s.phase !== "reg") otherPlayoffs();
   if (s.nb == null) s.nb = pickNeighbour(); if (s.out == null) s.out = pickOutdoor(Math.max(s.day + 1, 3));
   if (!S.pass) newPass(); if (old && !S.nat && s.phase === "reg" && s.day < 11) newNations(1); if (!Object.keys(S.deco.k).length) decoFresh();
 }

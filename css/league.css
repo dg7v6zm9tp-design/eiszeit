@@ -1,0 +1,44 @@
+/* Fünf Ligen: Ligaleiter, Fundgrenze, Album nach Ligen, Auf- und Abstieg */
+.lge{width:100%;height:auto;flex:none}
+
+/* Umschalter für die Tabellen */
+.lgs.scrl{flex-wrap:nowrap}.lgs .chip{gap:9px;padding:0 16px 0 9px}.lgs .chip .lge{width:30px}.lgs .chip span{text-align:left}.lgs small{display:block;margin:2px 0 0}
+
+/* Ligaleiter: ein Berg aus fünf Landschaften */
+.lgt{display:grid;gap:6px;filter:drop-shadow(0 14px 18px #12262e40)}
+.lst{--t:calc(var(--k)*-5.500% + 27.500%);--b:calc(var(--k)*-5.500% + 22%);position:relative;display:flex;align-items:center;gap:20px;min-height:122px;padding:10px calc(var(--t) + 18px);color:#fff;text-align:left;clip-path:polygon(var(--t) 0,calc(100% - var(--t)) 0,calc(100% - var(--b)) 100%,var(--b) 100%);overflow:hidden;transition:filter .15s}
+.lst:hover{filter:brightness(1.080)}.lst:focus-visible{outline:0}.lst:focus-visible .lem{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.lgland{position:absolute;inset:0;width:100%;height:100%}.lst::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#08161ed9 calc(var(--t) + 4%),#08161ea6 46%,#08161e1f 78%)}.lst>span{position:relative;z-index:2}
+.lem{flex:none;width:80px;filter:drop-shadow(0 4px 6px #0007)}.ltx{flex:1}.ltx>b{display:block;font:italic 900 34px/1 var(--disp)}.lf{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;margin:5px 0 8px}.lf svg{width:17px;height:17px;flex:none;color:#8df0c4}.nyt .lf svg{color:#ffdf9a}
+.lcr{display:flex;gap:7px}.lcr img{width:30px;height:30px}.lst.nyt .lcr{opacity:.85}
+.lme{flex:none;display:grid;justify-items:center;gap:4px;text-align:center}.lme img{width:66px;filter:drop-shadow(0 3px 5px #0008)}.lme em{font:italic 850 19px/1 var(--disp);background:var(--red);padding:6px 11px;border-radius:7px;white-space:nowrap}
+.lst.mine .ltx>b{color:#ffe08a}
+.lru{display:grid;gap:10px;margin-top:10px}.lru li{display:grid;grid-template-columns:26px 1fr;gap:12px}.lru svg{width:24px;height:24px;color:var(--ok)}.lru .dw svg{transform:scaleY(-1);color:var(--red)}
+.ldr{display:flex;align-items:flex-end;gap:10px;margin:12px 0 0;padding:6px 0;min-height:56px}.ldr i{width:34px;opacity:.42;filter:saturate(.35);transition:transform .15s}.ldr i.y{opacity:.9;filter:none}.ldr i.on{width:50px;opacity:1;filter:drop-shadow(0 3px 5px #12262e59)}.ldr:hover i{transform:translateY(-2px)}
+
+/* Fundgrenze im Markt */
+.fdg{position:relative;display:grid;grid-template-columns:70px minmax(0,1.100fr) minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 20px;margin-bottom:20px;border-radius:16px;color:#fff;background:linear-gradient(105deg,var(--a),color-mix(in srgb,var(--a) 62%,#0b1a21))}
+.fdt h3{font-size:27px;margin-bottom:4px}.fdt p{font-size:15px;line-height:1.400}
+.fs{position:relative;height:66px;margin:0 16px}.fb{position:absolute;inset:auto 0 24px;height:9px;border-radius:5px;background:#ffffff3b;overflow:hidden}.fb i{display:block;height:100%;border-radius:5px;background:#8df0c4}
+.fm{position:absolute;bottom:0;width:30px;margin-left:-15px;display:grid;justify-items:center;gap:2px}.fm .lge{width:25px;margin-bottom:12px;opacity:.55}.fm.y .lge{opacity:1}.fm b{font:italic 850 17px/1 var(--disp);opacity:.75}.fm.y b{opacity:1}
+.lkd{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto;min-height:46px;font-size:16px}.pk .lkd{color:#fff;font-size:16px}.lkd .lge{width:30px}.lok .block,.lok .tv{filter:saturate(.2) brightness(.8)}.tr .lkd{justify-content:flex-start}
+.fno{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;background:var(--ice);border-radius:12px;padding:12px 14px;margin-top:14px}
+
+/* Album */
+.alg{margin-bottom:6px}.alg .alc{gap:9px;padding:4px 14px 4px 8px}.alg .alc .lge{width:28px}.alg .alc span{text-align:left;line-height:1.150}.alg .alc small{display:block;font-size:13px;font-weight:500;opacity:.78}
+.acl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:18px}.acl button{display:grid;justify-items:center;align-content:start;gap:2px;padding:9px 4px 8px;border-radius:12px;background:var(--snow);box-shadow:0 8px 16px -12px #0b1a21a6;font-size:14px;line-height:1.200;transition:transform .12s}.acl button:hover{transform:translateY(-2px)}.acl img{width:44px}.acl b{overflow-wrap:anywhere;font-weight:650}.acl small{color:var(--mut)}.acl .on{background:var(--ink);color:#fff}.acl .on small{color:#c6d8de}
+.clk{position:absolute;left:50%;top:21%;width:34%;margin-left:-17%;z-index:3;filter:drop-shadow(0 3px 4px #0005)}
+
+/* Saisonbericht */
+.mvb>div.mvt{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;margin-bottom:14px}.mvt p{margin-top:4px}.mvb>div.mvf{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;background:#ffffff24;border-radius:12px;padding:12px 14px;margin-bottom:14px}.mvf svg{width:32px;height:32px}.mvf b{display:block;font:italic 850 22px/1.100 var(--disp)}.mvf span{font-size:15px}
+.mvb details{margin-top:14px;font-size:15px}.mvb summary{cursor:pointer;font-weight:600;min-height:32px}.mvb .mva{gap:8px}.mva li{display:grid;grid-template-columns:30px 1fr 18px 18px 1fr 30px;gap:8px}.mva li>span{display:flex;gap:5px}.mva li>span:nth-of-type(2){justify-content:flex-end}.mva li img{width:30px}.mva .u svg,.mva .dw svg{width:18px;height:18px}.mva .dw{transform:scaleY(-1);opacity:.75}
+
+@media(max-width:1000px){.fdg{grid-template-columns:64px minmax(0,1fr) auto}.fs{grid-row:2;grid-column:1/-1;margin:0 18px}.lst{--t:calc(var(--k)*-3.500% + 17.500%);--b:calc(var(--k)*-3.500% + 14%)}}
+@media(max-width:760px){
+ .lst{--t:calc(var(--k)*-2.200% + 11%);--b:calc(var(--k)*-2.200% + 8.800%);gap:10px;min-height:104px;padding:8px calc(var(--t) + 8px)}.lem{width:54px}.ltx>b{font-size:25px}.lf{font-size:14px;gap:4px;margin:3px 0 6px;line-height:1.200}.lf svg{width:15px;height:15px}.lcr{gap:3px}.lcr img{width:22px;height:22px}.lst>span.lme{position:absolute;right:calc(var(--t) + 8px);top:11px}.lme img{display:none}.lme em{font-size:16px;padding:5px 8px}.lst.mine .lem{align-self:center}
+ .fdg{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px}.fdg .btn{grid-column:1/-1}.fs{margin:0 14px}.fdt h3{font-size:23px}
+ .acl{grid-template-columns:repeat(4,minmax(0,1fr))}.acl button{font-size:13px;padding-inline:2px}
+ .mvb>div.mvt{grid-template-columns:62px minmax(0,1fr);gap:12px}.mva li{grid-template-columns:26px 1fr 14px 14px 1fr 26px;gap:5px}.mva li img{width:25px}.mva .u svg,.mva .dw svg{width:14px}
+}
+@media(max-width:560px){.pk .lkd{grid-column:1/-1;margin-top:4px}}
+@media(max-width:430px){.lgs .chip{flex:none;flex-direction:row;gap:8px;padding:0 13px 0 8px;font-size:20px}}

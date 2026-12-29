@@ -1,8 +1,14 @@
 // Spielwelt: alles frei erfunden. Klubs, Rollen, Taktiken, Packs, Aufgaben.
 "use strict";
-const LEAGUES = ["Polarkreis-Liga", "Tundra-Liga"], LEAGUE = LEAGUES[0];
+// Fünf Ligen, von oben nach unten. Neue Karrieren beginnen in der untersten.
+const LEAGUES = ["Polarkreis-Liga", "Tundra-Liga", "Taiga-Liga", "Fjord-Liga", "Teich-Liga"], LEAGUE = LEAGUES[0], LGN = LEAGUES.length;
+// Fundgrenze: So stark sind Spieler höchstens, die du in Packs, Truhen, auf dem Markt oder beim Tauschen bekommst,
+// o Stärke, p Potenzial. Es zählt die beste Liga, in der du je gespielt hast. Legenden gibt es erst ganz oben.
+const FIND = [{ o: 99, p: 99 }, { o: 87, p: 94 }, { o: 82, p: 90 }, { o: 76, p: 86 }, { o: 71, p: 82 }];
+// Die beste Stufe, die es in einer Liga gibt, ist dort noch selten: Anteil der üblichen Quote
+const TOPW = [1, 1, .6, .75, .3];
 
-// Nummer 7 ist der Platz des Spielers. 0 bis 6 starten in der ersten Liga, 8 bis 15 in der zweiten.
+// Nummer 7 ist der Platz des Spielers. 0 bis 8 starten in der ersten Liga, 9 bis 16 in der zweiten, danach je acht in den Ligen darunter.
 const CLUBS = [
   { k: "wal", city: "Sturmkap",    nick: "Walrosse",   ab: "STU", a: "#155a73", b: "#f3e7d0", c: "#e8b06a", crest: "walross",    arena: "Brandungshalle" },
   { k: "lat", city: "Grubental",   nick: "Laternen",   ab: "GRU", a: "#2a2c31", b: "#f4bd1a", c: "#fff4cf", crest: "laterne",    arena: "Halle Schacht 9" },
@@ -23,8 +29,37 @@ CLUBS.push(
   { k: "glo", city: "Klangenau",    nick: "Glocken",      ab: "KLA", a: "#c08a22", b: "#3a2408", c: "#fff1c9", crest: "glocke",   arena: "Glockenstuhl" },
   { k: "met", city: "Himmelsrand",  nick: "Meteore",      ab: "HIM", a: "#0f8080", b: "#ffe88a", c: "#ff7a4a", crest: "meteor",   arena: "Sternwarte" },
 );
-const PROS = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15];
-const isPro = i => i >= 0 && i < 16 && i !== 7;
+CLUBS.push(
+  { k: "mos", city: "Raureifen",    nick: "Moschusochsen", ab: "RAU", a: "#4a3428", b: "#cfe3ea", c: "#d8a45a", crest: "moschus", arena: "Zottelring" },
+  // Wälder
+  { k: "bib", city: "Knabberfurt",  nick: "Biber",         ab: "KNA", a: "#8a5a2b", b: "#cdeadf", c: "#f2b14a", crest: "biber",     arena: "Dammhalle" },
+  { k: "spe", city: "Klopfwalde",   nick: "Spechte",       ab: "KLO", a: "#17212b", b: "#f4f1e6", c: "#dc2f3f", crest: "specht",    arena: "Hohlstamm" },
+  { k: "pil", city: "Sporengrund",  nick: "Fliegenpilze",  ab: "SPO", a: "#c22b2b", b: "#fff5e3", c: "#7fb069", crest: "pilz",      arena: "Hexenring" },
+  { k: "elc", city: "Breitried",    nick: "Elche",         ab: "BRE", a: "#5b3b57", b: "#f0d7a8", c: "#c98d4e", crest: "elch",      arena: "Schaufelhalle" },
+  { k: "aue", city: "Balzhöhe",     nick: "Auerhähne",     ab: "BAL", a: "#14514f", b: "#e9e2cf", c: "#e2503e", crest: "auerhahn",  arena: "Fächerdach" },
+  { k: "kei", city: "Suhlenbach",   nick: "Keiler",        ab: "SUH", a: "#53585c", b: "#ffd7c2", c: "#e08a62", crest: "keiler",    arena: "Eichelgrund" },
+  { k: "eic", city: "Haselhag",     nick: "Eichhörnchen",  ab: "HAS", a: "#c9622a", b: "#e6f2d0", c: "#5c7f3a", crest: "eichhorn",  arena: "Nussknackerhalle" },
+  { k: "axt", city: "Harzloh",      nick: "Äxte",          ab: "HAR", a: "#2f5d3b", b: "#f3cf8f", c: "#c9d3d8", crest: "axt",       arena: "Sägewerk" },
+  // Küste
+  { k: "moe", city: "Kreischsand",  nick: "Möwen",         ab: "KRE", a: "#3f86b8", b: "#ffffff", c: "#f3b63a", crest: "moewe",     arena: "Fischbrötchen-Arena" },
+  { k: "leu", city: "Salzglimm",    nick: "Leuchttürme",   ab: "SAL", a: "#c8323c", b: "#fdf3dd", c: "#ffd65c", crest: "leuchtturm", arena: "Lampenhaus" },
+  { k: "see", city: "Tangholm",     nick: "Seepferdchen",  ab: "TAN", a: "#1c7a63", b: "#ffd9a0", c: "#f08457", crest: "seepferd",  arena: "Algengarten" },
+  { k: "fla", city: "Korkvik",      nick: "Flaschenpost",  ab: "KOR", a: "#2d6a74", b: "#d9f2e6", c: "#d9a86a", crest: "flasche",   arena: "Strandgut" },
+  { k: "pap", city: "Klippenau",    nick: "Papageitaucher", ab: "KLI", a: "#20262e", b: "#ffffff", c: "#f0702e", crest: "papagei",  arena: "Felsnische" },
+  { k: "win", city: "Windhaven",    nick: "Windrosen",     ab: "WIN", a: "#2a3f7d", b: "#f6e2b3", c: "#e4574a", crest: "windrose",  arena: "Halle Acht Winde" },
+  { k: "rob", city: "Flossenby",    nick: "Robben",        ab: "FLO", a: "#6c7f92", b: "#e8f4fa", c: "#26384a", crest: "robbe",     arena: "Sandbank" },
+  { k: "qua", city: "Glimmersund",  nick: "Quallen",       ab: "GLI", a: "#7a3f94", b: "#d8f7f3", c: "#ff9bb8", crest: "qualle",    arena: "Leuchtbecken" },
+  // Dörfer und Teiche
+  { k: "ble", city: "Watschelau",   nick: "Blesshühner",   ab: "WAT", a: "#23303a", b: "#dff0d2", c: "#ffffff", crest: "blesshuhn", arena: "Entenweiher" },
+  { k: "kar", city: "Binsenwinkel", nick: "Karpfen",       ab: "BIN", a: "#b0761c", b: "#e2f0ea", c: "#5a3a10", crest: "karpfen",   arena: "Schilfgürtel" },
+  { k: "mue", city: "Plätscherbach", nick: "Mühlräder",    ab: "PLÄ", a: "#6b4a34", b: "#bfe3f0", c: "#e7c48b", crest: "muehlrad",  arena: "Mahlgang" },
+  { k: "mil", city: "Rahmfelden",   nick: "Milchkannen",   ab: "RAH", a: "#4a7fb0", b: "#fffaf0", c: "#c5cfd6", crest: "kanne",     arena: "Alte Molkerei" },
+  { k: "rue", city: "Krautacker",   nick: "Rüben",         ab: "KRA", a: "#a62c62", b: "#f7ecd7", c: "#6ea043", crest: "ruebe",     arena: "Feldscheune" },
+  { k: "zau", city: "Heckenrain",   nick: "Zaunkönige",    ab: "HEC", a: "#7d5a34", b: "#f8e7c0", c: "#f0b429", crest: "zaunkoenig", arena: "Gartenlaube" },
+  { k: "tee", city: "Kachelow",     nick: "Teekessel",     ab: "KAC", a: "#2f7f86", b: "#ffe9d2", c: "#d9643a", crest: "teekessel", arena: "Warme Stube" },
+);
+const PROS = CLUBS.map((_, i) => i).filter(i => i !== 7);
+const isPro = i => i >= 0 && i < CLUBS.length && i !== 7 && Number.isInteger(i);
 const CREST_CHOICES = [["fuchs", "Fuchs"], ["eule", "Eule"], ["tanne", "Tanne"], ["anker", "Anker"], ["blitz", "Blitz"], ["gipfel", "Gipfel"]];
 const COLOR_CHOICES = [
   ["Bullyrot", "#d02a3c", "#fdf6ee"], ["Tiefsee", "#123f6b", "#f7c948"], ["Tannengrün", "#1f6b4a", "#f4efe2"],
@@ -84,6 +119,16 @@ const NAMEPARTS = [
     a: ["Beau", "Mont", "Val", "Clair", "Haute", "Belle", "Font"], z: ["rivage", "serac", "morin", "neige", "courbe", "lacroix", "dumont"] },
 ];
 
+// Zusätzliche Bausteine für die Klubs ab Nummer 16. Die alten Listen bleiben, wie sie sind, sonst hießen bekannte Spieler plötzlich anders.
+const NAMEPLUS = [
+  { f: ["Asbjörn", "Dagfinn", "Einar", "Frode", "Gaute", "Halvard", "Kolbein", "Njål", "Ragnvald", "Skjalg", "Tarjei", "Vidar"], a: ["Bjørk", "Holm", "Lyng", "Myr", "Nes", "Stein", "Gran", "Fug"], z: ["åsen", "dalstø", "vikander", "haugli", "strandvold", "bakkerud", "tveiten"] },
+  { f: ["Antero", "Eelis", "Heikki", "Ilmari", "Jalmari", "Kaarlo", "Lassi", "Olavi", "Pekko", "Risto", "Sulo", "Taavi", "Väinö"], a: ["Honka", "Karhu", "Lumi", "Metsä", "Pihla", "Ranta", "Suvi", "Tamme"], z: ["harju", "mäkelä", "lampi", "rinne", "virta", "nummi", "salmela", "oja"] },
+  { f: ["Bohus", "Cestmir", "Drahomir", "Emil", "Hostivit", "Jachym", "Kresimir", "Ludvik", "Matej", "Otakar", "Premysl", "Slavoj", "Vavrinec"], a: ["Bor", "Cern", "Dubr", "Hol", "Jas", "Kam", "Lip", "Pol", "Smrk"], z: ["ivsky", "enacek", "olinsky", "ousek", "avec", "ikar", "opolny", "etinsky"] },
+  { f: ["Anselm", "Balthasar", "Eberhart", "Franz", "Gebhard", "Hartmut", "Isidor", "Korbinian", "Leopold", "Magnus", "Nepomuk", "Ruprecht", "Severin", "Ulf", "Wendelin"], a: ["Ahorn", "Birken", "Dachs", "Eichen", "Forst", "Heide", "Linden", "Moos", "Reif", "Tannen", "Wiesen"], z: ["bichler", "hofer", "eder", "kofler", "meister", "moser", "steiner", "winkler", "ried"] },
+  { f: ["Alistair", "Bertram", "Cedric", "Dexter", "Edmund", "Floyd", "Graham", "Howard", "Ivor", "Lionel", "Milton", "Percy", "Quentin", "Rupert", "Tobias"], a: ["Ash", "Birch", "Copper", "Dusk", "Elder", "Fern", "Moor", "Oak", "Silver", "Stone"], z: ["bury", "croft", "dale", "field", "ford", "ham", "ley", "ridge", "worth"] },
+  { f: ["Aurèle", "Benoît", "Clovis", "Désiré", "Émile", "Félicien", "Gustave", "Honoré", "Isidore", "Léandre", "Maurice", "Nestor", "Phileas", "Théodore"], a: ["Chant", "Bois", "Fleur", "Grand", "Lune", "Petit", "Roche", "Vert"], z: ["aval", "bruyère", "champ", "etang", "fontaine", "grive", "marais", "sapin"] },
+].map((g, i) => ({ f: NAMEPARTS[i].f.concat(g.f), a: NAMEPARTS[i].a.concat(g.a), z: NAMEPARTS[i].z.concat(g.z) }));
+
 const TACTICS = {
   press:   { n: "Hoch pressen",     dur: 260, d: "Der Gegner verliert im Aufbau öfter die Scheibe. Dein Block ermüdet schneller.", start: 1 },
   trap:    { n: "Neutrale Falle",   dur: 300, d: "In der Mitte ist kein Durchkommen. Beide Teams haben weniger Chancen.", start: 1 },
@@ -100,26 +145,26 @@ const TACTICS = {
 // Packs gibt es nur gegen erspielte Taler
 const PACKS = {
   kabine: { n: "Kabinen-Pack",   cost: 450,  size: 3, tint: "#93a5ae", d: "Solider Nachschub für die hinteren Blöcke.",
-            odds: { stahl: 78, frost: 19, polar: 2.7, aurora: .3 }, floor: "frost" },
+            odds: { stahl: 76, frost: 19.5, polar: 4, aurora: .5 }, floor: "frost" },
   klub:   { n: "Klub-Pack",      cost: 1100,  size: 4, tint: "#e8b06a", d: "Vier Karten eines Klubs deiner Wahl. Ideal für mehr Chemie.",
-            odds: { stahl: 68, frost: 27, polar: 4.5, aurora: .5 }, floor: "frost", club: 1 },
-  flut:   { n: "Flutlicht-Pack", cost: 1600, size: 4, tint: "#2f6fd0", d: "Mehr Karten und bessere Chancen auf Polar. Mindestens eine Frost-Karte ist dabei.",
-            odds: { stahl: 52, frost: 39, polar: 8, aurora: .9, ewig: .1 }, floor: "frost" },
-  nacht:  { n: "Polarnacht-Pack", cost: 4200, size: 5, tint: "#35d6a4", d: "Kein Stahl, dafür die besten Aussichten auf Aurora.",
-            odds: { frost: 76, polar: 20, aurora: 3.4, ewig: .6 }, floor: "polar" },
+            odds: { stahl: 66, frost: 26.5, polar: 6.5, aurora: 1 }, floor: "frost", club: 1 },
+  flut:   { n: "Flutlicht-Pack", cost: 1600, size: 4, tint: "#2f6fd0", lg: 3, d: "Weniger Stahl, mehr von den stärksten Karten, die du gerade finden kannst.",
+            odds: { stahl: 47, frost: 39.5, polar: 11, aurora: 2.2, ewig: .3 }, floor: "frost" },
+  nacht:  { n: "Polarnacht-Pack", cost: 4200, size: 5, tint: "#35d6a4", lg: 2, d: "Kein Stahl, dafür die besten Aussichten auf seltene Karten.",
+            odds: { frost: 65, polar: 26, aurora: 7.8, ewig: 1.2 }, floor: "polar" },
 };
 
 // Truhen findet man nach Spielen. Sie sind eingefroren und tauen am Ofen durch gute Leistungen auf.
 // heat = nötige Glut, tp = Trainingspunkte
 const CHESTS = {
   holz:       { n: "Kabinentruhe",    a: "Eine Kabinentruhe", heat: 100, size: 2, tint: "#b07a4a", coins: [50, 110],  tp: [40, 70],   chips: [0, 1],   d: "Alte Holzkiste mit zwei Spielerkarten.",
-                odds: { stahl: 82, frost: 16.3, polar: 1.6, aurora: .1 } },
-  eisen:      { n: "Eisentruhe",      a: "Eine Eisentruhe", heat: 190, size: 3, tint: "#8fa6b1", coins: [110, 210], tp: [90, 140],  chips: [1, 3],   d: "Eine Karte ist mindestens Frost.",
-                odds: { stahl: 70, frost: 26, polar: 3.6, aurora: .4 }, floor: "frost" },
-  gletscher:  { n: "Gletschertruhe",  a: "Eine Gletschertruhe", heat: 320, size: 4, tint: "#4fb3d9", coins: [240, 400], tp: [190, 280], chips: [4, 7],   d: "Eine Karte ist mindestens Polar.",
-                odds: { stahl: 50, frost: 40, polar: 8.8, aurora: 1.1, ewig: .1 }, floor: "polar" },
-  polarlicht: { n: "Polarlichttruhe", a: "Eine Polarlichttruhe", heat: 480, size: 5, tint: "#35d6a4", coins: [500, 800], tp: [420, 600], chips: [10, 16], d: "Die seltenste Truhe. Kein Stahl, große Aurora-Chance.",
-                odds: { frost: 70, polar: 25, aurora: 4.3, ewig: .7 }, floor: "polar" },
+                odds: { stahl: 80, frost: 17.5, polar: 2.3, aurora: .2 } },
+  eisen:      { n: "Eisentruhe",      a: "Eine Eisentruhe", heat: 190, size: 3, tint: "#8fa6b1", coins: [110, 210], tp: [90, 140],  chips: [1, 3],   d: "Drei Karten und ein ordentlicher Beutel Taler.",
+                odds: { stahl: 68, frost: 26, polar: 5.2, aurora: .8 }, floor: "frost" },
+  gletscher:  { n: "Gletschertruhe",  a: "Eine Gletschertruhe", heat: 320, size: 4, tint: "#4fb3d9", coins: [240, 400], tp: [190, 280], chips: [4, 7],   d: "Vier Karten, dazu vielleicht ein Trainer.",
+                odds: { stahl: 46, frost: 39.7, polar: 11.8, aurora: 2.2, ewig: .3 }, floor: "polar" },
+  polarlicht: { n: "Polarlichttruhe", a: "Eine Polarlichttruhe", heat: 480, size: 5, tint: "#35d6a4", coins: [500, 800], tp: [420, 600], chips: [10, 16], d: "Die seltenste Truhe mit den besten Karten, und oft steckt ein Trainer drin.",
+                odds: { frost: 60, polar: 30, aurora: 8.6, ewig: 1.4 }, floor: "polar" },
 };
 const CHEST_DROP = { win: { holz: 66, eisen: 28, gletscher: 5, polarlicht: 1 }, loss: { holz: 80, eisen: 20 } };
 const OVEN = 4, HEAT = { play: 35, goal: 8, win: 35 };
