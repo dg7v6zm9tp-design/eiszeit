@@ -29,7 +29,7 @@ const tacIcon = k => ic(TI[k]);
 /* ---------- Karten ---------- */
 const cardClub = p => CLUBS[p.club];
 function cardHTML(p, o = {}) {
-  const c = cardClub(p), rar = rarity(p), off = o.off, bg = p.legend ? c.a === "#2a2c31" ? "#5b4a1a" : shade(c.a, -.35) : lum(c.b) < .1 ? c.c : c.b;
+  const c = o.club || cardClub(p), rar = rarity(p), off = o.off, bg = p.legend ? c.a === "#2a2c31" ? "#5b4a1a" : shade(c.a, -.35) : lum(c.b) < .1 ? c.c || shade(c.a, .55) : c.b;
   const tag = o.tag || (o.on ? "" : isLoan(p.id) ? "Leihe" : p.last ? "Letzte Saison" : ""), v = !off && p.v && SPECIAL[p.v] ? p.v : "";
   const el = o.act ? "button" : "div";
   return `<${el} class="card r-${rar} ${o.sm ? "sm" : ""} ${off ? "off" : ""} ${p.sharp ? "up" : ""} ${v ? "sp v-" + v : ""}" ${o.act ? `data-act="${o.act}" data-id="${p.id}"` : ""} ${o.x || ""} style="--bg:${bg};--ca:${lum(c.a) < .05 ? c.b : c.a}" aria-label="${esc(p.fn + " " + p.ln)}, ${POS[p.pos]}, Stärke ${p.eff}, ${RAR[rar].n}${off ? ", fehlt noch" : ""}">
@@ -50,20 +50,21 @@ const V = { club: 0, sort: "ovr", pos: "", own: false, block: 0, liga: "tab", pa
 function render(keep) {
   if (!S) return startScreen();
   const y = scrollY, done = S.tasks.filter(t => t.c >= taskDef(t).n).length, c = userClub();
-  const badge = { home: done, team: S.co.free, club: clubBadge(), packs: S.inv.length + S.box.filter(chestReady).length + S.mk.n };
+  const badge = { home: done, team: S.co.free, club: clubBadge(), packs: S.inv.length + S.box.filter(chestReady).length + S.mk.n, path: pathGifts() + (kbDone() ? 1 : 0) };
   $("#app").innerHTML = `<header class="top"><div class="cl"><img src="${crestURL(c)}" alt=""><span><i class="ct">${esc(c.city)} </i>${esc(c.nick)}</span></div>
     <nav class="nav" aria-label="Bereiche">${TABS.map(([k, n, i]) => `<button data-act="tab" data-k="${k}" class="${k === tab ? "on" : ""}" ${k === tab ? 'aria-current="page"' : ""} aria-label="${n}">${i}<span>${n}</span>${badge[k] ? `<span class="dot">${badge[k]}</span>` : ""}</button>`).join("")}</nav>
     <div class="cash num"><span title="Taler">${I.coin}${nf(S.coins)}</span><span title="Eisspäne">${I.chip}${nf(S.chips)}</span><span title="Trainingspunkte">${I.tp}${nf(S.tp)}</span></div><claude-share class="shr"></claude-share><button class="icb" data-act="settings" aria-label="Einstellungen">${I.gear}</button></header><main class="${keep ? "" : "enter"} t-${tab}">${SCREEN[tab]()}</main>`; cashUp();
   if (keep) scrollTo(0, y); else scrollTo(0, 0);
   // Aktiven Reiter in schmalen Leisten sichtbar halten
   for (const e of $$(".seg .on,.scrl .on")) { const b = e.parentNode; b.scrollLeft = e.offsetLeft - b.offsetLeft * (getComputedStyle(b).position === "static") - (b.clientWidth - e.offsetWidth) / 2; }
-  fitNames(); if (!M) { const f = achFresh(); if (f.length) { save(); achPop(f); } }
+  if (tab === "path") pathScroll();
+  fitNames(); if (!M) { if (kbCheck().length) save(); const f = achFresh(); if (f.length) { save(); achPop(f); } }
 }
 function go(k) { tab = k; V.lm = 0; try { history.replaceState(null, "", "#" + k); } catch (e) { /* in manchen Ansichten gesperrt */ } render(); }
 let _tt; function toast(t) { if (!t) return; const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(_tt); _tt = setTimeout(() => e.classList.remove("on"), 2600); }
 let _back; // Fokus nach dem Schließen zurückgeben
 function dialog(html, cls = "") { $("#toast").classList.remove("on"); if (!$("#ov").innerHTML) _back = document.activeElement; $("#ov").innerHTML = `<div class="dim" data-act="dim"><div class="dlg ${cls}" role="dialog" aria-modal="true"><button class="icb x" data-act="close" aria-label="Schließen">${I.x}</button>${html}</div></div>`; fitNames($("#ov")); $(".dlg .x").focus({ preventScroll: true }); document.body.style.overflow = "hidden"; }
-function closeOv() { $("#ov").innerHTML = ""; document.body.style.overflow = ""; if (_back && _back.isConnected) _back.focus({ preventScroll: true }); }
+function closeOv() { $("#ov").innerHTML = ""; document.body.style.overflow = ""; if (_back && _back.isConnected) _back.focus({ preventScroll: true }); if (_after) { const f = _after; _after = null; f(); } }
 
 /* ---------- Zentrale ---------- */
 const best = ids => ids.map(id => player(id)).sort((a, b) => b.eff - a.eff)[0];
@@ -114,7 +115,7 @@ function pickDialog(i) {
   slotAt = i; const isG = i === "g", want = isG ? "T" : SLOTS[+i], LL = LN(), cur = isG ? LL.g : LL.b[V.block][+i];
   const where = {}; LL.b.forEach((l, k) => l.forEach(id => where[id] = "Block " + (k + 1)));
   const base0 = ratingOf(LL), c0 = isG ? 0 : chemistry(LL.b[V.block].map(x => x == null ? null : player(x))).total;
-  const L = Object.keys(S.own).map(Number).filter(id => id !== cur && (!V.lm || evFits(id)) && (isG ? base(id).pos === "T" : base(id).pos !== "T" && fits(base(id).pos, want))).map(id => { const ln = swapped(id, i); return { p: player(id), d: ratingOf(ln) - base0, c: isG ? 0 : chemistry(ln.b[V.block].map(x => x == null ? null : player(x))).total - c0 }; }).sort((a, b) => b.d - a.d).slice(0, 60);
+  const L = Object.keys(S.own).map(Number).filter(id => id !== cur && (!V.lm || (V.lm === 2 ? pathFits(S.np.lk, id) : evFits(id))) && (isG ? base(id).pos === "T" : base(id).pos !== "T" && fits(base(id).pos, want))).map(id => { const ln = swapped(id, i); return { p: player(id), d: ratingOf(ln) - base0, c: isG ? 0 : chemistry(ln.b[V.block].map(x => x == null ? null : player(x))).total - c0 }; }).sort((a, b) => b.d - a.d).slice(0, 60);
   dialog(`<h2>${isG ? "Torhüter" : POS[want] + ", Block " + (V.block + 1)}</h2><p class="mut" style="margin-top:6px">Sortiert danach, was deinem Team am meisten hilft. Steht die Karte schon im Team, tauschen beide den Platz.</p>
     <div class="pick">${cur != null ? `<div>${cardHTML(player(cur), { sm: 1, act: "detail" })}<em>Spielt gerade, Details</em></div>` : ""}${L.map(x => `<div>${cardHTML(x.p, { sm: 1, act: "choose" })}<em class="${isG ? (x.d > 0 ? "g" : "b") : x.c > 0 ? "g" : x.c < 0 ? "b" : ""}">${isG ? `Stärke ${x.p.eff}` : `Chemie ${x.c > 0 ? "+" : ""}${x.c}`}${where[x.p.id] ? `<br>${where[x.p.id]}` : ""}</em></div>`).join("")}${L.length ? "" : "<p>Du hast keine weitere passende Karte. Öffne ein Pack!</p>"}</div>`);
 }
@@ -212,7 +213,7 @@ function detail(id, stay) {
 
 /* ---------- Liga ---------- */
 SCREEN.liga = () => {
-  const s = S.season, T = [["tab", "Tabelle"], ["po", "Playoffs"], ["cup", "Pokal", cupOpen() ? "!" : ""], ["ev", "Wochenevent"], ["nat", "Länder", natLive() && (S.nat.me < 0 && S.nat.on || natOpen()) ? "!" : ""], ["fr", "Freunde"], ["sc", "Scorer"], ["hall", "Ruhmeshalle"]], rk = ranking(); let h = "";
+  const s = S.season, T = [["tab", "Tabelle"], ["po", "Playoffs"], ["cup", "Pokal", cupOpen() ? "!" : ""], ["ev", "Wochenevent"], ["nat", "Länder", natLive() && (S.nat.me < 0 && S.nat.on || natOpen()) ? "!" : ""], ["star", "Polarstern", starOpen() ? "!" : ""], ["fr", "Freunde"], ["sc", "Scorer"], ["hall", "Ruhmeshalle"]], rk = ranking(); let h = "";
   if (V.liga === "tab") {
     const lg = V.lg == null ? s.my : V.lg, R = lg === s.my ? rk : ranking(lg), next = s.phase === "reg" ? (lg === s.my ? s.sched : s.sch2)[s.day] : null;
     h = `${lgSwitch(lg)}<div class="grid"><section class="pan c8 k"><h2 style="margin-bottom:8px">${LEAGUES[lg]}, Saison ${s.n}</h2>${tableHTML(R, R, 1, lg)}<p class="mut" style="margin-top:12px">Die ersten vier ziehen in die Playoffs ein. ${lg ? `Wer das Finale erreicht, steigt in die ${LEAGUES[0]} auf.` : `Die letzten beiden steigen in die ${LEAGUES[1]} ab.${s.safe ? " In dieser Saison bist du davor noch geschützt." : ""}`} Drei Punkte für einen Sieg, zwei nach Verlängerung.</p></section><section class="pan c4 k">${next ? `<h3 style="margin-bottom:8px">Nächster Spieltag</h3><ul class="res">${next.map(([a, b]) => `<li><img src="${crestURL(clubAt(a))}" alt=""><span>${esc(clubAt(a).nick)} – ${esc(clubAt(b).nick)}</span><img src="${crestURL(clubAt(b))}" alt=""></li>`).join("")}</ul>` : `<h3>Hauptrunde beendet</h3><p style="margin-top:8px">${lg === s.my ? `Du hast sie auf Platz ${s.rank} abgeschlossen.` : `Platz 1 geht an ${esc(cname(clubAt(R[0].i)))}.`}</p>`}${S.hist.length ? `<h3 style="margin:22px 0 8px">Frühere Saisons</h3><ul class="res">${S.hist.slice(0, 6).map(x => `<li><b>${x.n}</b><span>${x.champ ? "Meister" : "Platz " + x.rank}${x.up ? `, ${x.up > 0 ? "Aufstieg" : "Abstieg"}` : ""}<small class="mut" style="display:block">${LEAGUES[x.l ? 1 : 0]}</small></span><span class="num">${x.p} Pkt</span></li>`).join("")}</ul>` : ""}</section></div>`;
@@ -228,6 +229,7 @@ SCREEN.liga = () => {
   } else if (V.liga === "cup") h = cupScreen();
   else if (V.liga === "ev") h = evScreen();
   else if (V.liga === "nat") h = natScreen();
+  else if (V.liga === "star") h = starScreen();
   else if (V.pl >= 0 && S.pl[V.pl]) h = plView();
   else {
     h = `<div class="grid"><section class="pan c6 k"><h2>Dein Team-Code</h2><p class="mut" style="margin:6px 0 14px">Schick ihn Freunden. Er enthält nur Klubname, Wappen und deine 16 Karten.</p><textarea id="mycode" readonly aria-label="Dein Team-Code">${teamCode()}</textarea><button class="btn" style="margin-top:12px" data-act="copy" data-t="mycode">${I.copy}Code kopieren</button></section>

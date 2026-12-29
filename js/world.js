@@ -4,7 +4,7 @@
 /* ---------- Zwei Ligen mit je acht Klubs ---------- */
 const NAT = 200;
 // Gültige Gegnernummern: Klubs, dein Klub, Amateure, Länder
-const foeOK = i => Number.isInteger(i) && (i >= 0 && i < 16 || i >= AM && i < AM + 8 || i >= NAT && i < NAT + 8);
+const foeOK = i => Number.isInteger(i) && (i >= 0 && i < 16 || i >= AM && i < AM + 8 || i >= NAT && i < NAT + 8 || i >= PTH && i < PTH + STN.length || i >= PST && i < PST + STARS.length);
 // Derbygegner der Saison: der Nachbar, solange er in derselben Liga spielt, sonst der heißeste Rivale
 function pickNeighbour() {
   const L = S.season.lg[S.season.my].filter(isPro); if (L.includes(S.riv.nb)) return S.riv.nb;
@@ -83,7 +83,7 @@ const PASS_THEME = [
   { n: "Nordlicht",       a: "#0d3a45", b: "#35d6a4", c: "#b98cf5" }, { n: "Hafenwinter", a: "#16365c", b: "#7cc7ea", c: "#ffc56b" }, { n: "Glutnacht", a: "#4a1710", b: "#ff8a4a", c: "#ffd98a" },
   { n: "Wacholder",       a: "#16402f", b: "#a6d95c", c: "#f4e6b0" }, { n: "Kirschfrost", a: "#54173a", b: "#ff9ec0", c: "#ffe3ee" }, { n: "Mitternachtsblau", a: "#1b1f4e", b: "#8ea6ff", c: "#ffe08a" },
 ];
-const PASS_R = [{ c: 150 }, { s: 5 }, { p: "holz" }, { t: 60 }, 0, { c: 200 }, { p: "kabine" }, { s: 8 }, { t: 80 }, 0, { p: "eisen" }, { c: 300 }, { s: 12 }, { t: 120 }, 0, { p: "kabine" }, { c: 350 }, { s: 15 }, { p: "eisen" }, 0, { t: 180 }, { c: 450 }, { p: "flut" }, { s: 25 }, 0, { p: "gletscher" }, { c: 600 }, { t: 250 }, { p: "flut" }, { p: "polarlicht" }];
+const PASS_R = [{ c: 150 }, { s: 5 }, { p: "holz" }, { t: 60 }, 0, { c: 200 }, { p: "kabine" }, { s: 8 }, { t: 80 }, 0, { p: "eisen" }, { c: 300 }, { s: 12 }, { t: 120 }, 0, { p: "kabine" }, { c: 350 }, { s: 15 }, { p: "holz" }, 0, { t: 180 }, { c: 450 }, { p: "kabine" }, { s: 20 }, 0, { p: "eisen" }, { c: 500 }, { t: 250 }, { p: "flut" }, { p: "gletscher" }];
 const passTheme = (n = S.season.n) => PASS_THEME[(n - 1) % PASS_THEME.length];
 function newPass() {
   const r = RNG(hash(S.seed, S.season.n * 677)), P = r.shuffle(DECO_ALL.filter(k => decoDef(k).w === "pass" && !decoHas(k))), L = [];
@@ -105,6 +105,7 @@ function passAll() { const L = []; for (let i = 0; i < passLvl(); i++) { const r
 function matchPass(kind, res, info, out) {
   const win = res.me > res.op, L = [], add = (n, t) => n && L.push([n, t]);
   if (kind === "event") { if (out.ev && out.ev.best) add(10, "Neuer Bestwert im Wochenevent"); }
+  else if (kind === "path") { add(4, "Gespielt"); if (win) add(4, "Sieg"); add(Math.min(3, res.me), "Tore"); add(bitN(out.path.add) * 3, "Neue Sterne"); }
   else { add(8, "Gespielt"); if (win) add(6, "Sieg"); add(Math.min(5, res.me), "Tore"); if (win && info.derby) add(4, "Derbysieg"); if (info.stage) add(3, "Playoffs"); if (info.out) add(6, "Freiluftspiel"); if (kind !== "liga" && win) add(3, "Turniersieg"); }
   const n = L.reduce((a, x) => a + x[0], 0); return n ? { ...passAdd(n), list: L } : null;
 }
@@ -120,12 +121,18 @@ const DECO = {
     band:    { n: "Länderband",    t: "Gewinne eine Medaille bei den Weltfrostspielen", u: () => S.ct.na > 0 },
     kranz:   { n: "Meisterkranz",  t: "Gewinne eine Meisterschaft", u: () => S.st.titles > 0 },
     pfeil:   { n: "Gipfelsturm",   t: "Steige auf oder gewinne eine Hauptrunde", u: () => S.ct.up > 0 || S.tro.some(x => x.k === "haupt") },
+    steuer:  { n: "Steuerrad",     t: "Besiege Kapitänin Ragna in der Birkenbucht", u: () => pathWon(7) },
+    kupfer:  { n: "Kupferader",    t: "Besiege Kapitänin Griet im Kupfertal", u: () => pathWon(23) },
+    welle:   { n: "Brandung",      t: "Besiege Kapitänin Malin an der Donnerküste", u: () => pathWon(39) },
   },
   h: {
     raute:   { n: "Rauten",        w: "free" },
     regen:   { n: "Regenbogen",    w: "pass", c: 100 }, stern: { n: "Sternenstaub", w: "pass", c: 90 }, welle: { n: "Wellenspiel", w: "pass", c: 80 }, kristall: { n: "Kristall", w: "pass", c: 110 }, licht: { n: "Polarlicht", w: "pass", c: 120 }, magma: { n: "Glutfluss", w: "pass", c: 100 }, prisma: { n: "Prisma", w: "pass", c: 110 },
     flocke:  { n: "Schneegestöber", t: "Spiele ein Freiluftspiel", u: () => S.ct.fp > 0 },
     pokal:   { n: "Pokalnacht",    t: "Gewinne den Nordlicht-Pokal", u: () => (S.st.cups || 0) > 0 },
+    nebel:   { n: "Nebelschwaden", t: "Besiege Kapitän Ansgar im Nebelwald", u: () => pathWon(15) },
+    spalt:   { n: "Gletscherspalt", t: "Besiege Kapitän Loris am Gletscherpass", u: () => pathWon(31) },
+    krone:   { n: "Nordkrone",     t: "Besiege Kapitän Isbrand im Lichterfeld", u: () => pathWon(47) },
   },
   i: {
     blau:    { n: "Tintenblau",    w: "free", v: "#1f4fbf" }, schwarz: { n: "Tusche", w: "free", v: "#10181c" },
@@ -151,7 +158,7 @@ const cleanDeco = d => { const o = {}; if (d && typeof d === "object") for (cons
 function worldState(o) {
   const int = (v, lo, hi) => clamp(Math.round(+v || 0), lo, hi), arr = v => Array.isArray(v) ? v : [], obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
   const D = obj(o.deco), pick = x => Object.fromEntries(Object.keys(obj(x)).filter(k => decoOK(k) && x[k]).map(k => [k, 1])); o.deco = { o: pick(D.o), k: pick(D.k) };
-  o.fs = o.fs && Array.isArray(o.fs.c) ? { c: o.fs.c.filter(k => typeof k === "string"), off: o.fs.off ? 1 : 0 } : null; o.tut = typeof o.tut === "string" ? o.tut : null; o.tutp = int(o.tutp, 0, 2);
+  o.fs = o.fs && Array.isArray(o.fs.c) ? { c: o.fs.c.filter(k => typeof k === "string"), off: o.fs.off ? 1 : 0 } : null; o.tut = typeof o.tut === "string" ? o.tut : null; o.tutp = int(o.tutp, 0, 2); pathState(o);
   o.natl = int(o.natl, 0, 9999); const s = o.season; if (!s) return;
   // Wer spielt wo? Steht im Spielplan, also gibt es nie zwei Wahrheiten
   const mine = [...new Set(arr(arr(s.sched)[0]).flat())].filter(i => Number.isInteger(i) && i >= 0 && i < 16); if (mine.length !== 8 || !mine.includes(USER)) throw Error("Spielplan");

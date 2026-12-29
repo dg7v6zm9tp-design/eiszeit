@@ -16,7 +16,8 @@ Die Adresse in Safari öffnen, „Teilen“ und „Zum Home-Bildschirm“ wähle
 
 - **Karten:** Packs aus Eisblöcken, Truhen am Ofen, fünf Seltenheiten, Potenzial und Level für jeden Spieler
 - **Spiel:** drei Blöcke mit Chemie, live wechseln und Taktiken ausspielen, Penaltyschießen, Wiederholungen
-- **Wettbewerbe:** zwei Ligen mit Auf- und Abstieg, Pokal, Wochenevents, Weltfrostspiele alle drei Saisons, Freiluftspiel auf dem See, private Liga über Teamcodes
+- **Reise:** Nordpfad mit sechs Gegenden, 48 Stationen mit eigenen Regeln und 144 Sternen, dazu ein Karrierebuch mit zehn Kapiteln. Bis zum letzten Kapitel sind es ungefähr 15 bis 20 Stunden, danach geht es offen weiter
+- **Wettbewerbe:** zwei Ligen mit Auf- und Abstieg, Pokal, Wochenevents, Polarstern-Cup der besten Klubs, Weltfrostspiele alle drei Saisons, Freiluftspiel auf dem See, private Liga über Teamcodes
 - **Verein:** Trainer, Stadionausbau, Sponsoren, Rivalen, Erfolge, Trophäenraum, Trikot-Editor, Zeitung
 - **Sammeln:** Eispass mit 30 Stufen und Kartenwerkstatt mit Rahmen, Folien und Unterschriften
 - **Einstieg:** geführter Rundgang mit Zeugwartin Hilde und eine Liste für die ersten Schritte
@@ -45,6 +46,7 @@ Jeder Push auf `main` stellt die Seite über GitHub Actions neu bereit. Einmalig
 | `js/plus.js`, `js/plusui.js`, `js/plusart.js` | Markt, Trainer, Stadion, Pokal, Events, private Liga |
 | `js/club.js`, `js/clubui.js`, `js/clubart.js` | Rivalen, Erfolge, Trikots, Sponsoren |
 | `js/world.js`, `js/worldui.js`, `js/worldart.js` | Zweite Liga, Länderturnier, Freiluftspiel, Eispass, Kartenwerkstatt |
+| `js/path.js`, `js/pathui.js`, `js/pathart.js` | Nordpfad, Karrierebuch, Polarstern-Cup, Uhr für die Spielzeit |
 | `js/match.js`, `js/replay.js`, `js/press.js` | Live-Spiel, Wiederholungen, Zeitung |
 | `js/tutorial.js` | Rundgang, erste Schritte, Hilfe |
 | `js/art.js`, `js/scenes.js`, `js/audio.js` | Zeichnungen, Kopfbilder, Ton |

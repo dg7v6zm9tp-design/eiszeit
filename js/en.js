@@ -1570,7 +1570,7 @@ Polarlicht|Polar lights
 Glutfluss|Lava flow
 Schneegestöber|Snow flurry
 Spiele ein Freiluftspiel|Play an outdoor game
-Gewinne den Nordlicht-Pokal|Win the Aurora Cup
+Gewinne den Nordlicht-Pokal|Win the Northern Lights Cup
 Tintenblau|Ink blue
 Tusche|India ink
 deine Liga|your league
@@ -1844,6 +1844,458 @@ im Album|in your album
 {0} setzt auf „{1}“.|{0} go with “{1}”.
 {0} nimmt den Torhüter vom Eis!|{0} pull their goalie!
 {0} holt den Torhüter vom Eis!|{0} pull their goalie!
+Kurze Drittel|Short Periods
+Offenes Visier|Open Season
+Schneetreiben|Snow Squall
+Schnee bremst die Scheibe. Einmal pro Drittel darfst du räumen lassen.|Snow slows the puck. Once per period you can have the ice cleared.
+Dichter Nebel|Thick Fog
+Pässe kommen schlechter an, und Torhüter sehen Schüsse spät.|Passes connect less often, and goalies see shots late.
+Spiegelglatt|Mirror Ice
+Die Scheibe ist schwer zu halten. Fast jeder Scheibengewinn wird zum Konter.|The puck is hard to hold. Almost every steal turns into a counterattack.
+Stille Bande|Silent Bench
+Taktiken sind für beide Teams verboten.|Tactics are off limits for both teams.
+Kalter Start|Cold Start
+Ihr beginnt mit einem Rückstand von 0:1.|You start the game trailing 0:1.
+Eiskalter Start|Ice-Cold Start
+Ihr beginnt mit einem Rückstand von 0:2.|You start the game trailing 0:2.
+Wer zuerst drei hat|First to Three
+Das dritte Tor eines Teams beendet das Spiel.|The first team to score three goals ends the game.
+Nur ein Drittel|One Period Only
+Nach zwanzig Minuten ist Schluss. Bei Gleichstand gibt es Verlängerung.|It's all over after twenty minutes. A tie goes to overtime.
+Penaltykönig|Shootout King
+Es gibt nur das Penaltyschießen.|There is only the shootout.
+Tobende Ränge|Roaring Stands
+Der Gegner startet mit vollem Momentum.|Your opponent starts with full momentum.
+Riese im Tor|Giant in Goal
+Der Torhüter des Gegners ist deutlich stärker als sein Team.|The opposing goalie is far stronger than the rest of the team.
+Beton angerührt|Concrete Defense
+Der Gegner verteidigt mit allem, was er hat.|Your opponent defends with everything they have.
+Der Gegner stürmt und lässt hinten Lücken.|Your opponent attacks hard and leaves gaps at the back.
+Junges Gemüse|Young Blood
+Alte Haudegen|Old Hands
+Ohne Glanz|No Shine
+Zweite Reihe|Second Row
+Tundra-Trikots|Tundra Jerseys
+Nur Karten aus Klubs der Tundra-Seite.|Only cards from clubs on the tundra side.
+Nordlandtreue|Northern Loyalty
+Nur Spieler aus Skarland, Routavia und Firnland.|Only players from Skarland, Routavia and Firnland.
+Frische Gesichter|Fresh Faces
+Nur Karten mit höchstens zehn Einsätzen.|Only cards with ten games or fewer.
+Gewinne mit mindestens {0} Toren Vorsprung|Win by at least {0} goals
+Erziele mindestens {0} Tore|Score at least {0} goals
+Kassiere höchstens ein Gegentor|Concede no more than one goal
+Kassiere höchstens {0} Gegentore|Concede no more than {0} goals
+Kassiere kein Gegentor|Don't concede a goal
+Fahre {0} Checks|Land {0} hits
+Schieße {0}-mal aufs Tor|Take {0} shots on goal
+Sammle höchstens {0} Strafminuten|Take no more than {0} penalty minutes
+Bleib ohne Strafe|Take no penalties
+Triff in Überzahl|Score a power-play goal
+Triff, während Block 3 auf dem Eis ist|Score while line 3 is on the ice
+Lass einen Verteidiger treffen|Get a goal from a defender
+Lass {0} verschiedene Spieler treffen|Get goals from {0} different players
+Schieß das erste Tor des Spiels|Score the first goal of the game
+Führe nach dem ersten Drittel|Lead after the first period
+Gewinne ohne Verlängerung|Win without overtime
+Gewinne ohne eine einzige Taktik|Win without using a single tactic
+Lass einen Spieler zweimal treffen|Have one player score twice
+Lass einen Spieler dreimal treffen|Have one player score three times
+Triff im letzten Drittel|Score in the final period
+Gewinne das Penaltyschießen mit zwei Treffern Vorsprung|Win the shootout by two goals
+Lass höchstens einen Penalty rein|Let in no more than one shootout attempt
+Birkenbucht|Birch Bay
+Kleine Häfen, dünnes Eis und viel Herz|Small harbors, thin ice and plenty of heart
+Hier hat alles angefangen. Früher zog eine Mannschaft von Bucht zu Bucht und spielte um die Krone des Nordens. Als sie zerbrach, nahm jede Gegend einen Splitter mit.|This is where it all began. Long ago, a team traveled from bay to bay and played for the Crown of the North. When it shattered, every region took a shard home.
+Den Splitter? Den hatten schon meine Großeltern im Netz. Hol ihn dir, wenn du kannst.|The shard? My grandparents already had it in their nets. Come and get it, if you can.
+Sauber gespielt. Nimm ihn mit, bei uns hat er lange genug nach Fisch gerochen.|Nicely played. Take it with you, it has smelled of fish here for long enough.
+Nebelwald|Mistwood
+Wo man die Scheibe erst hört und dann sieht|Where you hear the puck before you see it
+Im Nebelwald brennen die Laternen auch am Mittag. Verlass dich auf deine Blöcke, nicht auf deine Augen.|In Mistwood the lanterns burn even at noon. Trust your lines, not your eyes.
+Wir haben euch schon gehört, da wart ihr noch zwei Täler entfernt.|We heard you coming when you were still two valleys away.
+Der Wald hat zugesehen und nickt. Der zweite Splitter gehört euch.|The forest was watching, and it nods. The second shard is yours.
+Kupfertal|Copper Valley
+Funken, Dampf und Schultern wie Schränke|Sparks, steam and shoulders like wardrobes
+Unter Tage wird jede Schicht mit einem Spiel beendet. Die Leute hier sind freundlich, ihre Checks sind es nicht.|Down in the mines, every shift ends with a game. The people here are friendly. Their hits are not.
+Wer hier gewinnt, hat sich den Helm verdient. Setz schon mal einen auf.|Win here and you have earned your helmet. Better put one on already.
+Das war ehrliche Arbeit. Der Splitter liegt in der Werkzeugkiste, ganz unten.|That was honest work. The shard is in the toolbox, right at the bottom.
+Gletscherpass|Glacier Pass
+Dünne Luft und blankes Blau|Thin air and bare blue
+Über den Pass kommt nur, wer sich seine Kraft einteilt. Wechsle früh, atme tief und schau nicht nach unten.|Only those who pace themselves make it over the pass. Change lines early, breathe deep and don't look down.
+Man sagt, uns gibt es gar nicht. Frag nach dem Spiel noch einmal.|They say we don't even exist. Ask again after the game.
+Ihr dürft allen erzählen, dass es uns gibt. Und dass ihr gewonnen habt.|You may tell everyone that we exist. And that you won.
+Donnerküste|Thunder Coast
+Jede Welle klatscht Beifall, nur nicht für euch|Every wave applauds, just not for you
+Draußen an den Klippen spielen sie, bis die Gischt gefriert. Fünf Splitter klirren schon in meiner Tasche, wenn wir hier fertig sind.|Out on the cliffs they play until the spray freezes. Once we are done here, five shards will be clinking in my bag.
+Der Sturm steht auf unserer Seite. Wir haben ihn gefragt.|The storm is on our side. We asked it.
+Sogar der Donner ist kurz still. Hier ist euer Splitter, haltet ihn gut fest.|Even the thunder is quiet for a moment. Here is your shard, hold on to it tightly.
+Lichterfeld|Field of Lights
+Am Ende der Karte beginnt das Nordlicht|Where the map ends, the northern lights begin
+Hinter dem letzten Zaun liegt das älteste Eis der Welt. Hier wartet das Team, das die Krone zuletzt getragen hat.|Beyond the last fence lies the oldest ice in the world. The team that last wore the crown is waiting there.
+Wir haben sehr lange auf jemanden gewartet, der so spielt wie ihr. Zeigt es uns.|We have waited a very long time for someone who plays like you. Show us.
+Dann ist die Krone wieder ganz. Tragt sie nicht im Schrank, sondern aufs Eis.|Then the crown is whole again. Don't keep it in a cabinet, wear it on the ice.
+Birkensteg|Birch Jetty
+Netzflicker|Netmenders
+Zum Warmwerden ein Freundschaftsspiel zwischen zwei Fischkuttern.|A friendly between two fishing boats, just to warm up.
+Kräuteracker|Herb Acre
+Stachler|Pricklers
+Die haben noch Heu im Stall, also geht es schnell.|They still have hay to bring in, so this will be quick.
+Mühlbach|Mill Brook
+Nachtwächter|Night Watch
+Sie sind immer wach, aber selten schnell.|Always awake, rarely fast.
+Fischerkai|Fisher's Quay
+Scherenhände|Pincers
+Hier zählt der Fang vom Vortag als Führung. Frag nicht.|Yesterday's catch counts as a lead here. Don't ask.
+Weidengrund|Willow Hollow
+Quakfrösche|Croakers
+Laut, fröhlich und aus jeder Lage gefährlich.|Loud, cheerful and dangerous from anywhere.
+Föhrenhag|Pinegrove
+Waldschrate|Wood Sprites
+Drei Tore, dann ruft die Suppe.|Three goals, then the soup is calling.
+Postbrücke|Post Bridge
+Schlepper|Haulers
+Bei Schnee fährt hier kein Zug, aber gespielt wird immer.|No trains run here when it snows, but there is always a game.
+Treibholzer|Driftwooders
+Der ganze Hafen steht am Rand und singt.|The whole harbor is standing around the rink, singing.
+Käuzchenried|Owlet Marsh
+Nachtrufer|Night Callers
+Sie rufen sich die Scheibe zu, statt hinzusehen.|They call for the puck instead of looking for it.
+Fuchsgraben|Fox Hollow
+Rotschwänze|Redtails
+Hier spielen nur die Jungen, die Alten kochen Punsch.|Only the young ones play here, the old ones make punch.
+Sumpfkate|Swamp Cabin
+Moorgeister|Bog Spirits
+Wer an der Bande ruft, weckt den Sumpf. Also bleibt es still.|Shout from the bench and you wake the swamp. So it stays quiet.
+Pechhütte|Pitch Hut
+Köhler|Charburners
+Rauch in der Lunge, Kohle unter den Kufen.|Smoke in their lungs, coal under their blades.
+Igelloh|Hedgehog Glade
+Borstenvieh|Bristlebacks
+Sie halten, haken und entschuldigen sich danach.|They hold, they hook, and then they apologize.
+Krähenhorst|Crow's Nest
+Rabauken|Rowdies
+Die lassen nur Leute von der Tundra-Seite aufs Eis.|They only let people from the tundra side onto the ice.
+Farnkuhle|Fern Dell
+Unken|Fire Toads
+Eine Unke hat das Ergebnis schon vorhergesagt.|A toad has already predicted the score.
+Geweihwächter|Antler Guard
+Zwölf Laternen, elf Schatten und ein sehr großer Hirsch.|Twelve lanterns, eleven shadows and one very large stag.
+Schachtende|Shaft's End
+Grubenlampen|Mine Lamps
+Die Pause zwischen zwei Schichten dauert genau ein Drittel.|The break between two shifts lasts exactly one period.
+Schlackenhof|Cinder Yard
+Feuermolche|Fire Newts
+Hier wird geschossen, bis das Eis glüht.|They shoot here until the ice glows.
+Erzwaage|Ore Scales
+Schmiedegesellen|Smith's Mates
+Sie schlagen nur auf Metall. Meistens.|They only hit metal. Mostly.
+Lorengleis|Minecart Track
+Stellwärter|Signalmen
+Glänzende Karten kommen hier nicht durch die Schranke.|Shiny cards don't make it past the gate here.
+Gussheim|Castington
+Klöppler|Clappers
+Im Tor steht ein Kerl, der sonst Glocken trägt.|The guy in goal usually carries bells.
+Funkenschlucht|Spark Gorge
+Zündler|Firestarters
+Kurze Lunte, kurzes Spiel.|Short fuse, short game.
+Haldenkopf|Tailings Top
+Steiger|Foremen
+Unter dreißig gilt man hier noch als Lehrling.|Under thirty, you still count as an apprentice here.
+Wühlmäuse|Burrowers
+Sie graben sich vor dem Tor ein. Wortwörtlich.|They dig in around their net. Literally.
+Firnsattel|Firn Saddle
+Seilschaft|Rope Team
+Oben ist die Luft dünn, und die Beine werden schwer.|The air is thin up here, and legs grow heavy.
+Steilkamm|Steep Ridge
+Kraxler|Scramblers
+Hier fällt sogar der Schiedsrichter um.|Even the referee falls over here.
+Schneeloch|Snow Hole
+Wiesel|Weasels
+Eure Stars tragen heute das Gepäck. Andere sind dran.|Your stars are carrying the bags today. It's someone else's turn.
+Eisgrotte|Ice Grotto
+Blaulichter|Blue Lights
+In der Grotte ist nur Platz für einen Schützen und ein Tor.|There is only room for one shooter and one net in the grotto.
+Lawinenhang|Avalanche Slope
+Donnerer|Thunderers
+Bis ihr oben seid, haben die schon zweimal getroffen.|By the time you reach the top, they have already scored twice.
+Dohlenjoch|Jackdaw Pass
+Segler|Gliders
+Nur wer Schnee in der Stimme hat, darf hier spielen.|Only those with snow in their voice may play here.
+Himmelssteig|Sky Trail
+Sterngucker|Stargazers
+Sie sehen den Schnee kommen. Ihr spürt ihn nur.|They see the snow coming. You only feel it.
+Zottelbrüder|Shaggy Brothers
+Große Fußspuren führen aufs Eis. Keine führt wieder herunter.|Large footprints lead onto the ice. None lead back off.
+Klippenrand|Cliff Edge
+Brandungsreiter|Surf Riders
+Die Wellen brüllen für sie. Brüllt zurück.|The waves roar for them. Roar back.
+Krabbenriff|Crab Reef
+Zwicker|Nippers
+Einmal gezwickt, zwei Minuten draußen.|One nip, two minutes out.
+Leuchtfeuer|Beacon Light
+Strandwächter|Beach Guards
+Sie wollen neue Gesichter sehen, die alten kennen sie schon.|They want to see new faces, they already know the old ones.
+Hornbucht|Horn Cove
+Stoßzähne|Tusks
+Wenig Zeit, ein Tor zurück und Gischt im Gesicht.|Little time, one goal down and spray in your face.
+Wrackmole|Wreck Pier
+Klabauter|Bilge Goblins
+Man hört sie kichern, lange bevor man sie sieht.|You hear them giggling long before you see them.
+Glockenboje|Bell Buoy
+Heuler|Howlers
+Der Wind heult so laut, dass jede Ansage verweht.|The wind howls so loudly that every call is blown away.
+Blitzklippe|Lightning Cliff
+Wetterleuchten|Sheet Lightning
+Schießen, umfallen, aufstehen, schießen.|Shoot, fall over, get up, shoot.
+Kraken|Krakens
+Acht Arme, und in jedem ein Schläger.|Eight arms, and a stick in each of them.
+Polarhof|Polar Court
+Silberfüchse|Silver Foxes
+Kein Trick, keine Ausrede. Einfach verdammt gut.|No tricks, no excuses. Just really, really good.
+Weißkuppe|White Knoll
+Schneekäuze|Snow Owls
+Ihre Jüngsten fliegen schon wie die Großen.|Their youngest already fly like the grown-ups.
+Kraterrand|Crater Rim
+Einschläger|Impacts
+Drei Einschläge, dann ist es wieder dunkel.|Three impacts, then it goes dark again.
+Kronsaal|Crown Hall
+Hofgarde|Court Guard
+Sie bewachen einen leeren Thron und ein volles Tor.|They guard an empty throne and a very full net.
+Ewigtann|Everfir
+Baumriesen|Tree Giants
+Älter als jede Tabelle und auch so stur.|Older than any league table, and just as stubborn.
+Glutkessel|Ember Kettle
+Ascheläufer|Ash Runners
+Unter dem Eis brodelt es. Bleibt nicht stehen.|Something is bubbling under the ice. Keep moving.
+Spiegeltor|Mirror Gate
+Eisritter|Ice Knights
+Ein Tor aus Eis, davor ein Ritter. Mehr braucht es nicht.|A gate of ice with a knight in front of it. Nothing more is needed.
+Kronenbären|Crown Bears
+Sie haben die Krone zuletzt getragen. Heute tragen sie ihre alten Trikots.|They were the last to wear the crown. Today they are wearing their old jerseys.
+Polarstern-Cup|North Star Cup
+Drachenboote|Dragonboats
+Luchse|Lynxes
+Greife|Griffins
+Murmeltiere|Marmots
+Dachse|Badgers
+Schwäne|Swans
+Kraniche|Cranes
+Bring dein Team auf Stärke {0}|Bring your team to a rating of {0}
+Bring einen Trainer auf zwei Sterne|Bring a coach to two stars
+Gewinne {0} Stationen am Nordpfad|Win {0} stops on the North Trail
+Sammle {0} Sterne am Nordpfad|Collect {0} stars on the North Trail
+Hol dir den Splitter aus: {0}|Win the shard from: {0}
+Gewinne ein Spiel im Nordlicht-Pokal|Win a game in the Northern Lights Cup
+Erreiche das Halbfinale im Nordlicht-Pokal|Reach the semifinals of the Northern Lights Cup
+Erreiche das Finale im Nordlicht-Pokal|Reach the final of the Northern Lights Cup
+Erreiche die Playoffs|Reach the playoffs
+Erreiche die Playoffs der Polarkreis-Liga|Reach the playoffs of the Arctic Circle League
+Spiele in der Polarkreis-Liga|Play in the Arctic Circle League
+Gewinne {0} Spiele in der Polarkreis-Liga|Win {0} games in the Arctic Circle League
+Schaffe {0} Siege in einem Wochenevent|Get {0} wins in one weekly event
+Lass einen Spieler {0} Tore für dich schießen|Have one player score {0} goals for you
+Gewinne zusammen {0} große Titel in Liga, Pokal und Polarstern-Cup|Win a total of {0} major titles across the league, the cup and the North Star Cup
+Werde Meister der Polarkreis-Liga|Become champions of the Arctic Circle League
+Werde {0}-mal Meister der Polarkreis-Liga|Become Arctic Circle League champions {0} times
+Gewinne ein Spiel im Polarstern-Cup|Win a game in the North Star Cup
+Gewinne {0} Spiele im Polarstern-Cup|Win {0} games in the North Star Cup
+Gewinne den Polarstern-Cup|Win the North Star Cup
+Erreiche das Finale im Polarstern-Cup|Reach the final of the North Star Cup
+Erreiche das Halbfinale im Polarstern-Cup|Reach the semifinals of the North Star Cup
+Hol dir {0} Abzeichen in Gold|Earn {0} gold badges
+Verpflichte einen Trainer|Hire a coach
+Ein Teich, ein Traum|A Pond, a Dream
+Jeder große Klub hat einmal auf einem Teich angefangen. Ich schreibe ab jetzt mit, was wir erleben.|Every great club once started out on a pond. From now on, I am writing down everything we go through.
+Die Halle wird voll|A Full House
+Letzte Woche musste ich Stühle aus der Schule holen. So viele wollten euch sehen.|Last week I had to borrow chairs from the school. That is how many people came to see you.
+Nach oben|Moving Up
+Oben in der Polarkreis-Liga kennt uns noch niemand. Das ist der beste Moment, um anzukommen.|Nobody up in the Arctic Circle League knows us yet. That is the best time to arrive.
+Neue Nachbarn|New Neighbors
+Die Hallen sind größer, die Checks härter und der Kakao ist teurer. Willkommen in der ersten Liga.|The arenas are bigger, the hits are harder and the cocoa costs more. Welcome to the top league.
+Ein Name, den man kennt|A Household Name
+Heute hat mich am Markt jemand gefragt, ob ich die Zeugwartin von diesem Klub bin. Ich bin sehr gewachsen.|Today someone at the market asked me if I'm the equipment manager of that club. I have never stood taller.
+Silber im Schrank|Silver on the Shelf
+Der Schrank im Vereinsheim ist noch ziemlich leer. Ich habe trotzdem schon Staub gewischt.|The cabinet in the clubhouse is still pretty empty. I have dusted it anyway.
+Alle reden von der Krone der Liga. Ich rede nur noch davon, wer nach der Feier aufräumt.|Everyone is talking about the league crown. All I talk about is who will clean up after the party.
+Über alle Grenzen|Across All Borders
+Ein Brief mit acht Briefmarken aus acht Ländern. Der Polarstern-Cup ruft, und wir packen Mützen ein.|A letter with eight stamps from eight countries. The North Star Cup is calling, and we are packing our beanies.
+Unter dem Polarstern|Under the North Star
+Nachts leuchtet er genau über der Halle. Ich glaube nicht an Zeichen, aber ich habe ein Foto gemacht.|At night it shines right above the arena. I don't believe in signs, but I did take a photo.
+Die Krone des Nordens|The Crown of the North
+Sechs Splitter, ein Klub und eine Zeugwartin mit nassen Augen. Bringt es zu Ende.|Six shards, one club and an equipment manager with wet eyes. See it through.
+Reise|Journey
+1 Stern|1 star
+{0} Sterne|{0} stars
+Sterne|Stars
+{0} Min.|{0} min
+{0} Std. {1} Min.|{0} h {1} min
+Nordpfad|North Trail
+Karrierebuch|Career Book
+Die Krone des Nordens ist wieder ganz|The Crown of the North is whole again
+Alle sechs Splitter liegen an ihrem Platz.|All six shards are back in place.
+1 von 6 Splittern habt ihr schon gefunden.|You have found 1 of 6 shards so far.
+{0} von 6 Splittern habt ihr schon gefunden.|You have found {0} of 6 shards so far.
+Vor langer Zeit zerbrach sie in sechs Splitter. In jeder Gegend liegt einer, und jeder wird bewacht.|Long ago it broke into six shards. There is one in every region, and each of them is guarded.
+noch verschlossen|still locked
+Ihr|You
+Gegner|Opponent
+Gewinne das Spiel|Win the game
+Gewinne zuerst bei der Station {0}.|First win at the stop {0}.
+Für das Spiel um den Splitter braucht ihr {0} Sterne aus dieser Gegend. Bis jetzt sind es {1}. Spielt Stationen noch einmal und holt die fehlenden Sterne.|You need {0} stars from this region to play for the shard. So far you have {1}. Replay some stops and pick up the missing stars.
+Für das Spiel um den Splitter braucht ihr {0} Sterne aus dieser Gegend.|You need {0} stars from this region to play for the shard.
+Bis jetzt sind es {0}.|So far you have {0}.
+Spielt Stationen noch einmal und holt die fehlenden Sterne.|Replay some stops and pick up the missing stars.
+Spiel um den Splitter|Game for the shard
+Station {0} von 8|Stop {0} of 8
+Station {0}|Stop {0}
+Zwei besondere Regeln|Two special rules
+Besondere Regel|Special rule
+Regeln|Rules
+Hier gelten die normalen Regeln.|The normal rules apply here.
+Beim ersten Sieg:|For the first win:
+Jeder weitere Sieg bringt {0} Taler, jeder neue Stern Eisspäne.|Every further win earns {0} thalers, every new star earns ice shavings.
+Auf einem Platz hilft ein Leihspieler aus, weil dir passende Karten fehlen.|A loan player fills one spot because you are short on matching cards.
+Auf {0} Plätzen helfen Leihspieler aus, weil dir passende Karten fehlen.|Loan players fill {0} spots because you are short on matching cards.
+Drei Sterne|Three stars
+Sterne in dieser Gegend|Stars in this region
+Für den Splitter|For the shard
+Zurück zur Station|Back to the stop
+1 Eisspan|1 ice shaving
+Splitter {0} von 6 gehört euch!|Shard {0} of 6 is yours!
+Splitter {0} von 6|Shard {0} of 6
+Sieg bei: {0}.|Win at: {0}.
+Diesmal nicht.|Not this time.
+Am Nordpfad kostet eine Niederlage nichts. Du kannst es sofort noch einmal versuchen.|Losing on the North Trail costs nothing. You can try again right away.
+Eine Sternen-Belohnung|A star reward
+wartet auf der Karte.|is waiting on the map.
+Der Polarstern gehört euch!|The North Star is yours!
+Silber im Polarstern-Cup!|Silver in the North Star Cup!
+Bronze im Polarstern-Cup!|Bronze in the North Star Cup!
+Für euch ist der Cup vorbei.|The cup is over for you.
+Ein Sieg gegen die Besten.|A win against the best.
+Die Krone ist wieder ganz!|The crown is whole again!
+Als Nächstes|Up next
+Als Nächstes:|Up next:
+Alle sechs Gegenden sind bereist. Auf der Karte warten noch Sterne, und das Karrierebuch hat auch noch leere Zeilen.|You have traveled through all six regions. There are still stars waiting on the map, and the Career Book still has some empty lines.
+Weiter nach Norden|Onward north
+Zurück zur Karte|Back to the map
+Neu in deiner Werkstatt:|New in your workshop:
+seit dem letzten großen Update|since the last big update
+Spielzeit|Play time
+Saisons|Seasons
+Eure Reise|Your journey
+Hin|Go
+Seite umblättern|Turn the page
+Belohnung|Reward
+Kapitel {0} von {1}|Chapter {0} of {1}
+Kapitel {0}|Chapter {0}
+Alle {0} Kapitel|All {0} chapters
+Alle Kapitel|All chapters
+Am Nordpfad fehlen noch {0} Sterne.|There are still {0} stars left on the North Trail.
+Am Nordpfad fehlen noch 1 Stern.|There is still 1 star left on the North Trail.
+Sogar alle {0} Sterne am Nordpfad gehören euch.|You even have all {0} stars on the North Trail.
+Das Buch ist voll|The book is full
+Ich habe jede Zeile aufgehoben. Die Krone steht im Vereinsheim, und ihr habt immer noch Lust auf Eis. Genau so habe ich mir das vorgestellt.|I have kept every line. The crown is in the clubhouse, and you still can't get enough of the ice. This is exactly how I pictured it.
+Noch einmal ansehen|Look at it again
+Siege|Wins
+Titel|Titles
+Vom zugefrorenen Teich bis hierher: {0} hat alle zehn Kapitel geschrieben. Hilde wischt sich eine Träne weg und behauptet, es sei der Wind.|From a frozen pond all the way here: {0} have written all ten chapters. Hilde wipes away a tear and claims it is just the wind.
+Vom zugefrorenen Teich bis hierher: {0} hat alle zehn Kapitel geschrieben.|From a frozen pond all the way here: {0} have written all ten chapters.
+Hilde wischt sich eine Träne weg und behauptet, es sei der Wind.|Hilde wipes away a tear and claims it is just the wind.
+Dein Klub spielt weiter, so lange du möchtest. Es warten neue Saisons, neue Talente und vielleicht noch ein paar Sterne.|Your club plays on for as long as you like. New seasons, new talents and maybe a few more stars are waiting.
+1. Gruppenspiel|Group game 1
+2. Gruppenspiel|Group game 2
+3. Gruppenspiel|Group game 3
+Ihr seid dabei!|You're in!
+Der Cup der Besten|The cup of the best
+In der nächsten Saison spielt ihr gegen sieben Klubs aus sieben Ländern.|Next season you will play against seven clubs from seven countries.
+Acht Klubs aus acht Ländern spielen um den Polarstern. Dabei ist, wer in der {0} die Hauptrunde unter den ersten zwei beendet, Meister wird oder den Nordlicht-Pokal gewinnt.|Eight clubs from eight countries play for the North Star. To qualify, finish the {0} regular season in the top two, become champions or win the Northern Lights Cup.
+Acht Klubs aus acht Ländern spielen um den Polarstern.|Eight clubs from eight countries play for the North Star.
+Dabei ist, wer in der {0} die Hauptrunde unter den ersten zwei beendet, Meister wird oder den Nordlicht-Pokal gewinnt.|To qualify, finish the {0} regular season in the top two, become champions or win the Northern Lights Cup.
+Die Qualifikation für die nächste Saison habt ihr schon sicher.|You have already qualified for next season.
+Die sieben Gegner|The seven opponents
+Silber im Polarstern-Cup|Silver in the North Star Cup
+Bronze im Polarstern-Cup|Bronze in the North Star Cup
+Ihr seid der beste Klub der nördlichen Welt. Der Stern steht in eurer Vitrine.|You are the best club in the northern world. The star is in your cabinet.
+Den Cup holt: {0}. Qualifiziert euch wieder und greift neu an.|Cup winners: {0}. Qualify again and have another go.
+Den Cup holt: {0}.|Cup winners: {0}.
+Qualifiziert euch wieder und greift neu an.|Qualify again and have another go.
+Ihr habt Stärke {0}, der Gegner {1}.|Your rating is {0}, your opponent's is {1}.
+aus {0}|from {0}
+Alle Stationen bereist|All stops visited
+Nächste Station: {0}|Next stop: {0}
+Noch {0} Sterne bis zum Splitter|{0} more stars to the shard game
+Kapitel geschafft!|Chapter complete!
+Kapitel {0} geschafft|Chapter {0} complete
+Hej! Dein Klub, deine Karten und deine Saison sind alle noch da. Ich habe die Landkarte vom Dachboden geholt, und das hier ist dazugekommen:|Hej! Your club, your cards and your season are all still here. I fetched the old map from the attic, and this is what's new:
+Sechs Gegenden, 48 Stationen mit eigenen Regeln und 144 Sterne. Hol die Splitter der alten Krone zurück.|Six regions, 48 stops with rules of their own and 144 stars. Bring back the shards of the old crown.
+Zehn Kapitel führen vom Teich bis zur Krone des Nordens.|Ten chapters lead from the pond to the Crown of the North.
+Wer oben mitspielt, trifft auf die besten Klubs aus sieben Ländern.|Play at the top and you will meet the best clubs from seven countries.
+Mehr Zeit zum Wachsen|More time to grow
+Karten entwickeln sich ruhiger, seltene Karten bleiben länger etwas Besonderes. Was du schon hast, behältst du.|Cards develop at a calmer pace, and rare cards stay special for longer. You keep everything you already have.
+Zur Landkarte|To the map
+Mehr Karten und bessere Chancen auf Polar. Mindestens eine Frost-Karte ist dabei.|More cards and better odds of Polar. At least one Frost card is included.
+Nordheld|Northern Hero
+Bester Spieler beim Gewinn eines Splitters am Nordpfad|Best player when winning a shard on the North Trail
+Polarstern|North Star
+Bester Spieler im gewonnenen Finale des Polarstern-Cups|Best player when winning the North Star Cup final
+Der Cup der besten Klubs aus acht Ländern.|The cup for the best clubs from eight countries.
+Krone des Nordens|Crown of the North
+Sechs Splitter, zehn Kapitel, eine lange Reise.|Six shards, ten chapters, one long journey.
+8 Frost-Karten|8 Frost cards
+6 Polar-Karten|6 Polar cards
+4 Aurora-Karten|4 Aurora cards
+Der Splitter gehört euch!|The shard is yours!
+Station geschafft!|Stop complete!
+Polarstern-Sieger!|North Star champions!
+Sieg unter Sternen!|A win under the stars!
+Im Karrierebuch abgehakt:|Ticked off in the Career Book:
+Ein Splitter kehrt heim|A shard comes home
+{0} gibt den Splitter her|{0} hands over the shard
+{0} greift nach den Sternen!|{0} reach for the stars!
+Der Polarstern leuchtet über {0}!|The North Star shines over {0}!
+Der Norden staunt über {0}|The North marvels at {0}
+Auswärts und trotzdem zu Hause|On the road, yet right at home
+{0} findet den Weg|{0} finds the way
+Der Weg nach Norden ist weit|It's a long way north
+{0} verteidigt sein Eis|{0} defends its ice
+Der Splitter wurde in einen Schal gewickelt und dreimal nachgezählt.|The shard was wrapped in a scarf and counted three times.
+Über der Halle stand der Polarstern, und niemand wollte nach Hause gehen.|The North Star stood above the arena, and nobody wanted to go home.
+Nach dem Spiel gab es Suppe für beide Teams.|After the game there was soup for both teams.
+Die Suppe danach schmeckte trotzdem.|The soup afterwards still tasted good.
+Steuerrad|Ship's Wheel
+Besiege Kapitänin Ragna in der Birkenbucht|Beat Captain Ragna in Birch Bay
+Kupferader|Copper Vein
+Besiege Kapitänin Griet im Kupfertal|Beat Captain Griet in Copper Valley
+Brandung|Breakers
+Besiege Kapitänin Malin an der Donnerküste|Beat Captain Malin on Thunder Coast
+Nebelschwaden|Drifting Fog
+Besiege Kapitän Ansgar im Nebelwald|Beat Captain Ansgar in Mistwood
+Gletscherspalt|Crevasse
+Besiege Kapitän Loris am Gletscherpass|Beat Captain Loris at Glacier Pass
+Nordkrone|Northern Crown
+Besiege Kapitän Isbrand im Lichterfeld|Beat Captain Isbrand in the Field of Lights
+Der Nordpfad|The North Trail
+Zwischen den Ligaspielen gehen wir auf Reisen: sechs Gegenden, 48 Gegner mit eigenen Regeln und eine zerbrochene Krone. Eine Niederlage kostet dort nichts.|Between league games we go traveling: six regions, 48 opponents with rules of their own and one broken crown. Losing costs nothing out there.
+Da will ich hin|I want to go there
+Mein Karrierebuch|My Career Book
+Zehn Kapitel, je fünf Ziele. Ich hake alles ab, du brauchst nur zu spielen. Bist du mal unsicher, was als Nächstes kommt, schau hier hinein.|Ten chapters, five goals each. I tick everything off, all you have to do is play. If you are ever unsure what comes next, take a look in here.
+Gewinne die erste Station am Nordpfad|Win the first stop on the North Trail
+Sechs Gegenden mit je acht Stationen. Jede hat eigene Regeln, und eine Niederlage kostet nichts.|Six regions with eight stops each. Every stop has its own rules, and losing costs nothing.
+Drei Sterne pro Station: einer für den Sieg, zwei für Zusatzziele. Du musst sie nicht alle im selben Spiel holen.|Three stars per stop: one for the win, two for bonus goals. You don't have to get them all in the same game.
+Für das letzte Spiel einer Gegend brauchst du zwölf Sterne. Der Sieg bringt einen Splitter der Krone und eine Verzierung für die Werkstatt.|You need twelve stars for the last game of a region. Winning it earns you a shard of the crown and a decoration for the workshop.
+Manche Stationen lassen nur bestimmte Karten zu. Fehlen dir welche, springen Leihspieler ein.|Some stops only allow certain cards. If you are short, loan players step in.
+Zehn Kapitel mit je fünf Zielen. Was erreicht ist, bleibt abgehakt.|Ten chapters with five goals each. Once a goal is ticked off, it stays that way.
+Sind alle fünf Ziele geschafft, blätterst du um und bekommst eine Belohnung.|Once all five goals are done, you turn the page and collect a reward.
+Das Buch zeigt auch deine Spielzeit. Sie zählt nur, wenn du wirklich spielst.|The book also shows your play time. It only counts while you are actually playing.
+Polarstern-Cup: für die ersten zwei der Hauptrunde der Polarkreis-Liga, für den Meister und den Pokalsieger, immer in der Saison danach.|North Star Cup: for the top two of the Arctic Circle League regular season, the champions and the cup winners, always in the following season.
+Folie „{0}“|“{0}” foil
+Rahmen „{0}“|“{0}” frame
+Neue Sterne|New stars
+{0} für {1} Eisspäne|{0} for {1} ice shavings
+Chemie gibt es für gleichen Klub, gleiches Land und Rollen, die zusammenpassen.|You get chemistry for the same club, the same country and roles that fit together.
+Momentum|Momentum
+Das Spiel steigt nach Spieltag {0}.|The game takes place after matchday {0}.
+Neue Sterne {0}|New stars {0}
 `;
 const EN_X = new Map(), EN_P = [];
 for (const l of EN_TEXT.split("\n")) { const i = l.indexOf("|"); if (i < 0) continue; const a = l.slice(0, i), b = l.slice(i + 1); if (a.includes("{")) EN_P.push([a, b]); else EN_X.set(a, b); }
@@ -1852,6 +2304,8 @@ const EN_S = /(?<=[.!?]) (?=[^a-zäöü])/;
 for (const [a, b] of [...EN_X]) { const x = a.split(EN_S), y = b.split(EN_S); if (x.length > 1 && x.length === y.length) x.forEach((t, i) => { if (!EN_X.has(t)) EN_X.set(t, y[i]); }); }
 // Klubs mit Ort und Namen
 for (const c of [...CLUBS, ...AMATEURS]) if (c && EN_X.has(c.nick)) EN_X.set(c.city + " " + c.nick, c.city + " " + EN_X.get(c.nick));
+for (const c of STN) EN_X.set(c.city + " " + c.nick, EN_X.get(c.city) + " " + EN_X.get(c.nick));
+for (const c of STARS) EN_X.set(c.city + " " + c.nick, c.city + " " + EN_X.get(c.nick));
 // Je mehr fester Text, desto eher ist das Muster an der Reihe
 const EN_R = EN_P.map(([a, b]) => ({ n: a.replace(/\{\d\}/g, "").length, r: new RegExp("^" + a.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{\d\}/g, "(.+?)") + "$"), k: [...a.matchAll(/\{(\d)\}/g)].map(m => +m[1]), b })).sort((x, y) => y.n - x.n);
 function en1(s, d = 0) {

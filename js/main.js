@@ -15,7 +15,7 @@ const ACT = {
   claim: d => { const r = claimTask(+d.i); if (r) { save(); Snd.play("coin"); toast(rewardText(r) + " erhalten"); render(1); } },
   block: d => { V.block = +d.i; render(1); }, slot: d => pickDialog(d.i),
   choose: d => { setLN(swapped(+d.id, slotAt)); save(); Snd.play("tap"); closeOv(); render(1); },
-  auto: () => { const a = ratingOf(LN()); const n = V.lm ? evAuto() : autoLine(Object.keys(S.own).map(Number), Date.now()); if (ratingOf(n) > a + .01) { setLN(n); save(); toast("Teamstärke jetzt " + Math.round(ratingOf(n))); } else toast("Besser geht es mit diesen Karten nicht"); render(1); },
+  auto: () => { const a = ratingOf(LN()); const n = V.lm === 2 ? pathAuto(S.np.lk) : V.lm ? evAuto() : autoLine(Object.keys(S.own).map(Number), Date.now()); if (ratingOf(n) > a + .01) { setLN(n); save(); toast("Teamstärke jetzt " + Math.round(ratingOf(n))); } else toast("Besser geht es mit diesen Karten nicht"); render(1); },
   tac: d => { const i = S.tac.indexOf(d.k); if (i >= 0) S.tac.splice(i, 1); else if (S.tac.length < 4) S.tac.push(d.k); else { S.tac.shift(); S.tac.push(d.k); } save(); render(1); },
   buy: d => { const p = PACKS[d.k]; if (S.coins < p.cost) return; S.coins -= p.cost; startOpening(d.k, p.club ? V.packClub : null); },
   buytac: d => { const t = TACTICS[d.k]; if (S.coins < t.cost || S.tacOwn.includes(d.k)) return; S.coins -= t.cost; S.tacOwn.push(d.k); save(); Snd.play("coin"); toast(t.n + " liegt auf dem Taktikbrett"); render(1); },
@@ -54,7 +54,7 @@ function boot(d) {
   S = (d && d.save && validSave(d.save) && upgradeSave(d.save)) || loadSave(); const k = location.hash.slice(1); tab = (d && d.tab) || (TABS.some(t => t[0] === k) ? k : "home");
   if (S && !S.seen.v4) achFresh(); // schon Erreichtes nicht einzeln melden
   if (TUT.on) tutStop(); render(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitNames());
-  if (S && !S.seen.v5) newsWorld(); else if (S) tutResume();
+  if (S && !S.seen.v5) newsWorld(); else if (S && !S.seen.v6) newsPath(); else if (S) tutResume();
   if (S && !save()) toast("Dieser Browser speichert nichts. Sichere deinen Stand in den Einstellungen.");
 }
 { const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ save: S, tab })); if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data); }

@@ -99,29 +99,29 @@ const TACTICS = {
 
 // Packs gibt es nur gegen erspielte Taler
 const PACKS = {
-  kabine: { n: "Kabinen-Pack",   cost: 450,  size: 4, tint: "#93a5ae", d: "Solider Nachschub für die hinteren Blöcke.",
-            odds: { stahl: 70, frost: 24, polar: 5.2, aurora: .8 }, floor: "frost" },
-  klub:   { n: "Klub-Pack",      cost: 900,  size: 4, tint: "#e8b06a", d: "Vier Karten eines Klubs deiner Wahl. Ideal für mehr Chemie.",
-            odds: { stahl: 58, frost: 32, polar: 8.4, aurora: 1.6 }, floor: "frost", club: 1 },
-  flut:   { n: "Flutlicht-Pack", cost: 1500, size: 5, tint: "#2f6fd0", d: "Mindestens eine Polar-Karte liegt sicher im Eis.",
-            odds: { stahl: 44, frost: 40, polar: 13.2, aurora: 2.5, ewig: .3 }, floor: "polar" },
-  nacht:  { n: "Polarnacht-Pack", cost: 3400, size: 5, tint: "#35d6a4", d: "Kein Stahl, dafür die besten Aussichten auf Aurora.",
-            odds: { frost: 62, polar: 29, aurora: 7.8, ewig: 1.2 }, floor: "polar" },
+  kabine: { n: "Kabinen-Pack",   cost: 450,  size: 3, tint: "#93a5ae", d: "Solider Nachschub für die hinteren Blöcke.",
+            odds: { stahl: 78, frost: 19, polar: 2.7, aurora: .3 }, floor: "frost" },
+  klub:   { n: "Klub-Pack",      cost: 1100,  size: 4, tint: "#e8b06a", d: "Vier Karten eines Klubs deiner Wahl. Ideal für mehr Chemie.",
+            odds: { stahl: 68, frost: 27, polar: 4.5, aurora: .5 }, floor: "frost", club: 1 },
+  flut:   { n: "Flutlicht-Pack", cost: 1600, size: 4, tint: "#2f6fd0", d: "Mehr Karten und bessere Chancen auf Polar. Mindestens eine Frost-Karte ist dabei.",
+            odds: { stahl: 52, frost: 39, polar: 8, aurora: .9, ewig: .1 }, floor: "frost" },
+  nacht:  { n: "Polarnacht-Pack", cost: 4200, size: 5, tint: "#35d6a4", d: "Kein Stahl, dafür die besten Aussichten auf Aurora.",
+            odds: { frost: 76, polar: 20, aurora: 3.4, ewig: .6 }, floor: "polar" },
 };
 
 // Truhen findet man nach Spielen. Sie sind eingefroren und tauen am Ofen durch gute Leistungen auf.
 // heat = nötige Glut, tp = Trainingspunkte
 const CHESTS = {
   holz:       { n: "Kabinentruhe",    a: "Eine Kabinentruhe", heat: 100, size: 2, tint: "#b07a4a", coins: [50, 110],  tp: [40, 70],   chips: [0, 1],   d: "Alte Holzkiste mit zwei Spielerkarten.",
-                odds: { stahl: 74, frost: 22, polar: 3.5, aurora: .5 } },
+                odds: { stahl: 82, frost: 16.3, polar: 1.6, aurora: .1 } },
   eisen:      { n: "Eisentruhe",      a: "Eine Eisentruhe", heat: 190, size: 3, tint: "#8fa6b1", coins: [110, 210], tp: [90, 140],  chips: [1, 3],   d: "Eine Karte ist mindestens Frost.",
-                odds: { stahl: 60, frost: 31, polar: 7.8, aurora: 1.2 }, floor: "frost" },
+                odds: { stahl: 70, frost: 26, polar: 3.6, aurora: .4 }, floor: "frost" },
   gletscher:  { n: "Gletschertruhe",  a: "Eine Gletschertruhe", heat: 320, size: 4, tint: "#4fb3d9", coins: [240, 400], tp: [190, 280], chips: [4, 7],   d: "Eine Karte ist mindestens Polar.",
-                odds: { stahl: 42, frost: 41, polar: 13.9, aurora: 2.8, ewig: .3 }, floor: "polar" },
+                odds: { stahl: 50, frost: 40, polar: 8.8, aurora: 1.1, ewig: .1 }, floor: "polar" },
   polarlicht: { n: "Polarlichttruhe", a: "Eine Polarlichttruhe", heat: 480, size: 5, tint: "#35d6a4", coins: [500, 800], tp: [420, 600], chips: [10, 16], d: "Die seltenste Truhe. Kein Stahl, große Aurora-Chance.",
-                odds: { frost: 55, polar: 33, aurora: 10.5, ewig: 1.5 }, floor: "polar" },
+                odds: { frost: 70, polar: 25, aurora: 4.3, ewig: .7 }, floor: "polar" },
 };
-const CHEST_DROP = { win: { holz: 56, eisen: 30, gletscher: 11, polarlicht: 3 }, loss: { holz: 80, eisen: 20 } };
+const CHEST_DROP = { win: { holz: 66, eisen: 28, gletscher: 5, polarlicht: 1 }, loss: { holz: 80, eisen: 20 } };
 const OVEN = 4, HEAT = { play: 35, goal: 8, win: 35 };
 
 // Aufgaben: ev = Zählereignis, n = Ziel
@@ -135,7 +135,7 @@ const TASKS = [
   { id: "defg",   ev: "g_def",    n: 2, t: "Triff 2-mal mit Verteidigern", r: { s: 8 } },
   { id: "b3",     ev: "g_b3",     n: 2, t: "Triff 2-mal, während Block 3 auf dem Eis ist", r: { c: 300 } },
   { id: "saves",  ev: "save",     n: 60, t: "Halte 60 Schüsse", r: { t: 150 } },
-  { id: "so",     ev: "shutout",  n: 1, t: "Gewinne ein Spiel ohne Gegentor", r: { p: "flut" } },
+  { id: "so",     ev: "shutout",  n: 1, t: "Gewinne ein Spiel ohne Gegentor", r: { p: "kabine" } },
   { id: "pp",     ev: "g_pp",     n: 2, t: "Triff 2-mal in Überzahl", r: { c: 300 } },
   { id: "low2",   ev: "ga2",      n: 2, t: "Kassiere in 2 Spielen höchstens 2 Tore", r: { s: 8 } },
   { id: "tac",    ev: "tactic",   n: 6, t: "Spiele 6 Taktiken aus", r: { s: 6 } },

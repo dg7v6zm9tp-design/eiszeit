@@ -15,7 +15,7 @@ class Match {
   constructor(A, B, seed, rule) {
     this.rule = rule || {}; this.co = [A.co || {}, B.co || {}];
     this.t = [A, B]; this.r = RNG(seed || (Math.random() * 1e9)); this.period = 1; this.clock = 0; this.over = false; this.ot = false; this.so = false;
-    this.score = [0, 0]; this.shots = [0, 0]; this.goals = []; this.mom = (this.co[0].mom || 0) - (this.co[1].mom || 0); this.saves = [0, 0]; this.hits = [0, 0]; this.pim = [0, 0]; this.perScore = [[0, 0]];
+    this.score = (this.rule.lead || [0, 0]).slice(); this.shots = [0, 0]; this.goals = []; this.mom = clamp((this.co[0].mom || 0) - (this.co[1].mom || 0) + (this.rule.mom || 0), -100, 100); this.saves = [0, 0]; this.hits = [0, 0]; this.pim = [0, 0]; this.perScore = [this.score.slice()];
     this.s = [0, 1].map(() => ({ blk: 0, en: [100, 100, 100], eff: {}, box: [], pull: false, used: {}, tacN: 0, onIce: 0, xg: 0 }));
     this.auto = [true, true]; this.stat = {}; this.ice = 0; this.shov = [0, 0]; // Schnee auf dem Eis, 0 bis 100
     this.poss = 0; this.zone = 1; this.setup = 0; this.car = 1; this.rush = 0; this.puck = [0, 0]; this.phase = "face"; this.last = [];
@@ -42,7 +42,7 @@ class Match {
     s.blk = b; s.onIce = 0; this.changed = this.changed || []; this.changed.push(t); return true;
   }
   tactic(t, k) {
-    const s = this.s[t], T = TACTICS[k]; if (s.used[k]) return false;
+    const s = this.s[t], T = TACTICS[k]; if (s.used[k] || this.rule.nt) return false;
     if (k === "power" && this.count(t) <= this.count(1 - t)) return false;
     s.used[k] = 1; s.tacN++;
     if (k === "timeout") { s.en = s.en.map(e => Math.min(100, e + 35)); this.mom = 0; }
@@ -102,13 +102,14 @@ class Match {
     for (const t of [0, 1]) if (this.auto[t]) this.ai(t);
     const e = this.act(); e.poss = this.poss; e.zone = this.zone; e.puck = this.puck.slice(); e.clock = this.clock; e.period = this.period;
     if (this.changed) e.changed = this.changed; if (this.tacCall) e.tac = this.tacCall; if (this.pullCall != null) e.pull = this.pullCall; if (this.swept != null) e.sweep = this.swept;
-    this.ev = e; if (e.k === "goal" && this.period > 3) { this.finish(true); e.final = true; }
+    this.ev = e; if (e.k === "goal" && (this.period > 3 || this.rule.first && Math.max(...this.score) >= this.rule.first)) { this.finish(this.period > 3); e.final = true; }
     if (this.tape) { this.tape.push(this.snap(e)); if (this.tape.length > 7) this.tape.shift(); if (e.k === "goal") e.g.clip = this.tape.slice(); }
     return e;
   }
   snap(e) { return { e, phase: this.phase, car: this.car, poss: this.poss, s: this.s.map(q => ({ blk: q.blk, en: q.en.slice(), box: q.box.map(b => ({ id: b.id })), pull: q.pull })) }; }
   act() {
     const r = this.r, P = this.poss, O = 1 - P;
+    if (this.rule.so && !this.so) { this.so = true; this.ot = true; return { k: "shootout", dur: 1 }; }
     if (this.clock >= this.limit() - .01) return this.endPeriod();
     if (this.phase === "face") {
       this.pass(5); this.phase = "play"; const d = this.fac(0) - this.fac(1), w = r() < .5 + d * .006 ? 0 : 1; this.poss = w;
@@ -123,10 +124,10 @@ class Match {
       this.phase = "face"; this.faceAt = [20 * this.dir(P), r.pick([-7, 7])]; this.zone = 2;
       return { k: "pen", team: O, by: c.p, why: r.pick(["Haken", "Beinstellen", "Hoher Stock", "Behinderung", "Stockschlag", "Halten"]), dur: 1.300 };
     }
-    const sn = this.ice / 100, off = this.off(P), def = this.def(O), carP = this.block(P).p[this.car], up = this.count(P) > this.count(O);
+    const sn = this.ice / 100 + (this.rule.fog ? .7 : 0) + (this.rule.slick ? .5 : 0), off = this.off(P), def = this.def(O), carP = this.block(P).p[this.car], up = this.count(P) > this.count(O);
     const lose = (hit, z) => {
       const d = r.weighted(this.skaters(O), x => this.val(O, x.p, 5) * (x.i > 2 ? 1.300 : 1)); if (hit) { this.hits[O]++; this.mom += (O === 0 ? 1 : -1) * 3; }
-      this.poss = O; this.zone = 2 - z; this.setup = 0; this.rush = this.has(O, "counter") ? 2 : r() < .3 ? 1 : 0; this.car = d.i; this.last = [d.p.id];
+      this.poss = O; this.zone = 2 - z; this.setup = 0; this.rush = this.has(O, "counter") ? 2 : r() < (this.rule.slick ? .6 : .3) ? 1 : 0; this.car = d.i; this.last = [d.p.id];
       const x = this.puck[0], y = this.puck[1]; this.puck = [clamp(x + r() * 3 - 1.500, -28, 28), clamp(y + r() * 3 - 1.500, -12.500, 12.500)];
       return { k: hit ? "hit" : "steal", team: O, by: d.p, from: carP, dur: hit ? .7 : .6 };
     };
@@ -160,7 +161,7 @@ class Match {
     }
     // Torhüter: die sechs Werte zählen unterschiedlich
     const g = (G.a[0] * .3 + G.a[1] * .14 + G.a[2] * .12 + G.a[3] * .22 + G.a[4] * .12 + G.a[5] * .1) + (this.has(O, "wall") ? 14 : 0) + (O === 0 ? 1 : -1) * this.mom * .02;
-    const sch = this.val(P, p, 1) * .7 + this.val(P, p, 3) * .3, on = .68 + (sch - 65) * .003 - (storm ? .06 : 0) - this.ice * .0004;
+    const sch = this.val(P, p, 1) * .7 + this.val(P, p, 3) * .3, on = .68 + (sch - 65) * .003 - (storm ? .06 : 0) - this.ice * .0004 - (this.rule.fog ? .05 : 0);
     if (r() > on) {
       const blk = r() < .5; this.puck = blk ? [22 * d, from[1] * .6] : [28 * d, r.pick([-11, 11])];
       if (r() < .42) { const c = this.pickCar(x => x.i < 3 ? 2 : 1); this.car = c.i; this.touch(c.p.id); this.setup = Math.max(0, this.setup - 1); }
@@ -168,7 +169,7 @@ class Match {
       return { k: blk ? "block" : "wide", team: P, by: p, from, dur: .7 };
     }
     this.shots[P]++;
-    let q = .07 + (sch - g) * .003 + this.setup * .024 + this.rush * .02 + (up ? .03 + (this.co[P].pp || 0) : 0) + (pp ? .11 : 0) - (storm ? .02 : 0) - (this.car > 2 ? .025 : 0) + (off - def) * .0008;
+    let q = .07 + (sch - g) * .003 + this.setup * .024 + this.rush * .02 + (up ? .03 + (this.co[P].pp || 0) : 0) + (pp ? .11 : 0) - (storm ? .02 : 0) - (this.car > 2 ? .025 : 0) + (off - def) * .0008 + (this.rule.fog ? .02 : 0);
     q = clamp(q, .015, .42); this.s[P].xg += q; this.puck = [28.600 * d, clamp(from[1] * .1, -1, 1)];
     if (r() < q) return this.goal(p, P, { up, from, pp });
     this.saves[O]++; if (q > .15) this.mom += (O === 0 ? 1 : -1) * 6;
@@ -187,8 +188,9 @@ class Match {
     return { k: "goal", team: P, by: p, g, from: o.from, dur: 2.600 };
   }
   endPeriod() {
-    const n = this.period; if (this.rule.one) { this.finish(false); return { k: "final", dur: 1 }; }
-    if (n >= 3 && this.score[0] !== this.score[1]) { this.finish(n > 3); return { k: "final", dur: 1 }; }
+    let n = this.period; if (this.rule.one) { this.finish(false); return { k: "final", dur: 1 }; }
+    if (n >= (this.rule.per || 3) && this.score[0] !== this.score[1]) { this.finish(n > 3); return { k: "final", dur: 1 }; }
+    if (this.rule.per && n === this.rule.per) { n = 3; while (this.perScore.length < 3) this.perScore.push([0, 0]); this.period = 3; } // Gleichstand: direkt in die Verlängerung
     if (n === 4) { this.so = true; this.ot = true; return { k: "shootout", dur: 1 }; }
     this.period++; this.clock = 0; this.ice = 0; this.perScore.push([0, 0]); this.phase = "face"; this.faceAt = [0, 0]; this.mom *= .5;
     for (const s of this.s) { s.en = s.en.map(e => Math.min(100, e + (n === 3 ? 25 : 38))); s.pull = false; }

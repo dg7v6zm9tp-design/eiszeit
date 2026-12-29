@@ -12,8 +12,8 @@ const inl = (icon, t) => `<span class="il">${icon}${t}</span>`;
 const games = n => n === 1 ? "1 Spiel" : n + " Spiele";
 
 /* ---------- Aufstellung für Liga oder Wochenevent ---------- */
-const LN = () => V.lm ? S.ev.line : S.line;
-const setLN = l => { if (V.lm) S.ev.line = l; else S.line = l; };
+const LN = () => V.lm === 2 ? S.np.line : V.lm ? S.ev.line : S.line;
+const setLN = l => { if (V.lm === 2) S.np.line = l; else if (V.lm) S.ev.line = l; else S.line = l; };
 SCREEN.team = () => area("team", "Team", segHTML("vteam", V.team, [["line", "Aufstellung"], ["coach", "Trainer", S.co.free || ""], ["arena", "Stadion"]]), V.team === "coach" ? coachScreen() : V.team === "arena" ? arenaScreen() : lineScreen());
 
 /* ---------- Trainer ---------- */

@@ -12,6 +12,8 @@ const SPECIAL = {
   event: { n: "Wochenheld",    b: 2, d: "Bester Spieler bei fünf Siegen im Wochenevent" },
   pokal: { n: "Pokalheld",     b: 3, d: "Bester Spieler im gewonnenen Pokalfinale" },
   final: { n: "Meisterheld",   b: 3, d: "Bester Spieler im Spiel, das den Titel bringt" },
+  nord:  { n: "Nordheld",      b: 3, d: "Bester Spieler beim Gewinn eines Splitters am Nordpfad" },
+  stern: { n: "Polarstern",    b: 4, d: "Bester Spieler im gewonnenen Finale des Polarstern-Cups" },
 };
 const vBonus = o => o && o.vs && o.vs.length ? Math.max(...o.vs.map(v => SPECIAL[v] ? SPECIAL[v].b : 0)) : 0;
 // foe: Nummer des Gegners, damit das Album die Geschichte erzählen kann
@@ -74,7 +76,7 @@ const BUILD = {
   j: { n: "Jugendakademie", d: "Zu jeder neuen Saison rückt Nachwuchs in deinen Kader.", f: l => { const [n, p] = YOUTH[l]; return `${n} ${n > 1 ? "Talente" : "Talent"} mit Potenzial ab ${p}`; } },
   s: { n: "Scoutbüro", d: "Mehr Angebote auf dem Transfermarkt, und Wunschspieler tauchen eher auf.", f: l => `${l} ${l > 1 ? "Angebote" : "Angebot"} mehr` },
 };
-const BUILD_COST = [500, 1200, 2500, 4800, 8500];
+const BUILD_COST = [500,1500,3200,6500,11000];
 const buildCost = k => S.ar[k] >= 5 ? null : BUILD_COST[S.ar[k]];
 function build(k) { const c = buildCost(k); if (c == null || S.coins < c) return false; S.coins -= c; S.ar[k]++; if (k === "s") fillMarket(); return true; }
 const arenaName = () => S.club.ar || "Heimeis";
@@ -93,7 +95,7 @@ function cardValue(p) {
   let v = 40 * Math.pow(1.155, p.ovr - 60) * (1 + clamp(p.pot - p.ovr, 0, 22) * .018);
   if (p.legend) v *= 1.5; if (p.age >= 33) v *= .7; if (p.last) v *= .5; return Math.max(20, r5(v * (1 + (p.sharp || 0) * .05 + (p.vb || 0) * .08)));
 }
-const MARKET_ODDS = { stahl: 12, frost: 38, polar: 36, aurora: 14 }, SELL_SLOTS = 4;
+const MARKET_ODDS = { stahl: 26, frost: 50, polar: 20, aurora: 4 }, SELL_SLOTS = 4;
 const marketSize = () => 6 + S.ar.s;
 function fillMarket() {
   const M = S.mk, on = new Set(M.l.map(x => x.id)), all = Object.keys(S.world).map(Number).filter(id => !base(id).legend);
@@ -105,7 +107,7 @@ function fillMarket() {
       const c = all.filter(i => !on.has(i) && rarity(worldPlayer(i)) === rar), n = c.filter(i => !S.own[i]);
       id = pickOf(n.length && rnd() < .8 ? n : c.length ? c : all.filter(i => !on.has(i)));
     }
-    const v = cardValue(worldPlayer(id)); on.add(id);
+    const wp = worldPlayer(id), v = r5(cardValue(wp) * Math.max(1, Math.pow(1.07, wp.ovr - 68))); on.add(id);
     M.l.push({ id, v, m: r5(v * (.8 + rnd() * .4)), b: r5(v * (.5 + rnd() * .12)), t: pickOf(PROS), l: 1 + Math.floor(rnd() * 3), k: r5(v * 1.35) });
   }
 }
@@ -145,12 +147,12 @@ function marketClose() { const M = S.mk; M.l.forEach(x => { if (x.t === USER) S.
 /* ---------- Tauschaufgaben ---------- */
 const TRADES = {
   frost:  { n: "Frisch gefroren", need: 5, t: "5 Stahl-Karten", g: "Eine Frost-Karte", f: p => rarity(p) === "stahl", r: { rar: "frost" } },
-  polar:  { n: "Ab nach Norden", need: 5, t: "5 Frost-Karten", g: "Eine Polar-Karte", f: p => rarity(p) === "frost", r: { rar: "polar" } },
-  aurora: { n: "Lichterjagd", need: 4, t: "4 Polar-Karten", g: "Eine Aurora-Karte", f: p => rarity(p) === "polar", r: { rar: "aurora" } },
+  polar:  { n: "Ab nach Norden", need: 8, t: "8 Frost-Karten", g: "Eine Polar-Karte", f: p => rarity(p) === "frost", r: { rar: "polar" } },
+  aurora: { n: "Lichterjagd", need: 6, t: "6 Polar-Karten", g: "Eine Aurora-Karte", f: p => rarity(p) === "polar", r: { rar: "aurora" } },
   klub:   { n: "Klubtreue", need: 4, t: "4 Karten eines Klubs, mindestens Frost", g: "Ein Klub-Pack", f: p => rarity(p) !== "stahl", same: 1, r: { p: "klub" } },
   jung:   { n: "Stabwechsel", need: 3, t: "3 Spieler ab 31 Jahren, mindestens Frost", g: "Ein Talent bis 22 mit Potenzial ab 85", f: p => p.age >= 31 && rarity(p) !== "stahl", r: { young: 1 } },
   liga:   { n: "Quer durch die Liga", need: 7, t: "Je eine Karte aus 7 verschiedenen Klubs", g: "Eine Eisentruhe", f: () => true, each: 1, lim: 1, r: { p: "eisen" } },
-  ewig:   { n: "Ewiges Eis", need: 3, t: "3 Aurora-Karten", g: "Eine Legende", f: p => rarity(p) === "aurora", lim: 1, r: { legend: 1 } },
+  ewig:   { n: "Ewiges Eis", need: 4, t: "4 Aurora-Karten", g: "Eine Legende", f: p => rarity(p) === "aurora", lim: 1, r: { legend: 1 } },
 };
 const tradeLeft = k => !TRADES[k].lim || !(S.tr.n === S.season.n && S.tr.c[k]);
 // Kandidaten: Doppelte zuerst, dann die schwächsten Karten außerhalb der Aufstellung
@@ -201,7 +203,7 @@ const poolLine = o => ({ b: [0, 1, 2].map(k => SLOTS.map((s, i) => poolId(o, k *
 // Mannschaft auf eine gewünschte Stärke bringen
 function tunedTeam(line, meta, target, get = worldPlayer) { return teamFrom(line, meta, target - ratingOf(line, get), get); }
 const leagueLevel = () => S.season.lg[S.season.my].filter(isPro).reduce((a, i) => a + aiTeam(i).rating, 0) / 7;
-const foeClub = i => i === USER ? userClub() : i >= NAT ? natClub(i - NAT) : i >= AM ? AMATEURS[i - AM] : CLUBS[i];
+const foeClub = i => i === USER ? userClub() : i >= PST ? STARS[i - PST] : i >= PTH ? pathClub(i - PTH) : i >= NAT ? natClub(i - NAT) : i >= AM ? AMATEURS[i - AM] : CLUBS[i];
 
 /* ---------- Pokal: 16 Teams, vier Runden, verteilt über die Saison ---------- */
 const CUP = "Nordlicht-Pokal", CUP_ROUNDS = ["Achtelfinale", "Viertelfinale", "Halbfinale", "Finale"], CUP_DAYS = [2, 5, 8, 11], CUP_PRIZE = [250, 500, 900, 2000];
@@ -228,7 +230,7 @@ function finishCup(res) {
   const C = S.cup, p = cupPair(), win = res.me > res.op, r = C.r, foe = cupFoe(); p[0] === USER ? p.push(res.me, res.op, res.ot ? 1 : 0) : p.push(res.op, res.me, res.ot ? 1 : 0);
   const out = { r, win, foe, coins: win ? CUP_PRIZE[r] : Math.round(CUP_PRIZE[r] / 4) }; S.coins += out.coins; cupRound();
   if (!win) { C.on = 0; while (C.win == null) cupRound(); }
-  if (win) bump("cup"); if (win && r === 3) { S.st.cups = (S.st.cups || 0) + 1; S.inv.push("gletscher"); trophy("pokal"); out.title = 1; out.coach = addCoach(); }
+  if (win) { bump("cup"); S.kb.cup = Math.max(S.kb.cup, r + 1); } if (win && r === 3) { S.st.cups = (S.st.cups || 0) + 1; S.inv.push("gletscher"); trophy("pokal"); out.title = 1; out.coach = addCoach(); }
   return out;
 }
 
@@ -248,12 +250,7 @@ const EV_STEPS = { 1: { c: 200 }, 3: { p: "eisen" }, 5: { p: "gletscher" } }, EV
 const evDef = () => EVENTS[S.ev.w % EVENTS.length];
 const evFits = id => { const d = evDef(); return !d.f || d.f(player(id), 1); };
 const isLoan = id => id >= 49000 && id < 49100;
-function evAuto() {
-  const ids = Object.keys(S.own).map(Number).filter(evFits), n = q => ids.filter(q).length, add = [];
-  const need = (pos, k) => { for (let i = 0; i < k; i++) add.push(poolId(80, i, pos)); };
-  for (const pos of ["C", "LF", "RF"]) need(pos, 3 - n(id => base(id).pos === pos)); need("V", 6 - n(id => base(id).pos === "V")); need("T", 1 - n(id => base(id).pos === "T"));
-  return autoLine(ids.concat(add), 3);
-}
+const evAuto = () => loanLine(evFits);
 // Neue Woche oder verkaufte Karten: Aufstellung prüfen und bei Bedarf neu bauen
 function evCheck() {
   const w = weekNo();
@@ -276,7 +273,7 @@ function finishEvent(res, m) {
   const E = S.ev, win = res.me > res.op, foe = evTeamIdx(E.i), out = { win, foe };
   for (const s of starList(m)) if (s.t === 0 && !isLoan(s.id)) E.sc[s.id] = (E.sc[s.id] || 0) + Math.round(s.v);
   if (!win) { E.x++; out.out = E.x >= 2; return out; }
-  E.i++; bump("event"); out.wins = E.i;
+  E.i++; bump("event"); out.wins = E.i; S.kb.ev = Math.max(S.kb.ev, E.i);
   if (E.i > E.best) { E.best = E.i; out.best = 1; const r = EV_STEPS[E.i]; if (r) { reward(r); out.r = r; } if (E.i === 5) { S.ct.ev++; trophy("event"); const top = Object.entries(E.sc).filter(([id]) => S.own[id]).sort((a, b) => b[1] - a[1])[0]; if (top) out.sp = giveSpecial(+top[0], "event", res, foe); } }
   return out;
 }

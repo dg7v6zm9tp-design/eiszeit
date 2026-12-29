@@ -122,7 +122,7 @@ function spPay(res, home, derby) {
 /* ---------- Erfolge: drei Stufen je Abzeichen ---------- */
 const ACH_G = { spiel: "Auf dem Eis", titel: "Titel und Derbys", karte: "Sammlung", klub: "Verein" };
 const TIER = ["Bronze", "Silber", "Gold"];
-const ACH_R = { spiel: [{ c: 120 }, { p: "eisen" }, { p: "gletscher" }], titel: [{ p: "holz" }, { p: "gletscher" }, { p: "polarlicht" }], karte: [{ s: 6 }, { s: 20 }, { p: "flut" }], klub: [{ t: 90 }, { t: 300 }, { p: "nacht" }] };
+const ACH_R = { spiel: [{ c: 120 }, { c: 400 }, { p: "gletscher" }], titel: [{ c: 150 }, { p: "eisen" }, { p: "polarlicht" }], karte: [{ s: 5 }, { s: 15 }, { p: "flut" }], klub: [{ t: 60 }, { t: 200 }, { p: "nacht" }] };
 const ownIds = () => Object.keys(S.own).map(Number);
 const ACH = {
   sieg:    { g: "spiel", n: "Siegertyp",      s: [10, 50, 150],    t: n => `Gewinne ${n} Spiele`, v: () => S.st.w },
@@ -178,6 +178,7 @@ const TROPHY = {
   titel:  { n: "Meisterschaft", t: "Die Krone der Polarkreis-Liga." }, pokal: { n: "Nordlicht-Pokal", t: "Vier Runden, kein Ausrutscher." }, haupt: { n: "Hauptrundensieg", t: "Nach 14 Spielen ganz oben." },
   schild: { n: "Derbyschild", t: "Für den direkten Vergleich mit dem Nachbarn." }, event: { n: "Wochenmedaille", t: "Fünf Siege unter fremden Regeln." },
   tundra: { n: "Tundra-Meister", t: "Die beste Mannschaft der zweiten Liga." }, land: { n: "Weltfrost-Krone", t: "Gold bei den Weltfrostspielen." }, see: { n: "Schneekugel", t: "Ein Sieg unter freiem Himmel." },
+  stern: { n: "Polarstern", t: "Der Cup der besten Klubs aus acht Ländern." }, krone: { n: "Krone des Nordens", t: "Sechs Splitter, zehn Kapitel, eine lange Reise." },
 };
 function trophy(k, o = {}) { S.tro.push({ k, n: S.season.n, ...o }); if (S.tro.length > 120) S.tro.shift(); }
 
@@ -187,8 +188,8 @@ function clubSettle(m, res, kind, foe, info) {
   mine.forEach(g => by[g.by] = (by[g.by] || 0) + 1);
   if (win) { C.ws++; C.wsb = Math.max(C.wsb, C.ws); if (!res.op) C.so++; if (res.so) C.ps++; const p = m.perScore, a = p[0][0] + (p[1] ? p[1][0] : 0), b = p[0][1] + (p[1] ? p[1][1] : 0); if (a < b) { C.cb++; out.cb = 1; } if (info.derby) C.db++; } else C.ws = 0;
   C.hat += Object.values(by).filter(n => n >= 3).length; C.sv += res.saves; const pp = mine.filter(g => g.pp).length; C.pp += pp;
-  // Rekorde, das Wochenevent zählt mit seinen Sonderregeln nicht
-  if (kind !== "event") {
+  // Rekorde: Wochenevent und Nordpfad zählen mit ihren Sonderregeln nicht
+  if (kind !== "event" && kind !== "path") {
     const add = x => x && out.rec.push(x), F = { o: foe, a: res.me, b: res.op }; if (win) add(recPut("hi", res.me - res.op, F)); if (res.me) add(recPut("gl", res.me, F)); if (res.saves) add(recPut("sv", res.saves, { ...F, id: res.gk })); if (win) add(recPut("ws", C.ws));
     const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0]; if (top) add(recPut("pg", top[1], { ...F, id: +top[0] })); if (mine[0] && mine[0].min) add(recPut("ft", mine[0].min, { ...F, id: mine[0].by }, 1));
     rivUpdate(foe, res, kind, stage);
@@ -225,7 +226,7 @@ function clubState(o) {
   const s = obj(o.spn); o.spn = has(SPONS, String(s.k)) && has(SP_GOAL, String(s.g)) ? { k: s.k, t: int(s.t, 0, 2), g: s.g, z: int(s.z, 1, 999), c: int(s.c, 0, 999), n: int(s.n, 0, 999), f: int(s.f, 0, 999), b: int(s.b, 0, 9999), s: int(s.s, 0, 999), l: int(s.l, 0, 3), ok: s.ok ? 1 : 0 } : null;
   const L = obj(o.spl); o.spl = {}; for (const k in SPONS) if (L[k]) o.spl[k] = int(L[k], 0, 3); if (has(SPONS, String(L.last))) o.spl.last = L.last;
   // Zähler: Was sich aus dem alten Stand ablesen lässt, wird rückwirkend angerechnet
-  const C = obj(o.ct), sp = arr(o.sp), own = Object.values(o.own || {}), CT = { so: 0, cb: 0, ps: 0, hat: old ? sp.filter(x => x.v === "hat").length : 0, sv: 0, pp: 0, ws: 0, wsb: 0, ev: old ? sp.filter(x => x.v === "event").length : 0, db: 0, sh: 0, sp: 0, up: 0, na: 0, fr: 0, fp: 0, pa: 0, tr: 0, mk: 0, lv: old ? own.reduce((a, c) => a + (c.l || 0), 0) : 0 };
+  const C = obj(o.ct), sp = arr(o.sp), own = Object.values(o.own || {}), CT = { so: 0, cb: 0, ps: 0, hat: old ? sp.filter(x => x.v === "hat").length : 0, sv: 0, pp: 0, ws: 0, wsb: 0, ev: old ? sp.filter(x => x.v === "event").length : 0, db: 0, sh: 0, sp: 0, up: 0, na: 0, fr: 0, fp: 0, pa: 0, tr: 0, mk: 0, pw: 0, pc: 0, lv: old ? own.reduce((a, c) => a + (c.l || 0), 0) : 0 };
   o.ct = {}; for (const k in CT) o.ct[k] = int(has(C, k) ? C[k] : CT[k], 0, 1e7);
   const A = obj(o.ach), B = obj(o.acn); o.ach = {}; o.acn = {}; for (const k in ACH) { if (A[k]) o.ach[k] = int(A[k], 0, ACH[k].s.length); if (B[k]) o.acn[k] = int(B[k], 0, 3); }
   const Q = obj(o.rec); o.rec = {}; for (const k in REC) { const x = Q[k]; if (x && Number.isFinite(x.v)) { const y = o.rec[k] = { v: int(x.v, 0, 1e7), n: int(x.n, 0, 999) }; if (known(x.id)) y.id = x.id; if (x.o != null) { if (foeOK(x.o)) y.o = x.o; y.a = int(x.a, 0, 99); y.b = int(x.b, 0, 99); } } }
@@ -241,8 +242,10 @@ function clubState(o) {
 
 /* ---------- Rahmen eines Spiels: Gegner, Heimrecht, Derby, Trikot ---------- */
 function matchInfo(kind, opp) {
+  if (kind === "path") { const i = opp.idx - PTH, r = regOf(i); return { foe: opp.idx, home: false, stage: 0, derby: false, final: isBoss(i), out: 0, open: 1, path: i, reg: r, nat: null, name: "", slot: isBoss(i) ? "x" : "a", c: 260 + r * 420 + i % 8 * 90 + (isBoss(i) ? 1400 + r * 900 : 0) + hash(S.seed, i) % 90 }; }
+  if (kind === "star") return { foe: PST + starFoe(), home: S.ps.r % 2 === 0, stage: 0, derby: false, final: S.ps.r === 4, out: 0, open: 0, nat: null, name: "", slot: S.ps.r === 4 ? "x" : S.ps.r % 2 ? "a" : "h", c: 15000 + S.ps.r * 1700 + hash(S.seed, S.ps.r + 40) % 1200 };
   const g = kind === "liga" ? nextGame() : null, foe = g ? g.opp : kind === "nat" ? NAT + natFoe() : kind === "cup" ? cupFoe() : kind === "event" ? evTeamIdx(S.ev.i) : -1, home = g ? g.h === USER : true, stage = g && g.kind === "po" ? S.season.po.round + 1 : 0;
   const derby = kind !== "event" && isDerby(foe), final = stage === 2 || kind === "cup" && S.cup.r === 3 || kind === "nat" && S.nat.r === 4, out = kind === "liga" && isOutdoor() ? 1 : 0;
-  return { foe, home, stage, derby, final, out, nat: kind === "nat" ? S.nat.me : null, name: out ? "Freiluftspiel" : derby ? derbyName(foe) : "", slot: kitFor(kind, home, derby, final || out), c: out ? 21000 + hash(S.seed, S.season.n) % 6000 : kind === "nat" ? 14000 + S.nat.r * 1500 + hash(S.seed, S.nat.r) % 1200 : crowdSize(home, Math.max(0, foe % AM), derby || final) };
+  return { foe, home, stage, derby, final, out, open: out, nat: kind === "nat" ? S.nat.me : null, name: out ? "Freiluftspiel" : derby ? derbyName(foe) : "", slot: kitFor(kind, home, derby, final || out), c: out ? 21000 + hash(S.seed, S.season.n) % 6000 : kind === "nat" ? 14000 + S.nat.r * 1500 + hash(S.seed, S.nat.r) % 1200 : crowdSize(home, Math.max(0, foe % AM), derby || final) };
 }
 const derbyName = i => i === neighbour() ? DERBY[i] : "Duell der Erzrivalen";

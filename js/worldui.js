@@ -93,7 +93,7 @@ function natTile() {
   if (!natLive()) return ""; const N = S.nat, me = N.me >= 0 ? natClub(N.me) : null, op = N.on && N.me >= 0 && natOpen(); if (!N.on && !N.med) return "";
   return `<button class="ntl" data-act="liga2" data-k="nat"><span class="nfl">${(me ? [N.me] : [0, 1, 2, 3, 4, 5, 6, 7]).map(flagIMG).join("")}</span><span><small>${NAT_NAME} in ${NAT_CITY}</small><b>${N.med ? ["Gold", "Silber", "Bronze"][N.med - 1] + " für " + me.nick + "!" : !me ? "Für welches Land trittst du an?" : op ? `${NAT_ROUNDS[N.r]} gegen ${NATIONS[natFoe()].n}` : `${NAT_ROUNDS[N.r]} nach Spieltag ${NAT_DAYS[N.r]}`}</b></span>${op || !me ? `<span class="btn red">${me ? "Zum Spiel" : "Land wählen"}</span>` : ""}</button>`;
 }
-const homeTop = () => stepsHTML() + natTile() + passTile();
+const homeTop = () => stepsHTML() + starTile() + natTile() + roadTile() + passTile();
 
 // Taler, Späne und Punkte zählen sichtbar hoch
 let _cash = null;
@@ -104,6 +104,7 @@ function cashUp() {
 
 /* ---------- Neu seit dem letzten Besuch ---------- */
 function newsWorld() {
+  S.seen.v5 = 1; save();
   const my = S.season.my;
   dialog(`<div class="hgr"><img src="${hildeURL()}" alt=""><div><h2 style="font-size:42px">Neu in Eiszeit</h2><p>Hej! Ich bin Hilde, eure neue Zeugwartin. Dein Klub, deine Karten und deine Saison sind alle noch da, und das hier ist dazugekommen:</p></div></div><ul class="how news">${[[I.up, "Zweite Liga", "Acht neue Karten-Klubs, Auf- und Abstieg." + (my ? "" : " In dieser Saison bist du davor noch geschützt.")], [I.globe, NAT_NAME, "Alle drei Jahre führst du eine Länderauswahl aufs Eis."], [I.snow, "Freiluftspiel", `Einmal im Jahr spielst du auf dem ${LAKE}, mitten im Schneefall.`], [I.pass, "Eispass", "30 Stufen voller Belohnungen, nur durch Spielen."], [I.pen, "Kartenwerkstatt", "Rahmen, Folien und echte Unterschriften für deine Karten."], [I.help, "Rundgang", "Ich zeige dir auf Wunsch alles Schritt für Schritt."]].map(([i, a, b]) => `<li>${i}<span><b>${a}</b> ${b}</span></li>`).join("")}</ul><div class="row wrap"><button class="btn red big" data-act="newsw" data-k="pass">Eispass ansehen</button><button class="btn gh" data-act="newsw" data-k="tour">Rundgang mit Hilde</button></div>`, "m");
 }

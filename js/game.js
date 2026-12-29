@@ -68,7 +68,7 @@ function worldPlayer(id) {
 }
 
 /* ---------- Level: Erfahrung aus Spielen und Trainingspunkte ---------- */
-const xpNeed = ovr => Math.round(58 * Math.pow(1.046, ovr - 50));
+const xpNeed = ovr => Math.round(70 * Math.pow(1.07, ovr - 50));
 // Gibt die Zahl der Aufstiege zurück. Ausgereifte Spieler geben die Hälfte als Trainingspunkte weiter.
 function gainXP(id, n) {
   const o = S.own[id]; if (!o) return 0; let p = player(id), up = 0;
@@ -119,7 +119,7 @@ function teamFrom(ids, meta, adj = 0, look) {
   const get = look || (id => player(id)), co = meta.co || {};
   const blocks = ids.b.map(b => { const ps = b.map(get), ch = chemistry(ps, co.chem); return { chem: ch.total, p: ps.map((p, i) => unit(p, SLOTS[i], ch.bonus, adj)) }; });
   const g = get(ids.g);
-  const t = { ...meta, blocks, goalie: unit(g, "T", 1 + (co.gk || 0), adj) };
+  const t = { ...meta, adj, blocks, goalie: unit(g, "T", 1 + (co.gk || 0), adj) };
   // Auf dem Eis trägt niemand dieselbe Nummer wie ein Mitspieler
   const seen = new Set([t.goalie.nr]); blocks.forEach(b => b.p.forEach(u => { while (seen.has(u.nr)) u.nr = u.nr % 98 + 1; seen.add(u.nr); }));
   t.rating = Math.round(ratingOf(ids, get, co.chem) + adj);
@@ -170,15 +170,17 @@ function upgradeSave(o) {
   const has = (t, k) => Object.prototype.hasOwnProperty.call(t, k), int = (v, hi) => clamp(Math.round(+v || 0), 0, hi);
   o.box = o.box.filter(b => b && has(CHESTS, b.k)).slice(0, OVEN).map(b => ({ k: b.k, h: int(b.h, CHESTS[b.k].heat), on: b.on ? 1 : 0 })); o.tp = int(o.tp, 1e7);
   o.inv = (o.inv || []).filter(k => has(PACKS, k) || has(CHESTS, k));
+  if (!Number.isInteger(o.season.n) || o.season.n < 1) o.season.n = Math.max(1, int(o.seasons, 999));
+  o.hist = Array.isArray(o.hist) ? o.hist.filter(h => h && typeof h === "object" && Number.isInteger(h.n) && Number.isInteger(h.rank)).slice(0, 20) : [];
   const keep = S;
-  try { plusState(o); S = o; try { plusReady(); } catch (e) { o.ev = o.cup = o.nat = o.pass = null; o.mk.l = []; plusReady(); } } finally { S = keep; }
+  try { plusState(o); S = o; try { plusReady(); } catch (e) { o.ev = o.cup = o.nat = o.pass = o.ps = null; o.mk.l = []; plusReady(); } } finally { S = keep; }
   return o;
 }
 function newGame(club) {
   const seed = (Math.random() * 4294967296) >>> 0;
   S = { v: 1, seed, club, coins: 600, chips: 5, tp: 60, box: [{ k: "holz", h: 55, on: 1 }], world: {}, own: {}, line: { b: [0, 1, 2].map(() => Array(5).fill(null)), g: null },
     tac: ["press", "trap", "timeout", "storm"], tacOwn: Object.keys(TACTICS).filter(k => TACTICS[k].start), season: null, seasons: 0,
-    tasks: [], album: {}, hall: [], hist: [], set: { snd: true, auto: false, spd: 1 }, inv: ["kabine"], seq: 0, st: { gp: 0, w: 0, gf: 0, ga: 0, packs: 0, titles: 0 }, seen: { v3: 1, v4: 1, v5: 1 },
+    tasks: [], album: {}, hall: [], hist: [], set: { snd: true, auto: false, spd: 1 }, inv: ["kabine"], seq: 0, st: { gp: 0, w: 0, gf: 0, ga: 0, packs: 0, titles: 0 }, seen: { v3: 1, v4: 1, v5: 1, v6: 1 },
     lg: [[0, 1, 2, 3, 4, 5, 6, 8], [USER, 9, 10, 11, 12, 13, 14, 15]], co: { own: {}, on: null, free: 1 }, ar: { t: 0, o: 0, h: 0, j: 0, s: 0 }, mk: { l: [], s: [], log: [], n: 0, w: null }, sp: [], tr: { n: 0, c: {} }, pl: [], ev: null, cup: null };
   CORE.forEach(i => { const b = base(i); S.world[i] = [b.age, b.ovr, 0]; });
   S.tasks = [0, 1, 2].map(() => newTask());
@@ -210,9 +212,9 @@ const clubAt = i => i === USER ? userClub() : CLUBS[i];
 const cname = c => (c.city + " " + c.nick).trim();
 // So stark treten die Gegner an: am Anfang gebremst, jede Saison etwas stärker
 const HANDICAP = [-10.6, -7.6, -11.6, -6.6, -9.6, -5.6, -8.6, 0, -5.2, -7.6, -8.6, -5.8, -4.6, -6.6, -7, -4];
-const RISE = [0, 7.5, 13.1, 16.7, 19.2, 21.2, 22.7];
+const RISE = [0,8,14,18.5,21.5,24,25.5];
 // Im Lauf der Saison kommen die Klubs in Form
-const aiAdj = i => HANDICAP[i] + divAdj(i) + RISE[Math.min(S.seasons - 1, 6)] * (1 + HANDICAP[i] / 60) + (S.season.phase === "reg" ? S.season.day * .42 : 6.5);
+const aiAdj = i => HANDICAP[i] + divAdj(i) + RISE[Math.min(S.seasons - 1, 6)] * (1 + HANDICAP[i] / 60) + (S.season.phase === "reg" ? S.season.day * (S.seasons < 2 ? .58 : .42) : S.seasons < 2 ? 8.5 : 6.5);
 // Die zweite Liga ist schwächer. Aufsteiger legen etwas zu, damit sie oben mithalten.
 const divAdj = i => S.season.lg[1].includes(i) ? S.seasons < 2 ? 1 : -3 : S.seasons < 2 ? S.season.my ? 2 : 0 : S.seasons < 4 ? -1 : -3;
 const _aiLine = {};
@@ -245,7 +247,7 @@ function startSeason() {
   S.seasons++;
   const my = S.lg[0].includes(USER) ? 0 : 1, r1 = RNG(hash(S.seed, S.seasons));
   S.season = { n: S.seasons, day: 0, my, lg: S.lg.map(l => l.slice()), sched: schedule(r1, S.lg[my]), sch2: schedule(RNG(hash(S.seed, S.seasons * 7 + 3)), S.lg[1 - my]), res: [], res2: [], tab: Array.from({ length: 16 }, newRow), sc: {}, po: null, po2: null, phase: "reg" };
-  S.season.nb = pickNeighbour(); S.season.out = pickOutdoor(); S.pass = null; newCup(); newNations();
+  S.season.nb = pickNeighbour(); S.season.out = pickOutdoor(); S.pass = null; newCup(); newNations(); newStar();
   // Abschiedssaison ankündigen
   const r = RNG(hash(S.seed, S.seasons * 31));
   for (const id in S.world) { const w = S.world[id]; if (w[0] && !w[2] && w[0] >= 35 && r.chance(w[0] >= 38 ? 1 : .3 + (w[0] - 35) * .2)) w[2] = 1; }
@@ -372,7 +374,7 @@ function endSeason() {
     for (let k = 0; k < n; k++) { const c = Array.from({ length: 35 }, (_, i) => 1000 + (S.seq % 1142) * 35 + i).filter(i => !S.world[i] && !S.own[i]), ok = c.filter(i => base(i).pot >= min), id = r.pick(ok.length ? ok : c.sort((a, b) => base(b).pot - base(a).pot).slice(0, 3)), b = base(id); S.seq++; S.world[id] = [b.age, b.ovr, 0]; S.own[id] = newCard(); rep.youth.push(id); }
   }
   if (rep.mv > 0) S.ct.up++; if (pr.first) trophy("tundra"); { const lv = passLvl(), L = passAll(); rep.pass = { lv, n: L.length }; }
-  clubSeason(rep); rep.up.sort((a, b) => b.d - a.d); rep.down.sort((a, b) => a.d - b.d);
+  S.psq = starQual() ? 1 : 0; rep.ps = S.psq; clubSeason(rep); rep.up.sort((a, b) => b.d - a.d); rep.down.sort((a, b) => a.d - b.d);
   startSeason(); fillLine(); S.ev = null; plusReady(); S.report = rep; return rep;
 }
 // Leere Plätze mit passenden Karten auffüllen; reicht der Kader nicht, kommt ein Talent dazu
@@ -407,7 +409,7 @@ function drawCards(P, club) {
   for (const o of out) { o.isNew = !S.own[o.id]; addCard(o.id); }
   return out.sort((a, b) => rank(a.rar) - rank(b.rar));
 }
-const SHARP_COST = [4, 7, 12, 18, 26];
+const SHARP_COST = [8,16,28,45,75];
 function sharpen(id) { const o = S.own[id], c = SHARP_COST[o.s]; if (o.s >= 5 || S.chips < c) return false; S.chips -= c; o.s++; bump("sharpen"); return true; }
 function newTask() { const act = S.tasks.map(t => t.id), c = TASKS.filter(t => !act.includes(t.id) && t.id !== S.lastTask); return { id: c[Math.floor(Math.random() * c.length)].id, c: 0 }; }
 const taskDef = t => TASKS.find(x => x.id === t.id);
